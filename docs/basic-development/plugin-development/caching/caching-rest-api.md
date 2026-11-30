@@ -8,13 +8,13 @@ last_reviewed: 2026-11-27
 ---
 # Caching and the REST API
 
-The REST API is the separate [idempiere-rest](https://github.com/bxservice/idempiere-rest) plug-in, not core. It uses the core caches, so the other pages apply to it. Applies to iDempiere 12 and later.
+The REST API is the separate [idempiere-rest](https://github.com/bxservice/idempiere-rest) plug-in, not core. It reads records with `Query`, so the record itself comes from the database. Table definitions, references and lookups come from the core caches, so the other pages apply to those. Applies to iDempiere 12 and later.
 
 ## What REST clients should know
 
-REST requests use the same caches as the web UI, with the same limits.
+For definitions and lookups, REST requests use the same caches as the web UI, with the same limits.
 
-- Behind a load balancer, a read after a save can reach a server that has not reset yet. Use sticky sessions.
+- Behind a load balancer, a request after a save can reach a server that has not reset yet. The record is current, but a changed lookup or translation can be old for a moment. Use sticky sessions where that matters.
 - Lookups in a response come from core caches. If they are too small, every request reloads them.
 - The plug-in sends no caching headers or `ETag`. For fast responses, the core developers suggest a process that returns prebuilt JSON, a summary table, or a cache in front of the API.
 - A cache in front of the API must keep responses apart by user, tenant and role, and check access. Otherwise it serves one user's data to another. Do not cache authenticated responses without that.
