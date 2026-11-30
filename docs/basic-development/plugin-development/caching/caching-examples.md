@@ -305,6 +305,7 @@ public class BPGroupPriceListCacheHandler extends AbstractEventHandler {
 </details>
 
 - `init()` registers the cache on every server, so a save on any server sends the reset.
+- A query just before a save can put the old value back. Where that matters, use the version check of the [list example](#cache-a-list-per-tenant).
 - Register the handler as in [Event handlers](../plugin-eventhandler).
 
 ## Clear the cache after SQL
