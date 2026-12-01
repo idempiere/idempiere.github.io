@@ -50,7 +50,7 @@ A cache entry is cleared after the database change is committed, not before. Som
 
 | Event | Effect |
 | --- | --- |
-| Save or delete through `PO`, after commit | Removes the entry with that record ID. Clears `String`-keyed caches completely. |
+| Save or delete through `PO`, after commit | Removes the entry with that record ID. With an integer ID, clears `String`-keyed caches completely. |
 | Rollback | Nothing |
 | New record | Nothing, by default |
 | SQL script, import by script, other application | Nothing: run **Cache Reset** |
@@ -65,7 +65,7 @@ With several servers, each keeps its own copy, and the server that saved a chang
 
 ![Timeline with four columns: Server A, Database, Hazelcast or Redis, and Server B. Server A saves and commits a record, clears its own cache and sends a reset with the table and the record ID or key. The distributed service delivers it to Server B, which waits a delay of 0 up to Cache.ResetStaggerMaxMs milliseconds and then clears its own cache. Until then Server B can still return the old value. The next get on Server B loads the new row from the database.](/img/docs/plugin-development/cache-cluster.svg)
 
-- Each server has its own cache. Only resets travel between servers.
+- Each server has its own cache, and only resets travel between servers. The exception is a cache created with `distributed=true`, which the cluster service stores.
 - iDempiere 14 sends them through Hazelcast (default) or Redis. iDempiere 12 and 13 run the reset on every server and wait.
 - Other servers can show the old value for a moment.
 
@@ -75,9 +75,9 @@ The administrator can change cache sizes and cluster behavior without code. Thes
 
 | Property | Default | Effect |
 | --- | --- | --- |
-| `Cache.MaxSize` | `1000` | Entries per cache, if the code sets no limit |
+| `Cache.MaxSize` | `1000` | Entries per cache, if the code passes no limit. A limit of `0` in the code means no limit. |
 | `Cache.MaxSize.<cache name>` | none | Entries for one cache, overrides the code. Names are on the server monitor. |
-| `Cache.ExpireMinute` | `60` | Minutes without access before an entry expires |
+| `Cache.ExpireMinute` | `60` | Minutes without access before an entry expires. Cached `null` values do not expire. |
 | `Cache.ClusterResetDebounceTables` (14) | none | Tables whose resets to other servers are combined |
 | `Cache.ClusterResetDebounceMs` (14) | `1000` | Interval for those combined resets |
 | `Cache.ResetStaggerMaxMs` (14) | `500` | Maximum delay before other servers clear. `0` turns it off. |

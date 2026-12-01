@@ -171,9 +171,11 @@ private static final CCache<Integer, List<Integer>> s_activeIds =
 
         @Override
         public int size() {
+            // CacheMgt resets only caches with entries: stay visible while a query runs.
+            // Read the counter first: a load that ends after this read has already put.
+            boolean loading = s_activeIdsLoading.get() > 0;
             int size = super.size();
-            // CacheMgt resets only caches with entries: stay visible while a query runs
-            return size == 0 && s_activeIdsLoading.get() > 0 ? 1 : size;
+            return size == 0 && loading ? 1 : size;
         }
     };
 
@@ -326,6 +328,8 @@ if (count > 0)
 
 </details>
 
+- `scheduleCacheReset` sends nothing when this server has no cache for the table. If the code can run on a server that never loaded one, call `CacheMgt.get().reset(MCharge.Table_Name)` after the commit instead.
+
 ## Change many records in a batch
 
 Suspend resets, commit inside the suspended period, and reset the table once at the end.
@@ -340,9 +344,9 @@ try {
     // change many C_Charge records with trx.getTrxName(),
     // and call trx.commit(true) every few hundred records
     trx.commit(true); // throws SQLException
-} catch (Exception e) {
+} catch (Throwable t) {
     trx.rollback(); // close() would commit the failed chunk
-    throw e;
+    throw t;
 } finally {
     trx.close();
     CacheMgt.get().resumeTableCacheReset(MCharge.Table_Name);

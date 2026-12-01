@@ -26,14 +26,14 @@ Start from what the user reports. Most cases are solved by waiting a moment or b
 
 | What the user sees | Why | What to do |
 | --- | --- | --- |
-| A colleague still sees the old value for a few seconds | With several servers, the other server clears its copy a moment later. | Wait a few seconds and refresh. |
+| A colleague still sees the old value for a few seconds | With several servers, the other server clears its copy a moment later. | Wait a few seconds and refresh. If it stays, run **Cache Reset** and tell the developer. |
 | Data changed by a script, import or another application does not show | Only saves in iDempiere clear the copy. | Run **Cache Reset**. |
 | A System Configurator setting has no effect | Most settings apply after saving, but some are read only when the server starts, for example the map URLs of locations. | Check the setting's description. If it is read at startup, restart the server. |
 | A changed or deleted Table Validation Rule still applies (iDempiere 13 and later) | iDempiere does not clear this copy after the change. | Run **Cache Reset**. Logging in again does not help. |
 | A change to product category accounting, such as the costing method, is not used yet (iDempiere 13 and later) | iDempiere does not clear this copy after the change. It expires after 5 minutes without use. | Run **Cache Reset**. |
 | A changed translation still shows (iDempiere 11 and earlier) | Older releases did not clear translations. | Run **Cache Reset**, or update. Fixed in iDempiere 12. |
-| The web shop or app still shows an old price | iDempiere calculates product prices fresh on every request. An old price comes from a cache in the shop, app or CDN. | Clear the cache of the shop, app or CDN. |
-| Windows are slow during a large import | Saved records make open lookup fields reload again and again. | Run large imports outside working hours, or ask the developer to suspend cache resets during the import. |
+| The web shop or app still shows an old price | iDempiere calculates product prices on every request, but reads price list settings, such as the precision, from its copy. | Clear the cache of the shop, app or CDN. If price list settings were changed by a script, also run **Cache Reset**. |
+| Windows are slow during a large import | Saved records make open lookup fields reload again and again. | Run large imports outside working hours, or ask the developer to suspend cache resets during the import and reset the tables at the end. |
 | The error "PO is Immutable" | A program tried to change a copy from memory. This is a bug in the code, not a user mistake. | Report it to the developer with the steps to reproduce. |
 | The database is busy with millions of small queries | A memory cache is too small for the data, or code does not use it. | Ask the administrator to check the cache sizes on the server monitor. |
 

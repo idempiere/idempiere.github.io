@@ -19,7 +19,7 @@ A plug-in can change how its own caches react to resets. The caches themselves s
 | Subclass `CCache` | Override `reset()`, `reset(int)`, `resetByStringKey`, `newRecord` or `size()` | [List example](./caching-examples#cache-a-list-per-tenant) |
 | `CCache` with table name `null` that implements `CacheChangeListener` | Gets the resets of every table, also while empty | `ReferenceCache` in core's [`DefaultEvaluatee`](https://github.com/idempiere/idempiere/blob/master/org.adempiere.base/src/org/compiere/util/DefaultEvaluatee.java) |
 
-A `CacheChangeListener` only hears tables that have a cache on the server, and gets no `newRecord` notices.
+A `CacheChangeListener` only hears tables that have a cache on the server, and gets no `newRecord` notices. For one record, `CacheMgt` calls `reset(tableName, key)` with the bare record ID or UUID as `key`. If your keys contain the table name, build the key from both arguments. `ReferenceCache` stores `table|ID` but removes only `key`, so its entries stay until 1 minute without access.
 
 Not replaceable: `CacheMgt`, the storage behind each cache, and when `PO` sends resets.
 

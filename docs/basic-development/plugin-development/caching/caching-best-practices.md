@@ -37,11 +37,11 @@ What goes wrong in practice, why, and how to fix it. Start from what you see.
 | --- | --- | --- |
 | `PO is Immutable` | The object came from a cache | Use `getCopy` |
 | A new record is not found | The cache reads without your transaction | Read with `(ctx, id, trxName)` |
-| A new record is missing from a cached list | `newRecord` does nothing by default | Override `newRecord` |
-| A later record is still "not found" | A cached `null` stays | Clear misses in `newRecord`, or do not cache them |
+| A new record is missing from a cached list | `newRecord` does nothing by default | Override `newRecord`. It is called only for integer IDs: for other tables, use the full reset below. |
+| A later record is still "not found" | A cached `null` stays, and does not expire | Clear misses in `newRecord` (integer IDs only), or do not cache them |
 | Old value after SQL, even after an hour | Often-read entries never expire | `scheduleCacheReset` after the SQL |
 | Old value on another server for a moment | Resets reach other servers later | Read from the database where it matters |
-| A save does not clear the cache on other servers | The saving server never loaded the class that holds the cache, so it sends no reset | Keep the cache in the model class of its table |
+| A save does not clear the cache on other servers | `scheduleCacheReset` sends nothing when the saving server has no cache with that name | Keep the cache in the model class of its table. Elsewhere, for example after SQL, call `CacheMgt.get().reset(table)` after the commit. |
 | Stale values, key is a tenant ID | `reset(int)` removes only the key equal to the record ID | Override `reset(int)` |
 | Stale values on a table without a single integer ID (13 and later) | The reset carries the UUID | Schedule `CacheMgt.scheduleCacheReset(Table_Name, -1, false, get_TrxName())` in `afterSave` and `afterDelete` |
 | Old list after a reload | The cache was empty, so the reset was skipped | See the [list example](./caching-examples#cache-a-list-per-tenant) |
