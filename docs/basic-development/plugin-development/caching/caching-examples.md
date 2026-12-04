@@ -137,7 +137,13 @@ public static MMyCategory getByValue(Properties ctx, String value) {
 
 ## Cache a list per tenant
 
-A list needs three overrides: `reset(int)`, because the key is a tenant ID; `newRecord`, because a new record changes the list; and `size()`, because `CacheMgt` skips empty caches. The version check stops a query that started before a reset from storing the old list.
+A list needs three overrides:
+
+- `reset(int)`: a save passes the record ID, but the key is a tenant ID. The override looks up the record's tenant and clears only that list.
+- `newRecord`: a new record changes the list of its tenant.
+- `size()`: `CacheMgt` skips empty caches.
+
+The version check stops a query that started before a reset from storing the old list.
 
 <details>
 <summary>Show code</summary>
@@ -161,12 +167,20 @@ private static final CCache<Integer, List<Integer>> s_activeIds =
 
         @Override
         public int reset(int recordId) {
-            return reset(); // the key is a tenant ID, not a record ID
+            // The key is a tenant ID: clear only the tenant of the saved record
+            int clientId = DB.getSQLValue(null, "SELECT AD_Client_ID FROM " + Table_Name
+                + " WHERE " + Table_Name + "_ID=?", recordId);
+            if (clientId < 0)
+                return reset(); // record deleted, tenant unknown: clear all tenants
+            synchronized (s_activeIdsLock) {
+                s_activeIdsVersion++;
+                return remove(clientId) != null ? 1 : 0;
+            }
         }
 
         @Override
         public void newRecord(int record_ID) {
-            reset(); // a new record changes the list
+            reset(record_ID); // a new record changes the list of its tenant
         }
 
         @Override
@@ -209,7 +223,8 @@ public static List<Integer> getActiveIds(Properties ctx) {
 
 </details>
 
-- Imports: `java.util.Arrays`, `java.util.List`, `java.util.concurrent.atomic.AtomicInteger`.
+- Imports: `java.util.Arrays`, `java.util.List`, `java.util.concurrent.atomic.AtomicInteger`, `org.compiere.util.DB`.
+- The tenant lookup is one query per save, run after the commit on every server.
 
 ## Cache a value from several tables
 
@@ -328,7 +343,8 @@ if (count > 0)
 
 </details>
 
-- `scheduleCacheReset` sends nothing when this server has no cache for the table. If the code can run on a server that never loaded one, call `CacheMgt.get().reset(MCharge.Table_Name)` after the commit instead.
+- With a transaction name, `scheduleCacheReset` adds a transaction listener and resets after the commit. Without one, it resets at once.
+- It sends nothing when no cache for the table was created on this server yet, so other servers keep their old entries. If that can happen, add your own `TrxEventListener` to the transaction and call `CacheMgt.get().reset(MCharge.Table_Name)` in its `afterCommit`.
 
 ## Change many records in a batch
 
@@ -338,9 +354,9 @@ Suspend resets, commit inside the suspended period, and reset the table once at 
 <summary>Show code</summary>
 
 ```java
-CacheMgt.get().suspendTableCacheReset(MCharge.Table_Name);
 Trx trx = Trx.get(Trx.createTrxName("ChargeBatch"), true);
 try {
+    CacheMgt.get().suspendTableCacheReset(MCharge.Table_Name);
     // change many C_Charge records with trx.getTrxName(),
     // and call trx.commit(true) every few hundred records
     trx.commit(true); // throws SQLException
