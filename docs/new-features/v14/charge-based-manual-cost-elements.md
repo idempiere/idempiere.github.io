@@ -58,7 +58,7 @@ Standard Costing (`S`) is unchanged and excluded from `MCost.getManualCosts(...)
 
 ## Accounting examples
 
-### Sales Shipment
+### Sales shipment
 
 Suppose a Product has a material cost of 10.00 per unit (Average PO) and a Burden Cost Element mapped to Charge A with a fixed cost of 3.75 per unit. Shipping 2 units posts:
 
