@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" width="760" height="380" role="img" aria-labelledby="t d" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="t">One transaction, many accounting schemas</title>
+<desc id="d">A single transaction is posted to every accounting schema without replicating the transaction. Each accounting schema combines a chart of accounts, accrual or cash-based accounting, an accounting standard, a costing method and an accounting currency.</desc>
+<defs><marker id="ah-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker><marker id="as-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker><marker id="ah-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0c5f91"/></marker><marker id="as-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0c5f91"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker><marker id="as-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker><marker id="ah-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker><marker id="as-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker><marker id="ah-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6d28d9"/></marker><marker id="as-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6d28d9"/></marker></defs>
+<rect x="0.5" y="0.5" width="759" height="379" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+<rect x="475.0" y="25.0" width="250" height="150" rx="12" fill="#fdf4e7" stroke="#b45309" stroke-width="1" opacity=".9"/>
+<rect x="475.0" y="205.0" width="250" height="150" rx="12" fill="#f2ecfd" stroke="#6d28d9" stroke-width="1" opacity=".9"/>
+<path d="M200.0,190.0 L255.0,190.0" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-line)"/>
+<path d="M405.0,190.0 L440.0,190.0 L440.0,100.0 L475.0,100.0" fill="none" stroke="#b45309" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-amber)"/>
+<path d="M405.0,190.0 L440.0,190.0 L440.0,280.0 L475.0,280.0" fill="none" stroke="#6d28d9" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-violet)"/>
+<path d="M48.0,160.0 H188.0 L200.0,172.0 V212.0 Q200.0,220.0 192.0,220.0 H48.0 Q40.0,220.0 40.0,212.0 V168.0 Q40.0,160.0 48.0,160.0 Z" fill="#e9f6ed" stroke="#15803d" stroke-width="1.6"/>
+<path d="M188.0,160.0 V172.0 H200.0" fill="none" stroke="#15803d" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="40.0" y="170.0" width="4" height="40" rx="2" fill="#15803d"/>
+<text x="120.0" y="183.0" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Transaction</text>
+<text x="120.0" y="200.0" font-size="11" font-weight="450" fill="#475569" text-anchor="middle" dominant-baseline="central">stored once</text>
+<rect x="255.0" y="162.0" width="150" height="56" rx="6" fill="#e8f1f8" stroke="#0c5f91" stroke-width="1.6"/>
+<path d="M265.0,162.0 V218.0 M395.0,162.0 V218.0" stroke="#0c5f91" stroke-width="1.2" opacity=".6"/>
+<text x="330.0" y="181.9" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Accounting</text>
+<text x="330.0" y="198.1" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">rules</text>
+<text x="600.0" y="44.0" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Accounting Schema A</text>
+<text x="490.0" y="70.0" font-size="11.5" font-weight="500" fill="#475569" text-anchor="start" dominant-baseline="central">Chart of Accounts</text>
+<text x="712.0" y="70.0" font-size="11.5" font-weight="650" fill="#0f172a" text-anchor="end" dominant-baseline="central">Chart A</text>
+<text x="490.0" y="91.0" font-size="11.5" font-weight="500" fill="#475569" text-anchor="start" dominant-baseline="central">Accrual or cash-based</text>
+<text x="712.0" y="91.0" font-size="11.5" font-weight="650" fill="#0f172a" text-anchor="end" dominant-baseline="central">Accrual</text>
+<text x="490.0" y="112.0" font-size="11.5" font-weight="500" fill="#475569" text-anchor="start" dominant-baseline="central">Accounting standard</text>
+<text x="712.0" y="112.0" font-size="11.5" font-weight="650" fill="#0f172a" text-anchor="end" dominant-baseline="central">US GAAP</text>
+<text x="490.0" y="133.0" font-size="11.5" font-weight="500" fill="#475569" text-anchor="start" dominant-baseline="central">Costing method</text>
+<text x="712.0" y="133.0" font-size="11.5" font-weight="650" fill="#0f172a" text-anchor="end" dominant-baseline="central">Standard</text>
+<text x="490.0" y="154.0" font-size="11.5" font-weight="500" fill="#475569" text-anchor="start" dominant-baseline="central">Accounting currency</text>
+<text x="712.0" y="154.0" font-size="11.5" font-weight="650" fill="#0f172a" text-anchor="end" dominant-baseline="central">USD</text>
+<text x="600.0" y="224.0" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Accounting Schema B</text>
+<text x="490.0" y="250.0" font-size="11.5" font-weight="500" fill="#475569" text-anchor="start" dominant-baseline="central">Chart of Accounts</text>
+<text x="712.0" y="250.0" font-size="11.5" font-weight="650" fill="#0f172a" text-anchor="end" dominant-baseline="central">Chart B</text>
+<text x="490.0" y="271.0" font-size="11.5" font-weight="500" fill="#475569" text-anchor="start" dominant-baseline="central">Accrual or cash-based</text>
+<text x="712.0" y="271.0" font-size="11.5" font-weight="650" fill="#0f172a" text-anchor="end" dominant-baseline="central">Cash-based</text>
+<text x="490.0" y="292.0" font-size="11.5" font-weight="500" fill="#475569" text-anchor="start" dominant-baseline="central">Accounting standard</text>
+<text x="712.0" y="292.0" font-size="11.5" font-weight="650" fill="#0f172a" text-anchor="end" dominant-baseline="central">German HGB</text>
+<text x="490.0" y="313.0" font-size="11.5" font-weight="500" fill="#475569" text-anchor="start" dominant-baseline="central">Costing method</text>
+<text x="712.0" y="313.0" font-size="11.5" font-weight="650" fill="#0f172a" text-anchor="end" dominant-baseline="central">Average</text>
+<text x="490.0" y="334.0" font-size="11.5" font-weight="500" fill="#475569" text-anchor="start" dominant-baseline="central">Accounting currency</text>
+<text x="712.0" y="334.0" font-size="11.5" font-weight="650" fill="#0f172a" text-anchor="end" dominant-baseline="central">EUR</text>
+<text x="600.0" y="365.0" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" dominant-baseline="central" font-style="italic">Values are examples only.</text>
+</svg>
