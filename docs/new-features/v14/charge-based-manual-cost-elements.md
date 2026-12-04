@@ -74,7 +74,7 @@ Suppose a Product has a material cost of 10.00 per unit (Average PO) and a Burde
 
 When a component with material cost 20.00 and manual burden 4.00 is consumed to produce a finished good, the component line credits Product Asset for 20.00 and Charge A Expense for 4.00, and the finished good receives a rolled-up BOM cost of 24.00.
 
-### Project Issue
+### Project issue
 
 When a Product with material cost 20.00 and manual overhead 6.40 is issued to a Project, Project WIP (or Project Asset) is debited 26.40, Product Asset is credited 20.00, and Charge A Expense is credited 6.40. `C_ProjectIssue.CostAmt` stores `26.40` so reversing the issue restores `C_Project.ProjectBalanceAmt` by the exact original amount.
 
