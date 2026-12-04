@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 590" width="740" height="590" role="img" aria-labelledby="t d" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="t">Requisition to Pay</title>
+<desc id="d">A Requisition generates a Purchase Order. The Vendor Invoice and the Material Receipt are created from the Purchase Order and matched with it and with each other. The payment rule of the Vendor Invoice creates a Cash Book entry, an Open Item or a Payment, which is reconciled with the Bank Statement.</desc>
+<defs><marker id="ah-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker><marker id="as-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker><marker id="as-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker><marker id="ah-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker><marker id="as-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker><marker id="ah-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="as-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="ah-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/></marker><marker id="as-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/></marker></defs>
+<rect x="0.5" y="0.5" width="739" height="589" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+<path d="M245.0,70.0 L385.0,70.0" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-line)"/>
+<path d="M450.0,96.0 L450.0,150.0 L345.0,150.0 L345.0,192.0" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-line)"/>
+<path d="M490.0,96.0 L490.0,150.0 L600.0,150.0 L600.0,192.0" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-line)"/>
+<path d="M385.0,80.0 L300.0,80.0 L300.0,192.0" fill="none" stroke="#15803d" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#ah-green)" marker-start="url(#as-green)"/>
+<path d="M555.0,80.0 L690.0,80.0 L690.0,192.0" fill="none" stroke="#15803d" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#ah-green)" marker-start="url(#as-green)"/>
+<path d="M430.0,210.0 L515.0,210.0" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-line)"/>
+<path d="M430.0,234.0 L515.0,234.0" fill="none" stroke="#15803d" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#ah-green)" marker-start="url(#as-green)"/>
+<path d="M345.0,248.0 L345.0,300.0" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M120.0,300.0 L120.0,344.0" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-line)"/>
+<path d="M345.0,300.0 L345.0,344.0" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-line)"/>
+<path d="M590.0,300.0 L590.0,340.0" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-line)"/>
+<path d="M120.0,300.0 L590.0,300.0" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M270.0,370.0 L195.0,370.0" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-line)"/>
+<path d="M420.0,370.0 L500.0,370.0" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-line)"/>
+<path d="M560.0,400.0 L560.0,474.0" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-line)"/>
+<path d="M620.0,474.0 L620.0,400.0" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-line)"/>
+<path d="M103.0,44.0 H233.0 L245.0,56.0 V88.0 Q245.0,96.0 237.0,96.0 H103.0 Q95.0,96.0 95.0,88.0 V52.0 Q95.0,44.0 103.0,44.0 Z" fill="#e6f4f2" stroke="#0f766e" stroke-width="1.6"/>
+<path d="M233.0,44.0 V56.0 H245.0" fill="none" stroke="#0f766e" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="95.0" y="54.0" width="4" height="32" rx="2" fill="#0f766e"/>
+<text x="170.0" y="70.0" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Requisition</text>
+<path d="M393.0,44.0 H543.0 L555.0,56.0 V88.0 Q555.0,96.0 547.0,96.0 H393.0 Q385.0,96.0 385.0,88.0 V52.0 Q385.0,44.0 393.0,44.0 Z" fill="#e6f4f2" stroke="#0f766e" stroke-width="1.6"/>
+<path d="M543.0,44.0 V56.0 H555.0" fill="none" stroke="#0f766e" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="385.0" y="54.0" width="4" height="32" rx="2" fill="#0f766e"/>
+<text x="470.0" y="70.0" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Purchase Order</text>
+<path d="M268.0,192.0 H418.0 L430.0,204.0 V240.0 Q430.0,248.0 422.0,248.0 H268.0 Q260.0,248.0 260.0,240.0 V200.0 Q260.0,192.0 268.0,192.0 Z" fill="#e6f4f2" stroke="#0f766e" stroke-width="1.6"/>
+<path d="M418.0,192.0 V204.0 H430.0" fill="none" stroke="#0f766e" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="260.0" y="202.0" width="4" height="36" rx="2" fill="#0f766e"/>
+<text x="345.0" y="211.9" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Vendor</text>
+<text x="345.0" y="228.1" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Invoice</text>
+<path d="M523.0,192.0 H673.0 L685.0,204.0 V240.0 Q685.0,248.0 677.0,248.0 H523.0 Q515.0,248.0 515.0,240.0 V200.0 Q515.0,192.0 523.0,192.0 Z" fill="#e6f4f2" stroke="#0f766e" stroke-width="1.6"/>
+<path d="M673.0,192.0 V204.0 H685.0" fill="none" stroke="#0f766e" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="515.0" y="202.0" width="4" height="36" rx="2" fill="#0f766e"/>
+<text x="600.0" y="211.9" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Material Receipt</text>
+<text x="600.0" y="228.1" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">(Shipment)</text>
+<path d="M53.0,344.0 H183.0 L195.0,356.0 V388.0 Q195.0,396.0 187.0,396.0 H53.0 Q45.0,396.0 45.0,388.0 V352.0 Q45.0,344.0 53.0,344.0 Z" fill="#f1f5f9" stroke="#475569" stroke-width="1.6"/>
+<path d="M183.0,344.0 V356.0 H195.0" fill="none" stroke="#475569" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="45.0" y="354.0" width="4" height="32" rx="2" fill="#475569"/>
+<text x="120.0" y="370.0" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Cash Book</text>
+<path d="M278.0,344.0 H408.0 L420.0,356.0 V388.0 Q420.0,396.0 412.0,396.0 H278.0 Q270.0,396.0 270.0,388.0 V352.0 Q270.0,344.0 278.0,344.0 Z" fill="#e9f6ed" stroke="#15803d" stroke-width="1.6"/>
+<path d="M408.0,344.0 V356.0 H420.0" fill="none" stroke="#15803d" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="270.0" y="354.0" width="4" height="32" rx="2" fill="#15803d"/>
+<text x="345.0" y="370.0" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Open Item</text>
+<path d="M508.0,340.0 H668.0 L680.0,352.0 V392.0 Q680.0,400.0 672.0,400.0 H508.0 Q500.0,400.0 500.0,392.0 V348.0 Q500.0,340.0 508.0,340.0 Z" fill="#fdf4e7" stroke="#b45309" stroke-width="1.6"/>
+<path d="M668.0,340.0 V352.0 H680.0" fill="none" stroke="#b45309" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="500.0" y="350.0" width="4" height="40" rx="2" fill="#b45309"/>
+<text x="590.0" y="363.0" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Payment</text>
+<text x="590.0" y="380.0" font-size="11" font-weight="450" fill="#475569" text-anchor="middle" dominant-baseline="central">Credit Card, Check, ACH</text>
+<path d="M513.0,474.0 H663.0 L675.0,486.0 V518.0 Q675.0,526.0 667.0,526.0 H513.0 Q505.0,526.0 505.0,518.0 V482.0 Q505.0,474.0 513.0,474.0 Z" fill="#f1f5f9" stroke="#475569" stroke-width="1.6"/>
+<path d="M663.0,474.0 V486.0 H675.0" fill="none" stroke="#475569" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="505.0" y="484.0" width="4" height="32" rx="2" fill="#475569"/>
+<text x="590.0" y="500.0" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Bank Statement</text>
+<text x="315.0" y="59.0" font-size="11.5" font-weight="550" fill="#475569" text-anchor="middle" dominant-baseline="central" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">generate</text>
+<text x="398.0" y="150.0" font-size="11.5" font-weight="550" fill="#475569" text-anchor="middle" dominant-baseline="central" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">create from</text>
+<text x="548.0" y="150.0" font-size="11.5" font-weight="550" fill="#475569" text-anchor="middle" dominant-baseline="central" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">create from</text>
+<text x="300.0" y="128.0" font-size="11.5" font-weight="550" fill="#15803d" text-anchor="middle" dominant-baseline="central" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">match</text>
+<text x="690.0" y="128.0" font-size="11.5" font-weight="550" fill="#15803d" text-anchor="middle" dominant-baseline="central" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">match</text>
+<text x="472.5" y="199.0" font-size="11.5" font-weight="550" fill="#475569" text-anchor="middle" dominant-baseline="central" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">generate</text>
+<text x="472.5" y="246.0" font-size="11.5" font-weight="550" fill="#15803d" text-anchor="middle" dominant-baseline="central" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">match</text>
+<text x="355.0" y="290.0" font-size="11.5" font-weight="550" fill="#475569" text-anchor="start" dominant-baseline="central">payment rule</text>
+<text x="232.5" y="359.0" font-size="11.5" font-weight="550" fill="#475569" text-anchor="middle" dominant-baseline="central" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">paid via</text>
+<text x="460.0" y="359.0" font-size="11.5" font-weight="550" fill="#475569" text-anchor="middle" dominant-baseline="central" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">paid via</text>
+<text x="526.0" y="437.0" font-size="11.5" font-weight="550" fill="#475569" text-anchor="middle" dominant-baseline="central" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">reconcile</text>
+<text x="648.0" y="437.0" font-size="11.5" font-weight="550" fill="#475569" text-anchor="middle" dominant-baseline="central" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">create</text>
+<rect x="24" y="561" width="18" height="14" rx="4" fill="#e6f4f2" stroke="#0f766e" stroke-width="1.4"/>
+<text x="50" y="568" font-size="11.5" font-weight="500" fill="#475569" dominant-baseline="central">Purchase document</text>
+<path d="M184.8,568 h22" stroke="#15803d" stroke-width="1.8" stroke-dasharray="6 5"/>
+<text x="210.8" y="568" font-size="11.5" font-weight="500" fill="#475569" dominant-baseline="central">Matching</text>
+<rect x="288.0" y="561" width="18" height="14" rx="4" fill="#fdf4e7" stroke="#b45309" stroke-width="1.4"/>
+<text x="314.0" y="568" font-size="11.5" font-weight="500" fill="#475569" dominant-baseline="central">Payment</text>
+<rect x="384.8" y="561" width="18" height="14" rx="4" fill="#f1f5f9" stroke="#475569" stroke-width="1.4"/>
+<text x="410.8" y="568" font-size="11.5" font-weight="500" fill="#475569" dominant-baseline="central">Cash and bank</text>
+</svg>

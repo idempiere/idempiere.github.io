@@ -27,6 +27,15 @@ Founded in 2011 iDempiere is a powerful, Tier II, open-source ERP/CRM/SCM system
 - It has supporting ecosystem for a complete solution (BI, workflow, portals).
 - It costs a fraction of proprietary ERP.
 
+## Key facts
+
+- **Licence:** free and open source, under the GNU General Public License version 2. See the [licence file](https://github.com/idempiere/idempiere/blob/master/LICENSE.md) in the source repository.
+- **Modules:** sales (Quote to Cash), purchasing (Requisition to Pay), open items and payments, CRM, supply chain, accounting and reporting, and manufacturing, in one integrated system. See [How iDempiere is organized](/docs/business-overview/overview).
+- **Technology:** Java on OSGi, a web user interface built with ZK, and a PostgreSQL or Oracle database. See [Technical overview](/docs/business-overview/architecture/technical-overview).
+- **Extensibility:** the Application Dictionary for changes without code, and OSGi plug-ins for new logic, without changing the core. See [Customization and interfaces](/docs/business-overview/architecture/customization-and-interfaces).
+
+The [Business overview](/docs/business-overview/overview) explains how the functional backbone fits together.
+
 ## Try iDempiere online
 - [iDempiere 12 Kudos Stable](https://demo.globalqss.com/webui/)
 - [iDempiere 13 Dev Build](https://test.idempiere.org/webui/)

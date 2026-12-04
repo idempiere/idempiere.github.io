@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 690" width="800" height="690" role="img" aria-labelledby="t d" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="t">Performance analysis</title>
+<desc id="d">Transactions and manual journals go through the accounting engine, which uses the accounting defaults, to create accounting entries. The entries feed a multi-dimensional accounting cube, which is also used for revaluation, restatement and allocation. The report viewer shows the cube, reporting views and documents, supports drill across and drill down, and sends output to files (XML, PDF, Word, Excel) or a printer. Reports can be customised, and SQL tools read the business views.</desc>
+<defs><marker id="ah-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker><marker id="as-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker><marker id="ah-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0c5f91"/></marker><marker id="as-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0c5f91"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker><marker id="as-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker><marker id="ah-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker><marker id="as-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker><marker id="ah-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="as-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="ah-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/></marker><marker id="as-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/></marker><marker id="ah-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6d28d9"/></marker><marker id="as-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6d28d9"/></marker></defs>
+<rect x="0.5" y="0.5" width="799" height="689" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+<path d="M535.0,64.0 L445.0,64.0" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-line)"/>
+<path d="M140.0,90.0 L140.0,162.0" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-line)"/>
+<path d="M370.0,90.0 L370.0,130.0 L180.0,130.0 L180.0,162.0" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-line)"/>
+<path d="M315.0,190.0 L225.0,190.0" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-line)"/>
+<path d="M140.0,218.0 L140.0,287.0" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-line)"/>
+<path d="M225.0,315.0 L325.0,315.0" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-line)"/>
+<path d="M495.0,325.0 L630.0,325.0 L630.0,96.0" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M410.0,380.0 L410.0,558.0" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-line)"/>
+<path d="M140.0,486.0 L140.0,530.0 L380.0,530.0 L380.0,558.0" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-line)"/>
+<path d="M310.0,486.0 L310.0,512.0 L402.0,512.0 L402.0,558.0" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-line)"/>
+<path d="M225.0,600.0 L325.0,590.0" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-line)"/>
+<path d="M370.0,618.0 Q330.0,660.0 420.0,640.0" fill="none" stroke="#15803d" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-green)"/>
+<path d="M450.0,618.0 Q500.0,660.0 420.0,640.0" fill="none" stroke="#0c5f91" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-blue)"/>
+<path d="M685.0,440.0 L670.0,440.0" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-line)"/>
+<path d="M495.0,580.0 L580.0,560.0" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-line)"/>
+<path d="M495.0,604.0 L580.0,640.0" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-line)"/>
+<path d="M73.0,38.0 H203.0 L215.0,50.0 V82.0 Q215.0,90.0 207.0,90.0 H73.0 Q65.0,90.0 65.0,82.0 V46.0 Q65.0,38.0 73.0,38.0 Z" fill="#e9f6ed" stroke="#15803d" stroke-width="1.6"/>
+<path d="M203.0,38.0 V50.0 H215.0" fill="none" stroke="#15803d" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="65.0" y="48.0" width="4" height="32" rx="2" fill="#15803d"/>
+<text x="140.0" y="64.0" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Transaction</text>
+<path d="M303.0,38.0 H433.0 L445.0,50.0 V82.0 Q445.0,90.0 437.0,90.0 H303.0 Q295.0,90.0 295.0,82.0 V46.0 Q295.0,38.0 303.0,38.0 Z" fill="#f1f5f9" stroke="#475569" stroke-width="1.6"/>
+<path d="M433.0,38.0 V50.0 H445.0" fill="none" stroke="#475569" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="295.0" y="48.0" width="4" height="32" rx="2" fill="#475569"/>
+<text x="370.0" y="55.9" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Manual</text>
+<text x="370.0" y="72.1" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Journal</text>
+<rect x="535.0" y="32.0" width="190" height="64" rx="6" fill="#f2ecfd" stroke="#6d28d9" stroke-width="1.6"/>
+<path d="M545.0,32.0 V96.0 M715.0,32.0 V96.0" stroke="#6d28d9" stroke-width="1.2" opacity=".6"/>
+<text x="630.0" y="47.8" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Revaluation</text>
+<text x="630.0" y="64.0" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Restatement</text>
+<text x="630.0" y="80.2" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Allocation</text>
+<rect x="55.0" y="162.0" width="170" height="56" rx="6" fill="#e8f1f8" stroke="#0c5f91" stroke-width="1.6"/>
+<path d="M65.0,162.0 V218.0 M215.0,162.0 V218.0" stroke="#0c5f91" stroke-width="1.2" opacity=".6"/>
+<text x="140.0" y="181.9" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Accounting</text>
+<text x="140.0" y="198.1" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Engine</text>
+<path d="M338.3333333333333,162.0 H461.6666666666667 L485.0,190 L461.6666666666667,218.0 H338.3333333333333 L315.0,190 Z" fill="#f1f5f9" stroke="#475569" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="400.0" y="181.9" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Accounting</text>
+<text x="400.0" y="198.1" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Defaults</text>
+<path d="M63.0,287.0 H213.0 L225.0,299.0 V335.0 Q225.0,343.0 217.0,343.0 H63.0 Q55.0,343.0 55.0,335.0 V295.0 Q55.0,287.0 63.0,287.0 Z" fill="#e8f1f8" stroke="#0c5f91" stroke-width="1.6"/>
+<path d="M213.0,287.0 V299.0 H225.0" fill="none" stroke="#0c5f91" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="55.0" y="297.0" width="4" height="36" rx="2" fill="#0c5f91"/>
+<text x="140.0" y="306.9" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Accounting</text>
+<text x="140.0" y="323.1" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Entry</text>
+<path d="M356.9,270.0 H463.1 L495.0,301.9 V348.1 L463.1,380.0 H356.9 L325.0,348.1 V301.9 Z" fill="#e6f4f2" stroke="#0f766e" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="410.0" y="300.6" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Multi-</text>
+<text x="410.0" y="316.9" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Dimensional</text>
+<text x="410.0" y="333.1" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Accounting</text>
+<text x="410.0" y="349.4" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Cube</text>
+<path d="M73.0,434.0 H203.0 L215.0,446.0 V478.0 Q215.0,486.0 207.0,486.0 H73.0 Q65.0,486.0 65.0,478.0 V442.0 Q65.0,434.0 73.0,434.0 Z" fill="#e9f6ed" stroke="#15803d" stroke-width="1.6"/>
+<path d="M203.0,434.0 V446.0 H215.0" fill="none" stroke="#15803d" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="65.0" y="444.0" width="4" height="32" rx="2" fill="#15803d"/>
+<text x="140.0" y="451.9" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Reporting</text>
+<text x="140.0" y="468.1" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">View</text>
+<path d="M243.0,434.0 H373.0 L385.0,446.0 V478.0 Q385.0,486.0 377.0,486.0 H243.0 Q235.0,486.0 235.0,478.0 V442.0 Q235.0,434.0 243.0,434.0 Z" fill="#e9f6ed" stroke="#15803d" stroke-width="1.6"/>
+<path d="M373.0,434.0 V446.0 H385.0" fill="none" stroke="#15803d" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="235.0" y="444.0" width="4" height="32" rx="2" fill="#15803d"/>
+<text x="310.0" y="460.0" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Document</text>
+<ellipse cx="410" cy="590" rx="85.0" ry="32.0" fill="#fdf4e7" stroke="#b45309" stroke-width="1.6"/>
+<text x="410.0" y="581.9" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Report</text>
+<text x="410.0" y="598.1" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Viewer</text>
+<path d="M78.33333333333334,572.0 H201.66666666666666 L225.0,600 L201.66666666666666,628.0 H78.33333333333334 L55.0,600 Z" fill="#f1f5f9" stroke="#475569" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="140.0" y="591.9" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Customize</text>
+<text x="140.0" y="608.1" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Reports</text>
+<path d="M538.0,414.0 H658.0 L670.0,426.0 V458.0 Q670.0,466.0 662.0,466.0 H538.0 Q530.0,466.0 530.0,458.0 V422.0 Q530.0,414.0 538.0,414.0 Z" fill="#f1f5f9" stroke="#475569" stroke-width="1.6"/>
+<path d="M658.0,414.0 V426.0 H670.0" fill="none" stroke="#475569" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="530.0" y="424.0" width="4" height="32" rx="2" fill="#475569"/>
+<text x="600.0" y="431.9" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Business</text>
+<text x="600.0" y="448.1" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">View</text>
+<rect x="685.0" y="420.0" width="90" height="40" rx="20.0" fill="#475569" stroke="#475569" stroke-width="1.6"/>
+<text x="730.0" y="440.0" font-size="12.5" font-weight="600" fill="#ffffff" text-anchor="middle" dominant-baseline="central">SQL Tools</text>
+<path d="M580.0,535.0 A80.0,8 0 0 1 740.0,535.0 V585.0 A80.0,8 0 0 1 580.0,585.0 Z" fill="#f1f5f9" stroke="#475569" stroke-width="1.6"/>
+<path d="M580.0,535.0 A80.0,8 0 0 0 740.0,535.0" fill="none" stroke="#475569" stroke-width="1.6"/>
+<text x="660.0" y="557.0" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">File</text>
+<text x="660.0" y="574.0" font-size="11" font-weight="450" fill="#475569" text-anchor="middle" dominant-baseline="central">XML, PDF, Word, Excel</text>
+<rect x="580.0" y="618.0" width="160" height="44" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.6"/>
+<text x="660.0" y="640.0" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Printer</text>
+<text x="318.0" y="660.0" font-size="11.5" font-weight="600" fill="#15803d" text-anchor="middle" dominant-baseline="central">drill across</text>
+<text x="512.0" y="660.0" font-size="11.5" font-weight="600" fill="#0c5f91" text-anchor="middle" dominant-baseline="central">drill down</text>
+</svg>
