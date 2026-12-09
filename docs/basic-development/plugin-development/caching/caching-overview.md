@@ -54,7 +54,7 @@ A cache entry is cleared after the database change is committed, not before. Som
 | Rollback | Nothing |
 | New record | Nothing, by default |
 | SQL script, import by script, other application | Nothing: run **Cache Reset** |
-| Cache is empty | The reset is skipped |
+| Cache is empty | The reset is skipped. In 14, a running load that stores with `putIfNotReset` still drops its value. |
 | Table without a single integer ID (13 and later) | Removes only the entry keyed by the UUID |
 
 Details and fixes: [Rules and gotchas](./caching-best-practices).
@@ -89,5 +89,5 @@ The server monitor lists caches with size, hits and misses at `/idempiereMonitor
 The source code, tickets and libraries behind this section.
 
 - Source: [`CCache`](https://github.com/idempiere/idempiere/blob/master/org.adempiere.base/src/org/compiere/util/CCache.java), [`CacheMgt`](https://github.com/idempiere/idempiere/blob/master/org.adempiere.base/src/org/compiere/util/CacheMgt.java), [`ImmutablePOCache`](https://github.com/idempiere/idempiere/blob/master/org.adempiere.base/src/org/idempiere/cache/ImmutablePOCache.java), [`CacheTest`](https://github.com/idempiere/idempiere/blob/master/org.idempiere.test/src/org/idempiere/test/performance/CacheTest.java)
-- Tickets: [IDEMPIERE-4287](https://idempiere.atlassian.net/browse/IDEMPIERE-4287) immutable objects, [IDEMPIERE-5267](https://idempiere.atlassian.net/browse/IDEMPIERE-5267) size per cache, [IDEMPIERE-6851](https://idempiere.atlassian.net/browse/IDEMPIERE-6851) reset after commit, [IDEMPIERE-6989](https://idempiere.atlassian.net/browse/IDEMPIERE-6989) Redis, [IDEMPIERE-7090](https://idempiere.atlassian.net/browse/IDEMPIERE-7090) cluster resets
+- Tickets: [IDEMPIERE-4287](https://idempiere.atlassian.net/browse/IDEMPIERE-4287) immutable objects, [IDEMPIERE-5267](https://idempiere.atlassian.net/browse/IDEMPIERE-5267) size per cache, [IDEMPIERE-6851](https://idempiere.atlassian.net/browse/IDEMPIERE-6851) reset after commit, [IDEMPIERE-6989](https://idempiere.atlassian.net/browse/IDEMPIERE-6989) Redis, [IDEMPIERE-7090](https://idempiere.atlassian.net/browse/IDEMPIERE-7090) cluster resets, [IDEMPIERE-7240](https://idempiere.atlassian.net/browse/IDEMPIERE-7240) load during a reset, [IDEMPIERE-7241](https://idempiere.atlassian.net/browse/IDEMPIERE-7241) failed resets under load
 - Libraries: [Caffeine](https://github.com/ben-manes/caffeine/wiki), [Hazelcast](https://docs.hazelcast.com/hazelcast/latest/), [Redisson](https://redisson.org/docs/), [caching patterns](https://docs.aws.amazon.com/whitepapers/latest/database-caching-strategies-using-redis/caching-patterns.html) (AWS)

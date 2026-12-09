@@ -17,6 +17,7 @@ Follow these when you write cache code. Each one prevents a gotcha below.
 | Rule | Why |
 | --- | --- |
 | Use `MCharge.get(ctx, id)`, not `new MCharge(ctx, id, trxName)` | The constructor always queries the database |
+| After a miss, read `getResetGeneration()` before the load and store with `putIfNotReset`, or use `computeIfAbsent` (14) | A save that commits during the load would leave the old value in the cache |
 | Change records through `getCopy(ctx, id, trxName)` | Cached objects are shared and read-only |
 | In your own transaction, read with `(ctx, id, trxName)` | The cache cannot see uncommitted data, also in 2Pack |
 | Name the cache after its table and key it by the record ID | A save clears entries by table name and record ID |
@@ -44,7 +45,8 @@ What goes wrong in practice, why, and how to fix it. Start from what you see.
 | Server B keeps an old value after a save on server A | No code on server A had created the cache yet, so the save sent no reset | Keep the cache in the model class of its table: a save loads that class, and with it the cache |
 | Old value in a cache keyed by a tenant ID or another number | A save removes only the entry whose key equals the record ID | Override `reset(int)`, see the [list example](./caching-examples#cache-a-list-per-tenant) |
 | Stale values on a table without a single integer ID (13 and later) | The reset carries the UUID | Schedule `CacheMgt.scheduleCacheReset(Table_Name, -1, false, get_TrxName())` in `afterSave` and `afterDelete` |
-| A cached list misses a change saved while the list was loading | The cache was still empty when the reset came, and `CacheMgt` skips empty caches. The load then stored the old list. | Override `size()` and check a version, see the [list example](./caching-examples#cache-a-list-per-tenant) |
+| Old value for a long time after a save, mostly under load (REST, many users) | A load that read the record before the save stored it after the reset. In 12 and 13 an empty cache is not reset at all, so its first load always wins. | In 14, store with `putIfNotReset`. In 12 and 13, see the [list example](./caching-examples#cache-a-list-per-tenant). |
+| Under load, some caches of a table keep old values after a save (12 and 13) | A reset failed with `NoSuchElementException` and stopped before the table's other caches ([IDEMPIERE-7241](https://idempiere.atlassian.net/browse/IDEMPIERE-7241)) | Fixed in 14. Until then, run **Cache Reset**. |
 | Data for another language, role or tenant | The key misses something the value depends on | Complete the key |
 | `Cache.MaxSize.<table>` does nothing | It needs the cache name | Look it up on the server monitor |
 | Lookups reload during an import | Every save resets the table | Suspend resets, see [batch example](./caching-examples#change-many-records-in-a-batch) |

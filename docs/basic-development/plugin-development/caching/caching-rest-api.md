@@ -40,5 +40,7 @@ Caching problems that REST users found in production and that were fixed in core
 | "PO is Immutable" when running a report | [IDEMPIERE-5413](https://idempiere.atlassian.net/browse/IDEMPIERE-5413) | 9, 10 |
 | Hazelcast unstable in containers: Redis added | [IDEMPIERE-6989](https://idempiere.atlassian.net/browse/IDEMPIERE-6989) | 14 |
 | Cluster resets on Redis, with stagger and debounce | [IDEMPIERE-7090](https://idempiere.atlassian.net/browse/IDEMPIERE-7090) | 14 |
+| A value read during a save stayed cached under API read load | [IDEMPIERE-7240](https://idempiere.atlassian.net/browse/IDEMPIERE-7240) | 14 |
+| A reset under concurrent load left other caches of the table old | [IDEMPIERE-7241](https://idempiere.atlassian.net/browse/IDEMPIERE-7241) | 14 |
 
 Open: [IDEMPIERE-4466](https://idempiere.atlassian.net/browse/IDEMPIERE-4466), flexible locator cache size. Until then, use `-DCache.MaxSize.M_Locator`.

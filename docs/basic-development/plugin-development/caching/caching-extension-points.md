@@ -17,6 +17,7 @@ A plug-in can change how its own caches react to resets. The caches themselves s
 | Extension point | What it does | Example |
 | --- | --- | --- |
 | Subclass `CCache` | Override `reset()`, `reset(int)`, `resetByStringKey`, `newRecord` or `size()` | [List example](./caching-examples#cache-a-list-per-tenant) |
+| `getResetGeneration`, `putIfNotReset`, `markReset` (14) | Store a loaded value only if no reset came during the load. Call `markReset()` in your own reset override. | [List example](./caching-examples#cache-a-list-per-tenant) |
 | `CCache` with table name `null` that implements `CacheChangeListener` | Gets the resets of every table, also while empty | `ReferenceCache` in core's [`DefaultEvaluatee`](https://github.com/idempiere/idempiere/blob/master/org.adempiere.base/src/org/compiere/util/DefaultEvaluatee.java) |
 
 A `CacheChangeListener` only hears tables that have a cache on the server, and gets no `newRecord` notices. For one record, `CacheMgt` calls `reset(tableName, key)` with the bare record ID or UUID as `key`. If your keys contain the table name, build the key from both arguments. `ReferenceCache` stores `table|ID` but removes only `key`, so its entries stay until 1 minute without access.

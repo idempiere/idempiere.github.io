@@ -10,6 +10,8 @@ last_reviewed: 2026-11-28
 
 The examples use a custom table `MY_Category` with an integer ID, `Value` and `Name`. `Query` returns `MMyCategory` only with a [model factory](../plugin-modelfactory). Applies to iDempiere 12 and later, on Java 17 or later.
 
+The code is for iDempiere 14. It reads `getResetGeneration()` before a load and stores with `putIfNotReset`, so a save that commits during the load does not leave the old value in the cache ([IDEMPIERE-7240](https://idempiere.atlassian.net/browse/IDEMPIERE-7240)). In 12 and 13, call `put` without the generation. A load that runs during a save can then store the old value; the [list example](#cache-a-list-per-tenant) shows a workaround.
+
 ## Cache model objects by ID
 
 The pattern of core's `MCharge`. `X_MY_Category` is the generated class.
@@ -48,9 +50,12 @@ public class MMyCategory extends X_MY_Category implements ImmutablePOSupport {
         MMyCategory category = s_cache.get(ctx, MY_Category_ID, e -> new MMyCategory(ctx, e));
         if (category != null)
             return category;
+        long resetGeneration = s_cache.getResetGeneration(); // before the load
         category = new MMyCategory(ctx, MY_Category_ID, (String) null);
         if (category.get_ID() == MY_Category_ID) {
-            s_cache.put(MY_Category_ID, category, e -> new MMyCategory(Env.getCtx(), e));
+            // Not stored if a save reset the cache during the load
+            s_cache.putIfNotReset(MY_Category_ID, category,
+                e -> new MMyCategory(Env.getCtx(), e), resetGeneration);
             return category;
         }
         return null;
@@ -98,6 +103,7 @@ public class MMyCategory extends X_MY_Category implements ImmutablePOSupport {
 
 </details>
 
+- This is the pattern of core's `MTax.get` in iDempiere 14.
 - The copy constructors and `markImmutable` are required.
 - Copy child objects, such as lines, in the copy constructor.
 
@@ -119,13 +125,15 @@ public static MMyCategory getByValue(Properties ctx, String value) {
     MMyCategory category = s_cacheByValue.get(ctx, key, e -> new MMyCategory(ctx, e));
     if (category != null)
         return category;
+    long resetGeneration = s_cacheByValue.getResetGeneration();
     category = new Query(ctx, Table_Name, "AD_Client_ID=? AND Value=?", null)
         .setParameters(clientId, value)
         .setOnlyActiveRecords(true)
         .first();
     // Do not cache a miss: creating the record later would not remove it.
     if (category != null)
-        s_cacheByValue.put(key, category, e -> new MMyCategory(Env.getCtx(), e));
+        s_cacheByValue.putIfNotReset(key, category,
+            e -> new MMyCategory(Env.getCtx(), e), resetGeneration);
     return category;
 }
 ```
@@ -133,20 +141,59 @@ public static MMyCategory getByValue(Properties ctx, String value) {
 </details>
 
 - Only for small tables: the cache has no size limit.
-- A query just before a save can put the old row back. Where that matters, use the version check of the next example.
 
 ## Cache a list per tenant
 
-A list needs three overrides:
+A list needs two overrides:
 
 - `reset(int)`: a save passes the record ID, but the key is a tenant ID. The override looks up the record's tenant and clears only that list.
 - `newRecord`: a new record changes the list of its tenant.
-- `size()`: `CacheMgt` skips empty caches.
 
-The version check stops a query that started before a reset from storing the old list.
+In iDempiere 14, `computeIfAbsent` does not store a list that was loaded while a reset came.
 
 <details>
-<summary>Show code</summary>
+<summary>Show code: iDempiere 14</summary>
+
+```java
+private static final CCache<Integer, List<Integer>> s_activeIds =
+    new CCache<>(Table_Name, Table_Name + "|ActiveIDs", 5, 0, false, 0) {
+        private static final long serialVersionUID = 1L;
+
+        @Override
+        public int reset(int recordId) {
+            // The key is a tenant ID: clear only the tenant of the saved record
+            int clientId = DB.getSQLValue(null, "SELECT AD_Client_ID FROM " + Table_Name
+                + " WHERE " + Table_Name + "_ID=?", recordId);
+            if (clientId < 0)
+                return reset(); // record deleted, tenant unknown: clear all tenants
+            markReset(); // a load running now does not store its list
+            return remove(clientId) != null ? 1 : 0;
+        }
+
+        @Override
+        public void newRecord(int record_ID) {
+            reset(record_ID); // a new record changes the list of its tenant
+        }
+    };
+
+public static List<Integer> getActiveIds(Properties ctx) {
+    int clientId = Env.getAD_Client_ID(ctx);
+    return s_activeIds.computeIfAbsent(clientId, id -> Arrays.stream(
+            new Query(ctx, Table_Name, "AD_Client_ID=?", null)
+                .setParameters(id)
+                .setOnlyActiveRecords(true)
+                .setOrderBy("Name")
+                .getIDs())
+        .boxed().toList()); // unmodifiable: callers share it
+}
+```
+
+</details>
+
+In iDempiere 12 and 13, also override `size()`, because `CacheMgt` skips empty caches, and keep a version counter, so a query that started before a reset does not store the old list.
+
+<details>
+<summary>Show code: iDempiere 12 and 13</summary>
 
 ```java
 private static final Object s_activeIdsLock = new Object();
@@ -223,7 +270,7 @@ public static List<Integer> getActiveIds(Properties ctx) {
 
 </details>
 
-- Imports: `java.util.Arrays`, `java.util.List`, `java.util.concurrent.atomic.AtomicInteger`, `org.compiere.util.DB`.
+- Imports: `java.util.Arrays`, `java.util.List`, `org.compiere.util.DB`, and for 12 and 13 `java.util.concurrent.atomic.AtomicInteger`.
 - The tenant lookup is one query per save, run after the commit on every server.
 
 ## Cache a value from several tables
@@ -264,6 +311,7 @@ public final class BPGroupPriceListCache {
         Integer id = s_cache.get(key);
         if (id != null)
             return id;
+        long resetGeneration = s_cache.getResetGeneration();
         id = DB.getSQLValueEx(null,
             "SELECT COALESCE("
             + "(SELECT pl.M_PriceList_ID FROM C_BP_Group g"
@@ -274,7 +322,7 @@ public final class BPGroupPriceListCache {
             + "-1) FROM DUAL",
             C_BP_Group_ID, clientId);
         // -1 is cached too: the handler clears the cache when a price list is created
-        s_cache.put(key, id);
+        s_cache.putIfNotReset(key, id, resetGeneration);
         return id;
     }
 }
@@ -322,7 +370,6 @@ public class BPGroupPriceListCacheHandler extends AbstractEventHandler {
 </details>
 
 - `init()` registers the cache on every server, so a save on any server sends the reset.
-- A query just before a save can put the old value back. Where that matters, use the version check of the [list example](#cache-a-list-per-tenant).
 - Register the handler as in [Event handlers](../plugin-eventhandler).
 
 ## Clear the cache after SQL
@@ -394,6 +441,7 @@ public static Map<Integer, MMyCategory> getAll(Properties ctx, Collection<Intege
         else
             missing.add(id);
     }
+    long resetGeneration = s_cache.getResetGeneration(); // before the queries
     // Oracle allows at most 1000 values in an IN list
     for (int from = 0; from < missing.size(); from += 1000) {
         List<Integer> chunk = missing.subList(from, Math.min(from + 1000, missing.size()));
@@ -401,8 +449,9 @@ public static Map<Integer, MMyCategory> getAll(Properties ctx, Collection<Intege
         List<MMyCategory> loaded =
             new Query(ctx, Table_Name, "MY_Category_ID IN (" + in + ")", null).list();
         for (MMyCategory category : loaded) {
-            // put marks the object immutable, so it can be returned as it is
-            s_cache.put(category.get_ID(), category, e -> new MMyCategory(Env.getCtx(), e));
+            // marks the object immutable, also when it is not stored
+            s_cache.putIfNotReset(category.get_ID(), category,
+                e -> new MMyCategory(Env.getCtx(), e), resetGeneration);
             result.put(category.get_ID(), category);
         }
     }
@@ -432,13 +481,14 @@ public static CategoryInfo getInfo(int MY_Category_ID) {
     CategoryInfo info = s_info.get(MY_Category_ID);
     if (info != null)
         return info;
+    long resetGeneration = s_info.getResetGeneration();
     String sql = "SELECT Value, Name FROM MY_Category WHERE MY_Category_ID=?";
     try (PreparedStatement pstmt = DB.prepareStatement(sql, null)) {
         pstmt.setInt(1, MY_Category_ID);
         try (ResultSet rs = pstmt.executeQuery()) {
             if (rs.next()) {
                 info = new CategoryInfo(MY_Category_ID, rs.getString(1), rs.getString(2));
-                s_info.put(MY_Category_ID, info);
+                s_info.putIfNotReset(MY_Category_ID, info, resetGeneration);
             }
         }
     } catch (SQLException e) {
@@ -474,9 +524,11 @@ public static BigDecimal getPrice(int clientId, int MY_Category_ID) {
         return running.join(); // another thread is computing it
     try {
         price = s_prices.get(key); // it may have finished meanwhile
-        if (price == null)
+        if (price == null) {
+            long resetGeneration = s_prices.getResetGeneration();
             price = computePrice(clientId, MY_Category_ID); // your expensive code
-        s_prices.put(key, price);
+            s_prices.putIfNotReset(key, price, resetGeneration);
+        }
         mine.complete(price);
         return price;
     } catch (RuntimeException | Error e) {
@@ -492,3 +544,4 @@ public static BigDecimal getPrice(int clientId, int MY_Category_ID) {
 
 - `computePrice` must not return `null`.
 - Do not compute inside `ConcurrentHashMap.computeIfAbsent`: it blocks other keys.
+- `CCache.computeIfAbsent` (14) holds no lock while it loads, so several threads can compute the same key at once. This example lets only one compute.
