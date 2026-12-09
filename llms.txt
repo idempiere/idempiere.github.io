@@ -217,6 +217,7 @@ This file contains links to documentation sections following the llmstxt.org sta
 - [Extensible Report Content Generation](https://docs.idempiere.org/docs/new-features/v13/extensible-report-content-generation.md): UI-independent OSGi extension points for report rendering and post-processing.
 - [Form Customization](https://docs.idempiere.org/docs/new-features/v13/form-customization.md): Allow cosmetic customization on forms at tenant level
 - [New Accounting Dimensions](https://docs.idempiere.org/docs/new-features/v13/new-accounting-dimensions.md): in iDempiere, Activity use for cost center as well as department.
+- [Notify email on MFA failure](https://docs.idempiere.org/docs/new-features/v13/notify-email-on-mfa-failure.md): Send an email notification to users when a multi-factor authentication validation attempt fails.
 - [Override Workflow Responsible](https://docs.idempiere.org/docs/new-features/v13/override-workflow-responsible.md): Workflow are normally defined at system tenant.
 - [Read Access To Tables Not In Role Table Access List](https://docs.idempiere.org/docs/new-features/v13/read-access-to-tables-not-in-role-table-access-list.md): Read Access To Tables Not In Role Table Access List: a New Feature in iDempiere 13.
 - [Record attributes For Decluttering Configuration](https://docs.idempiere.org/docs/new-features/v13/record-attributes-for-decluttering-configuration.md): In Application dictionary object like Tab, Table or Column, if we have to add any configuration which are rarely have value, then we keep adding co...
