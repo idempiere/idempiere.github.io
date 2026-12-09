@@ -1,6 +1,6 @@
 ---
 sidebar_label: Editable Multiple Selection Search
-sidebar_position: 2
+sidebar_position: 9
 description: New field type that selects several records in an Info Window and sends the values edited in its editable columns to the process.
 tags:
   - functional
@@ -10,12 +10,6 @@ last_reviewed: 2026-12-08
 ---
 
 # Multiple selection with editable Info Window columns
-
-:::warning Not Yet in Stable Release
-
-This feature is not yet part of a stable iDempiere release and may change.
-
-:::
 
 **Goal:** Functional  
 **Developer:** [Lucas Pultz](https://github.com/pultzlucas)  
