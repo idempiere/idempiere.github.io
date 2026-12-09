@@ -6,7 +6,7 @@ tags:
   - functional
   - development
 applies_to: ">=14"
-last_reviewed: 2026-12-08
+last_reviewed: 2026-12-09
 ---
 
 # Multiple selection with editable Info Window columns
@@ -28,7 +28,7 @@ A new reference, **Chosen Multiple Selection Search Editable**, of type Data Typ
 
 1. The field opens the Info Window of the referenced table in multiple selection mode.
 2. The Info Window columns with **Read Only** unchecked become editable on the selected rows.
-3. Only the columns the user changed are kept, together with the selected records. A column changed back to its original value is not kept.
+3. Only the columns the user changed are kept, together with the selected records. A column changed back to its original value is not kept, and neither is a column changed to an empty (null) value, so the process cannot tell it from an unchanged column.
 4. The field shows the edited values next to each record, for example `Oak_Oak Tree (Name: Oak Tree 2)`.
 5. In the process class, the new `@ParameterEditable` annotation fills a map with the selected records and their edited columns.
 
@@ -57,7 +57,7 @@ A new reference, **Chosen Multiple Selection Search Editable**, of type Data Typ
 
 6. Run the process.
 
-The field keeps the records already selected. Opening the Info Window again adds the new selection and its edited values to the field.
+The field keeps the records already selected. Opening the Info Window again adds the new selection and its edited values to the field. A record that is already in the field and is selected again gets only the values edited this time, so selecting it again without editing clears its edited values. To remove a record from the field, click the x of its item.
 
 ## Technical notes
 
@@ -67,7 +67,7 @@ The parameter value is stored in `AD_PInstance_Para.P_String` in this format:
 ID[ColumnName:Value,ColumnName:Value];ID;ID[ColumnName:Value]
 ```
 
-The column names are the column names of the Info Window columns. The class `org.compiere.util.EditableMultiSelection` formats and parses this value.
+The column names are the column names of the Info Window columns. The reserved characters `\`, `;`, `,`, `[`, `]` and `:` are escaped with a backslash in the column names and values. For example, the Name `Oak, red` is stored as `123[Name:Oak\, red]`. The class `org.compiere.util.EditableMultiSelection` formats and parses this value, removing the escapes.
 
 In the process class, declare the parameter with the `@ParameterEditable` annotation. It matches the class field with the process parameter using the same rules as `@Parameter`, and sets a map of record ID to a map of column name to value, in selection order:
 
