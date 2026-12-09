@@ -28,7 +28,7 @@ Follow these when you write cache code. Each one prevents a gotcha below.
 | Change data with `PO` saves. Use direct SQL only for performance, and then call `CacheMgt.scheduleCacheReset` | Only `PO` saves clear caches |
 | Size the cache for the data | A small cache evicts and reloads |
 | Keep the cache in the model class of its table | A server sends a reset only for caches it has loaded |
-| Cache only data that is read much more often than it changes | Every save removes entries on every server: the saved record, or the whole cache when its keys are not record IDs. On a table that changes often, entries are removed before they are reused. |
+| Cache only data that is read much more often than it changes | A save removes cached entries: by default the entry whose key is the record ID, or the whole cache when its keys are not integers. On a table that changes often, entries are removed before they are reused. |
 
 ## Gotchas
 
