@@ -1,0 +1,7 @@
+// Cloudflare Worker for the docs MCP endpoint (/mcp). See worker.js.
+// Deploy: npm run build && npx wrangler deploy
+{
+  "name": "idempiere-docs-mcp",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-09"
+}

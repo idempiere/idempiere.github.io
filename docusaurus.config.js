@@ -116,7 +116,27 @@ const config = {
         ignoreFiles: llmsExcludedDirs.map((dir) => `${dir}/**`),
       },
     ],
-],
+    [
+      // MCP server for AI agents: builds build/mcp/bundle.json, which
+      // worker.js serves at /mcp. See wrangler.jsonc.
+      'docusaurus-plugin-mcp-server',
+      {
+        server: {
+          name: 'idempiere-docs',
+          version: '1.0.0',
+          // TODO: verify — public MCP hostname, decided by the iDempiere
+          // maintainers who own the Cloudflare account.
+          ...(process.env.MCP_SERVER_URL && { url: process.env.MCP_SERVER_URL }),
+        },
+        excludeRoutes: [
+          '/404*',
+          '/search*',
+          '/docs/tags/**',
+          ...llmsExcludedDirs.map((dir) => `/docs/${dir}/**`),
+        ],
+      },
+    ],
+  ],
 
   customFields: {
     llmsExcludedDirs,

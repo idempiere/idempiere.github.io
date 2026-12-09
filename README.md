@@ -92,3 +92,22 @@ The purpose of this section is to offer a cheatsheet for adding a new locale and
   - Start translating...
   - Note: copying over the files to be translated is essentially like forking the documentation. It is recommended that you wait until the English docs are near-complete before copying over the content to minimize syncing efforts for future edits.
 
+
+## MCP server for AI agents
+
+AI agents (Claude Code, Cursor, VS Code and others) can search these docs through an [MCP](https://modelcontextprotocol.io) endpoint. The [docusaurus-plugin-mcp-server](https://github.com/scalvert/docusaurus-plugin-mcp-server) plugin builds a search index of every page into `build/mcp/`. A Cloudflare Worker (`worker.js`) serves it at `/mcp`. The site itself stays on GitHub Pages.
+
+The endpoint has two tools: `docs_search` finds the matching pages and sections, and `docs_fetch` returns a page as Markdown.
+
+<!-- TODO: verify — add the public endpoint URL and the `claude mcp add` command once the Worker is deployed. -->
+
+To try it locally:
+
+```shell
+npm run build
+npx wrangler dev
+# In another terminal:
+claude mcp add --transport http idempiere-docs http://localhost:8787/mcp
+```
+
+The `Deploy to GitHub Pages` workflow deploys the Worker after each push to `main` when the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets are set. Without them the step is skipped.
