@@ -390,7 +390,7 @@ if (count > 0)
 
 </details>
 
-- With a transaction name, `scheduleCacheReset` adds a transaction listener and resets after the commit. Without one, it resets at once.
+- With a transaction name, `scheduleCacheReset` adds a transaction listener and queues the reset after the commit. Without one, it queues it at once. The reset runs on a background thread, so a read right after can still return the old value. If the next line must read the new value, call `CacheMgt.get().reset(MCharge.Table_Name)` after the commit instead.
 - It sends nothing when no cache for the table was created on this server yet, so other servers keep their old entries. If that can happen, add your own `TrxEventListener` to the transaction and call `CacheMgt.get().reset(MCharge.Table_Name)` in its `afterCommit`.
 
 ## Change many records in a batch
