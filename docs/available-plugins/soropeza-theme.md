@@ -10,7 +10,7 @@ sidebar_position: 3
 
 - **Maintainer:** Sergio Oropeza
 - **Status:** Stable
-- **License:** GPLv2
+- **License:** GPL-2.0-or-later
 - **Sources:** [GitHub](https://github.com/sergioropeza/com.soropeza.theme)
 
 Soropeza Theme gives iDempiere 13 a modern look: one accent color, an optional dark mode, a split-screen login with your brand and three dashboard gadgets. Everything is set from a single form, with no CSS or SQL.
@@ -58,7 +58,8 @@ Open **Application Dictionary → Theme Configuration**. Nothing changes until y
 
 | Tab | Options | Level |
 |---|---|---|
-| Appearance | Sample styles, accent color, labels above the fields, label size | System / tenant |
+| Appearance | Sample styles, accent color and label size | System |
+| Appearance | Labels above the fields | Tenant |
 | Dark mode | Who gets dark mode: everyone, a role or a user, and the organization | Tenant |
 | Login | Split-screen login, left panel, color and logo, with a preview | System |
 | Login texts | The 11 texts of the login panel in every system language, and which ones are hidden | System |
@@ -78,4 +79,6 @@ Importing the 2Pack again puts the login panel color and the login texts back to
 
 ## Uninstall
 
-Remove the bundle and restart the server. The theme goes back to the standard `iceblue_c`. The form, the messages and the configuration records stay in the database.
+Before removing the bundle, open **Theme Configuration** and turn off what points to files of the plugin: dark mode in every scope, the split-screen login and the three gadgets. Then press Save. Otherwise Theme Customization still references `/css/modern-dark.css.dsp` and the split login page, and the gadgets point to files that no longer exist.
+
+Then remove the bundle and restart the server. The theme goes back to the standard `iceblue_c`. The form, the messages and the remaining configuration records stay in the database.
