@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 470" width="780" height="470" role="img" aria-labelledby="t d" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="t">Deployment tiers in iDempiere 14</title>
+<desc id="d">Users work in a browser with the ZK Web UI over HTTPS. External systems use the REST API. The iDempiere server, an OSGi runtime on Eclipse Equinox with embedded Jetty, talks to the PostgreSQL or Oracle database over JDBC. Further servers can join a cluster that shares its cache through Hazelcast or Redis.</desc>
+<defs><marker id="ah-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker><marker id="as-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker><marker id="ah-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0c5f91"/></marker><marker id="as-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0c5f91"/></marker><marker id="ah-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker><marker id="as-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker><marker id="ah-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="as-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="ah-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/></marker><marker id="as-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/></marker></defs>
+<rect x="0.5" y="0.5" width="779" height="469" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+<path d="M150.0,100.0 L150.0,195.0" fill="none" stroke="#0f766e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-teal)" marker-start="url(#as-teal)"/>
+<path d="M520.0,100.0 L400.0,195.0" fill="none" stroke="#0f766e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-teal)" marker-start="url(#as-teal)"/>
+<path d="M270.0,315.0 L270.0,387.0" fill="none" stroke="#b45309" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-amber)" marker-start="url(#as-amber)"/>
+<path d="M415.0,255.0 L580.0,255.0" fill="none" stroke="#475569" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#ah-slate)" marker-start="url(#as-slate)"/>
+<path d="M665.0,305.0 L665.0,415.0 L400.0,415.0" fill="none" stroke="#b45309" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#ah-amber)" marker-start="url(#as-amber)"/>
+<rect x="45.0" y="40.0" width="210" height="60" rx="10" fill="#e6f4f2" stroke="#0f766e" stroke-width="1.6"/>
+<path d="M45.0,52.0 H255.0" stroke="#0f766e" stroke-width="1" opacity=".5"/>
+<circle cx="54.0" cy="46.0" r="2" fill="#0f766e" opacity=".7"/>
+<circle cx="61.0" cy="46.0" r="2" fill="#0f766e" opacity=".7"/>
+<circle cx="68.0" cy="46.0" r="2" fill="#0f766e" opacity=".7"/>
+<text x="150.0" y="68.0" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Web browser</text>
+<text x="150.0" y="85.0" font-size="11" font-weight="450" fill="#475569" text-anchor="middle" dominant-baseline="central">ZK Web UI</text>
+<rect x="415.0" y="40.0" width="210" height="60" rx="10" fill="#e6f4f2" stroke="#0f766e" stroke-width="1.6"/>
+<text x="520.0" y="63.0" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">External systems</text>
+<text x="520.0" y="80.0" font-size="11" font-weight="450" fill="#475569" text-anchor="middle" dominant-baseline="central">REST API, SOAP (optional)</text>
+<rect x="125.0" y="195.0" width="290" height="120" rx="10" fill="#e8f1f8" stroke="#0c5f91" stroke-width="1.6"/>
+<rect x="137.0" y="207.0" width="266" height="7" rx="2" fill="#ffffff" stroke="#0c5f91" stroke-width="1"/>
+<circle cx="397.0" cy="210.5" r="1.6" fill="#0c5f91"/>
+<rect x="137.0" y="219.0" width="266" height="7" rx="2" fill="#ffffff" stroke="#0c5f91" stroke-width="1"/>
+<circle cx="397.0" cy="222.5" r="1.6" fill="#0c5f91"/>
+<rect x="137.0" y="231.0" width="266" height="7" rx="2" fill="#ffffff" stroke="#0c5f91" stroke-width="1"/>
+<circle cx="397.0" cy="234.5" r="1.6" fill="#0c5f91"/>
+<text x="270.0" y="265.0" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">iDempiere server</text>
+<text x="270.0" y="282.1" font-size="11" font-weight="450" fill="#475569" text-anchor="middle" dominant-baseline="central">OSGi (Equinox) with embedded Jetty</text>
+<text x="270.0" y="295.9" font-size="11" font-weight="450" fill="#475569" text-anchor="middle" dominant-baseline="central">web client, APIs, server processes</text>
+<path d="M140.0,395.0 A130.0,8 0 0 1 400.0,395.0 V435.0 A130.0,8 0 0 1 140.0,435.0 Z" fill="#fdf4e7" stroke="#b45309" stroke-width="1.6"/>
+<path d="M140.0,395.0 A130.0,8 0 0 0 400.0,395.0" fill="none" stroke="#b45309" stroke-width="1.6"/>
+<text x="270.0" y="412.0" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Database</text>
+<text x="270.0" y="429.0" font-size="11" font-weight="450" fill="#475569" text-anchor="middle" dominant-baseline="central">PostgreSQL or Oracle</text>
+<rect x="580.0" y="205.0" width="170" height="100" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.6"/>
+<rect x="592.0" y="217.0" width="146" height="7" rx="2" fill="#ffffff" stroke="#475569" stroke-width="1"/>
+<circle cx="732.0" cy="220.5" r="1.6" fill="#475569"/>
+<rect x="592.0" y="229.0" width="146" height="7" rx="2" fill="#ffffff" stroke="#475569" stroke-width="1"/>
+<circle cx="732.0" cy="232.5" r="1.6" fill="#475569"/>
+<rect x="592.0" y="241.0" width="146" height="7" rx="2" fill="#ffffff" stroke="#475569" stroke-width="1"/>
+<circle cx="732.0" cy="244.5" r="1.6" fill="#475569"/>
+<text x="665.0" y="272.0" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">More servers</text>
+<text x="665.0" y="289.0" font-size="11" font-weight="450" fill="#475569" text-anchor="middle" dominant-baseline="central">optional cluster</text>
+<text x="116.0" y="147.5" font-size="11.5" font-weight="550" fill="#0f766e" text-anchor="middle" dominant-baseline="central" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">HTTPS</text>
+<text x="504.0" y="160.0" font-size="11.5" font-weight="550" fill="#0f766e" text-anchor="middle" dominant-baseline="central" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">HTTPS</text>
+<text x="298.0" y="351.0" font-size="11.5" font-weight="550" fill="#b45309" text-anchor="middle" dominant-baseline="central" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">JDBC</text>
+<text x="497.5" y="243.0" font-size="11.5" font-weight="550" fill="#475569" text-anchor="middle" dominant-baseline="central" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Hazelcast or Redis</text>
+</svg>
