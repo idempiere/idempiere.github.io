@@ -10,7 +10,7 @@ last_reviewed: 2026-11-28
 
 The examples use a custom table `MY_Category` with an integer ID, `Value` and `Name`. `Query` returns `MMyCategory` only with a [model factory](../plugin-modelfactory). Applies to iDempiere 12 and later, on Java 17 or later.
 
-The code is for iDempiere 14. It reads `getResetGeneration()` before a load and stores with `putIfNotReset`, so a save that commits during the load does not leave the old value in the cache ([IDEMPIERE-7240](https://idempiere.atlassian.net/browse/IDEMPIERE-7240)). In 12 and 13, call `put` without the generation. A load that runs during a save can then store the old value; the [list example](#cache-a-list-per-tenant) shows a workaround.
+The code is for iDempiere 14. It reads `getResetGeneration()` before a load and stores with `putIfNotReset`, so a save that commits during the load does not leave the old value in the cache ([IDEMPIERE-7240](https://idempiere.atlassian.net/browse/IDEMPIERE-7240)). In 12 and 13, remove the `getResetGeneration()` read and call `put` instead of `putIfNotReset`, with the same arguments except the generation. A load that runs during a save can then store the old value; the [list example](#cache-a-list-per-tenant) shows a workaround.
 
 ## Cache model objects by ID
 

@@ -17,18 +17,18 @@ Follow these when you write cache code. Each one prevents a gotcha below.
 | Rule | Why |
 | --- | --- |
 | Use `MCharge.get(ctx, id)`, not `new MCharge(ctx, id, trxName)` | The constructor always queries the database |
-| After a miss, read `getResetGeneration()` before the load and store with `putIfNotReset`, or use `computeIfAbsent` (14) | A save that commits during the load would leave the old value in the cache |
+| After a miss, read `getResetGeneration()` before the load and store with `putIfNotReset`, or use `computeIfAbsent`. Both need iDempiere 14. For 12 and 13, see the [list example](./caching-examples#cache-a-list-per-tenant). | A save that commits during the load would leave the old value in the cache |
 | Change records through `getCopy(ctx, id, trxName)` | Cached objects are shared and read-only |
 | In your own transaction, read with `(ctx, id, trxName)` | The cache cannot see uncommitted data, also in 2Pack |
 | Name the cache after its table and key it by the record ID | A save clears entries by table name and record ID |
 | If the key is another number, such as a tenant ID, override `reset(int)` | After a save, the cache removes the entry whose key equals the record ID. Saving record 11 would remove the entry of tenant 11 and keep the old one. |
 | Make the key unique for the value, for example add the language or the role | One cache serves all users |
-| If you cache `null` for a missing record, remove it in `newRecord` | A cached `null` saves queries for a record that does not exist. It never expires, and creating the record does not remove it. |
+| If you cache `null` for a missing record, remove it in `newRecord`. `newRecord` is called only for integer IDs: on other tables, do not cache `null`. | A cached `null` saves queries for a record that does not exist. It never expires, and creating the record does not remove it. |
 | Make cached objects read-only: `markImmutable()` for `PO`, unmodifiable lists and maps | `get` returns the cached instance itself. A caller that changes it changes it for every user. |
 | Change data with `PO` saves. Use direct SQL only for performance, and then call `CacheMgt.scheduleCacheReset` | Only `PO` saves clear caches |
 | Size the cache for the data | A small cache evicts and reloads |
 | Keep the cache in the model class of its table | A server sends a reset only for caches it has loaded |
-| Cache only data that is read much more often than it changes | A save removes cached entries: by default the entry whose key is the record ID, or the whole cache when its keys are not integers. On a table that changes often, entries are removed before they are reused. |
+| Cache only data that is read much more often than it changes | A save of an existing record removes the entry whose key is its ID (or its UUID, on a table without an integer ID). A cache whose keys are of another type is cleared completely. A new record removes nothing by default. On a table that changes often, entries are removed before they are reused. |
 
 ## Gotchas
 
