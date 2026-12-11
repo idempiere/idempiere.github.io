@@ -55,7 +55,7 @@ List the font families the server has:
 fc-list : family | sort -u
 ```
 
-`fc-list` shows only the fonts that fontconfig knows. Fonts that iDempiere loads from `PDF_FONT_DIR` are not in this list. To check them, list the files in that directory.
+`fc-list` shows only the fonts that fontconfig knows. Fonts that iDempiere loads from `PDF_FONT_DIR` may not appear in this list. To check them, list the files in that directory.
 
 ## Check a PDF
 

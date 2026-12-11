@@ -78,7 +78,7 @@ iDempiere 14 changes how the directory is used, see [PDF font caching and defaul
 
 - When the key is empty, iDempiere uses the `fonts` folder in `IDEMPIERE_HOME`.
 - iDempiere also registers the fonts of the directory with Java, so the layout uses them without installing them on the server.
-- iDempiere reads the directory once and keeps the fonts in a cache. After you add a font file or change the key, run Cache Reset.
+- iDempiere reads the directory once and keeps the fonts in a cache. After you add a font file, run Cache Reset. After you remove or replace a font file, restart the server.
 
 :::
 

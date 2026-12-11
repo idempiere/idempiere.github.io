@@ -24,7 +24,7 @@ Start here when a document prints with the wrong font or with missing letters, o
 | I want to | Page |
 | --- | --- |
 | Pick the font of a print format, or find out why letters are missing in its PDF | [Fonts in print formats](./print-formats.md) |
-| Use a font in a JasperReports report, or add our own font | [Fonts in JasperReports](./jasperreports.md) |
+| Use a font in a JasperReports report, or add your own font | [Fonts in JasperReports](./jasperreports.md) |
 | Install fonts on a server or in a Docker image, and check a PDF | [Install fonts on servers](./install-fonts-on-servers.md) |
 | Understand the code, the Java font list and the memory use | [How fonts work in Java](./how-fonts-work-in-java.md) |
 | Print a document in the customer's language | [Translate documents and printouts](../../translation-localization/translate-documents-and-printouts.md) |
