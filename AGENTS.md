@@ -56,6 +56,7 @@ All documentation lives in `docs/`. The sidebar is **auto-generated** from the f
 - `@docusaurus/plugin-pwa` — PWA support with offline mode
 - `@giscus/react` — GitHub Discussions-based comments on doc pages
 - `docusaurus-plugin-llms` — Builds `/llms.txt`, `/llms-full.txt` and a Markdown copy of each page
+- `docusaurus-plugin-mcp-server` — Builds the search index for the MCP endpoint (`/mcp`) that `worker.js` serves on Cloudflare Workers
 
 ***
 

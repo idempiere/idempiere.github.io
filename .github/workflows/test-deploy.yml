@@ -18,10 +18,15 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@v3
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: Install dependencies
         run: npm ci
       - name: Test build website
         run: npm run build
+
+      # Bundles worker.js without deploying it, so a broken import fails
+      # here instead of on main.
+      - name: Check MCP Worker bundle
+        run: npx --yes wrangler@4 deploy --dry-run --outdir /tmp/worker
