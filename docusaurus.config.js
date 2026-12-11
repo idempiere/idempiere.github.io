@@ -132,6 +132,8 @@ const config = {
           '/search*',
           '/docs/tags/**',
           ...llmsExcludedDirs.map((dir) => `/docs/${dir}/**`),
+          // Each folder's generated category page (slug v8-2 for folder v8.2).
+          ...llmsExcludedDirs.map((dir) => `/docs/${dir.replace(/\./g, '-')}`),
         ],
       },
     ],

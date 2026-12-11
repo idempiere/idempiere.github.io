@@ -114,7 +114,7 @@ To try it locally:
 npm run build
 npx wrangler@4 dev
 # In another terminal:
-claude mcp add --transport http idempiere-docs http://localhost:8787/mcp
+claude mcp add --transport http idempiere-docs-local http://localhost:8787/mcp
 ```
 
 The `Deploy to GitHub Pages` workflow deploys the Worker after each push to `main` when the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets are set. Without them the step is skipped.
