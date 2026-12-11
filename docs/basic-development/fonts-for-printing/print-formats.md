@@ -67,7 +67,7 @@ What you can do:
 
 The [`PDF_FONT_DIR`](../system-configurator.md#PDF_FONT_DIR) key of the System Configurator names a directory with `.ttf`, `.otf` or `.ttc` files. Fonts in this directory are embedded in print format PDFs, so the PDF looks the same on every computer.
 
-- Set the key for the System Tenant. iDempiere reads it only there.
+- Set the key for the "System" Tenant. iDempiere reads it only there.
 - The value is a path on the server, not on your computer. Subfolders are not read.
 - Up to iDempiere 13, the font must also be installed on the server. `PDF_FONT_DIR` only tells the PDF where the file is. Without the installed font, the layout uses `Dialog`, and no file matches.
 - Up to iDempiere 13, iDempiere reads the directory again for every PDF, and opens every font file in it. Keep only the fonts you need there. Many fonts slow down every PDF.

@@ -25,6 +25,8 @@ On RHEL, Rocky Linux or Amazon Linux 2023 (package names can differ between rele
 sudo dnf install fontconfig dejavu-sans-fonts dejavu-serif-fonts dejavu-sans-mono-fonts liberation-fonts
 ```
 
+After you install the packages, restart iDempiere.
+
 To add your own font files, copy them into a folder below `/usr/share/fonts/`, run `fc-cache -f` and restart iDempiere. The server reads its list of fonts only when it starts.
 
 ## Docker images
