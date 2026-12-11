@@ -8221,6 +8221,8 @@ When you run server on a minimal centos instance (like on gcloud) text on your c
 sudo yum -y install liberation-serif-fonts liberation-sans-fonts liberation-fonts liberation-fonts-common liberation-narrow-fonts liberation-mono-fonts dejavu-lgc-serif-fonts dejavu-serif-fonts dejavu-fonts-common dejavu-lgc-sans-mono-fonts dejavu-sans-fonts dejavu-sans-mono-fonts gnu-free-fonts-common gnu-free-serif-fonts gnu-free-sans-fonts gnu-free-serif-fonts
 ```
 
+For fonts in print formats and Jasper reports, see [Fonts in print formats and reports](../../basic-development/fonts-for-printing/index.md) and [Install fonts on servers](../../basic-development/fonts-for-printing/install-fonts-on-servers.md).
+
 ---
 
 ## Running iDempiere from Installers
@@ -10579,6 +10581,377 @@ Now that you have a custom window, you might want to add some code to work your 
 
 ---
 
+## How fonts work in Java
+
+This page is for developers and for administrators who size servers: the classes a print format goes through, how Java finds fonts, and the memory that fonts use. Applies to iDempiere 10 and later.
+
+### Code path of a print format
+
+These classes in `org.adempiere.base` take part:
+
+1. `ReportEngine` loads the print format and the data.
+2. `LayoutEngine` (package `org.compiere.print.layout`) builds the pages. Each text field gets its Java font from `MPrintFont.get(AD_PrintFont_ID).getFont()`, which calls `java.awt.Font.decode()` on the Print Font code. Without a Print Font on the item, the Print Font of the print format is used.
+3. The pages go to an output:
+
+| Output | Path through the code | Fonts |
+| --- | --- | --- |
+| PDF | `ReportEngine.createPDF()` => `PDFReportRenderer` => `Document.writePDF()`. In iDempiere 10, `createPDF()` calls `Document.getPDFAsFile()` and `createPDFData()` calls `Document.getPDFAsArray()`. A print format with a Jasper Process creates its PDF with that report instead, but only through `createPDF()`. `createPDFData()` does not run the Jasper Process, so use `createPDF()` for Jasper-backed PDFs. In iDempiere 10 and 11, `createPDFData()` writes the normal layout of the print format. From iDempiere 12 on, it fails with an `AdempiereException` for a print format with a Jasper Process, because no layout is built for it. If the layout or the PDF fails, `createPDFData()` returns `null` in iDempiere 10 and throws an `AdempiereException` from iDempiere 11 on. | `Document` creates an OpenPDF `DefaultFontMapper`, adds the fonts of `PDF_FONT_DIR`, and draws the pages through `PdfGraphics2D`. The mapper uses `Cp1252`. |
+| Document archive | Direct print: `ReportEngine.print()` => `ArchiveEngine.archive(layout, info)` => `Document.getPDFAsArray()`. PDF, from iDempiere 11 on: `PDFReportRenderer` archives the PDF file it just wrote, with `ArchiveEngine.archive(File, PrintInfo)`. | Same as the PDF |
+| Direct print | `ReportEngine.print()` => `PrintUtil.print()` => `java.awt.print.PrinterJob` | Java fonts, sent through the Java print service |
+| Report renderer from a plug-in (only in versions with [Extensible Report Content Generation](../../new-features/v13/extensible-report-content-generation.md)) | `IReportContentRendererFactory` services | Chosen by the plug-in |
+
+The layout always uses Java fonts, whatever the output. A font that Java does not know changes the layout of every output, not only the PDF.
+
+### How Java finds fonts
+
+The JDK keeps its own list of fonts. Up to iDempiere 13, iDempiere does not manage fonts itself. From iDempiere 14, `Document.registerCustomAwtFonts()` also registers the fonts of `PDF_FONT_DIR` with Java before the layout, see [PDF font caching and default directory](../../new-features/v14/pdf-font-caching-and-directory.md).
+
+- **Font list:** the first time a font is used, the JDK reads the fonts of the operating system. On Linux, it reads them through fontconfig. It does not read them again until the JVM restarts.
+- **Logical fonts:** `Dialog`, `DialogInput`, `SansSerif`, `Serif` and `Monospaced` are mapped to installed fonts, on Linux through fontconfig. If the JDK has its own `fontconfig.properties` file in its `lib` directory, that file sets this mapping instead.
+- **Fonts from a plug-in:** a plug-in can add a font file for its JVM with `Font.createFont()` and `GraphicsEnvironment.registerFont()`. Java then knows the font, but fontconfig and other programs do not. `registerFont()` returns `false` when the name conflicts with a font that was not created this way, for example a font installed on the operating system or a logical font. Then the installed font is used. A font registered with the same name as an earlier created font replaces that font. Some JDKs bring their own fonts, for example DejaVu in Amazon Corretto.
+- **Styles of a face:** for a face name such as "Helvetica Neue Medium", Java returns that face for every style. Only fontconfig turns it into the bold face of the family, so this works only for fonts installed on the operating system ([IDEMPIERE-7201](https://idempiere.atlassian.net/browse/IDEMPIERE-7201)).
+- **macOS:** Java finds a face there only by its PostScript name (`HelveticaNeue-Medium`), so a print format can fall back to another font.
+- **Headless servers:** with `-Djava.awt.headless=true`, Java still needs fontconfig and font files. It only skips the screen.
+
+### Memory
+
+The JDK draws text with its native font library (`libfontmanager`, which uses FreeType and HarfBuzz). Font data and glyph images are kept in native memory, outside the Java heap. Many fonts, many font sizes and parallel print jobs can increase the memory of the server process, and this does not show in the Java heap or in heap dumps.
+
+When you size the memory of a server or a container, leave room above the maximum heap (`-Xmx`) for this native memory.
+
+### Related pages
+
+- [Fonts in print formats and reports](./index.md)
+- [Fonts in print formats](./print-formats.md)
+- [Extensible Report Content Generation](../../new-features/v13/extensible-report-content-generation.md)
+
+---
+
+## Fonts in print formats and reports
+
+Start here when a document prints with the wrong font or with missing letters, or before you design a new document. Applies to iDempiere 10 and later.
+
+:::tip[In short]
+
+- iDempiere uses the fonts installed on the server, not the fonts on your computer.
+- When a font is missing, iDempiere uses another font and shows no error.
+- PDFs made from print formats lose letters that are not in Western European encoding, for example `ľ č ť ő ł`. Printing from the browser prints that PDF, so it loses them too.
+- For documents in such languages, use a JasperReports report with a font that is embedded in the PDF.
+- Install the same fonts on every server, so documents look the same everywhere.
+
+:::
+
+### Find your page
+
+| I want to | Page |
+| --- | --- |
+| Pick the font of a print format, or find out why letters are missing in its PDF | [Fonts in print formats](./print-formats.md) |
+| Use a font in a JasperReports report, or add your own font | [Fonts in JasperReports](./jasperreports.md) |
+| Install fonts on a server or in a Docker image, and check a PDF | [Install fonts on servers](./install-fonts-on-servers.md) |
+| Understand the code, the Java font list and the memory use | [How fonts work in Java](./how-fonts-work-in-java.md) |
+| Print a document in the customer's language | [Translate documents and printouts](../../translation-localization/translate-documents-and-printouts.md) |
+
+### How iDempiere prints a document
+
+You design a document in one of two ways:
+
+- **Print formats**, in the Print Format window. Most standard documents, such as invoices and orders, are print formats.
+- **JasperReports reports**, as `.jrxml` files attached to a process.
+
+The server creates the document. It lays out the text with the fonts it has, then makes one of these:
+
+- a **PDF**: for preview, download, email and the document archive;
+- a **direct print** to a printer that is defined on the server;
+- an **HTML, Excel or other export**.
+
+When you print from the browser, the browser prints the PDF. So the PDF decides what you see on paper.
+
+### Choose a font
+
+| Your document | What to use |
+| --- | --- |
+| Print format, Western European language only (for example English, German, Spanish) | Any font installed on the server. To make the PDF look the same on every computer, embed the font, see [Embed fonts with PDF_FONT_DIR](./print-formats.md#embed-fonts-with-pdf_font_dir). |
+| Print format, language with other letters (for example Czech, Slovak, Polish, Hungarian, Greek, Russian) | The PDF loses these letters. Let a Jasper report create the PDF: in the Print Format window, fill the Jasper Process field. See [Letters that get lost](./print-formats.md#letters-that-get-lost). |
+| JasperReports report, European languages | `DejaVu Sans`, `DejaVu Serif` or `DejaVu Sans Mono`. They come with iDempiere and are embedded in the PDF. |
+| JasperReports report with your company font | A font extension with your font, see [Add your own fonts](./jasperreports.md#add-your-own-fonts). |
+| Chinese, Japanese or Korean text | DejaVu has no letters for these languages. Use a font extension with a font that has them. |
+
+### Checklist for a new document
+
+1. Choose the font with the table above.
+2. Check that every server has the font, with `fc-list`, or deliver it with a plug-in.
+3. For a print format whose PDF must look the same everywhere, put the font into `PDF_FONT_DIR`.
+4. For a JasperReports report, set `fontName` to a DejaVu family or to the family of your font extension.
+5. Print a test document with real data in every language it is used in.
+6. Check the PDF with `pdffonts`, see [Check a PDF](./install-fonts-on-servers.md#check-a-pdf).
+7. Open the PDF on a computer that does not have the font, and check that every letter is shown.
+
+### Related pages
+
+- [Print Format Editor](../../new-features/v9/print-format-editor.md)
+- [Translate documents and printouts](../../translation-localization/translate-documents-and-printouts.md)
+- [System Configurator](../system-configurator.md#PDF_FONT_DIR)
+
+---
+
+## Install fonts on servers
+
+This page is for administrators: which font packages a server needs, how to add your own fonts, and how to check a server and a PDF. Applies to iDempiere 10 and later.
+
+### Install fonts
+
+The iDempiere server needs fontconfig and at least one set of fonts, also when it runs without a screen. Without them, printing and charts fail, for example with `java.lang.InternalError` or `InvocationTargetException`. See also [Install prerequisites](../../basic-installation/installing-for-execution/install-prerequisites.md) and [Post installation](../../basic-installation/installing-for-execution/post-installation.md).
+
+On Debian or Ubuntu:
+
+```bash
+sudo apt install fontconfig fonts-dejavu fonts-liberation
+```
+
+On RHEL, Rocky Linux or Amazon Linux 2023 (package names can differ between releases):
+
+```bash
+sudo dnf install fontconfig dejavu-sans-fonts dejavu-serif-fonts dejavu-sans-mono-fonts liberation-fonts
+```
+
+After you install the packages, restart iDempiere.
+
+To add your own font files, copy them into a folder below `/usr/share/fonts/`, run `fc-cache -f` and restart iDempiere. The server reads its list of fonts only when it starts.
+
+### Docker images
+
+Put the fonts into the image, so every container has the same fonts. For an image based on Debian or Ubuntu:
+
+```dockerfile title="Dockerfile"
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends fontconfig fonts-dejavu fonts-liberation \
+ && rm -rf /var/lib/apt/lists/*
+COPY fonts/ /usr/share/fonts/truetype/company/
+RUN fc-cache -f
+```
+
+If the base image runs as another user, switch to `root` first with `USER root`. After `fc-cache`, switch back to the user of the base image, so the container does not run as root. For the official `12-release` image, that user is `idempiere` (`USER idempiere`).
+
+:::tip
+
+Use the same font packages and font files on every server and in every image: development, test and production. Otherwise the Java logical fonts (`SansSerif`, `Serif`, `Dialog`) can turn into different fonts on each server, and documents look different.
+
+:::
+
+### Check a server
+
+List the font families the server has:
+
+```bash
+fc-list : family | sort -u
+```
+
+`fc-list` shows only the fonts that fontconfig knows. Fonts that iDempiere loads from `PDF_FONT_DIR` may not appear in this list. To check them, list the files in that directory.
+
+### Check a PDF
+
+List the fonts inside a PDF with `pdffonts` (in the `poppler-utils` package):
+
+```bash
+pdffonts invoice.pdf
+```
+
+- The `emb` column shows whether a font is embedded. A font with `emb` set to `no` comes from the computer that opens the PDF, so the document can look different there.
+- The `encoding` column shows the encoding. `WinAnsi` is `Cp1252`: letters outside it are lost. `Identity-H` keeps all letters that the font contains. It does not add letters to a font, so check that the font covers the languages you need and check the rendered PDF.
+
+To compare the layout of two PDFs, print both on Linux. On macOS, Java can miss a face and print another font, see [How Java finds fonts](./how-fonts-work-in-java.md#how-java-finds-fonts).
+
+### Related pages
+
+- [Fonts in print formats and reports](./index.md)
+- [How fonts work in Java](./how-fonts-work-in-java.md)
+- [Docker](../../basic-installation/docker.md)
+
+---
+
+## Fonts in JasperReports
+
+This page is for people who build JasperReports reports: which fonts to use, how to add your own font, and why some reports lose letters. Applies to iDempiere 10 and later.
+
+### Fonts that come with iDempiere
+
+iDempiere includes the DejaVu fonts for JasperReports (the `jasperreports-fonts` package in the `org.adempiere.report.jasper.library` bundle). Use one of these as `fontName`:
+
+| `fontName` | In the PDF |
+| --- | --- |
+| `DejaVu Sans` | DejaVu Sans, embedded, `Identity-H` |
+| `DejaVu Serif` | DejaVu Serif, embedded, `Identity-H` |
+| `DejaVu Sans Mono` | DejaVu Sans Mono, embedded, `Identity-H` |
+
+These fonts print Latin, Greek and Cyrillic letters. They look the same on every server, because the font files come with iDempiere.
+
+The package also lists `SansSerif`, `Serif` and `Monospaced`, but only for HTML export. In a PDF, `SansSerif` does not become DejaVu, see [Reports without a font extension](#reports-without-a-font-extension).
+
+### Add your own fonts
+
+To use your own font, deliver it as a font extension: the font files, plus a `fonts.xml` that names the font families. In iDempiere, a font extension is an OSGi fragment of the JasperReports bundle, `net.sf.jasperreports.engine`.
+
+```text title="META-INF/MANIFEST.MF"
+Bundle-ManifestVersion: 2
+Bundle-SymbolicName: org.example.report.fonts
+Bundle-Version: 1.0.0.qualifier
+Fragment-Host: net.sf.jasperreports.engine
+```
+
+Give each font fragment its own `Bundle-SymbolicName`. OSGi can refuse to install a second bundle with the same symbolic name and version.
+
+```properties title="build.properties"
+source.. = src/
+output.. = target/classes/
+bin.includes = META-INF/,\
+               .
+```
+
+Put `jasperreports_extension.properties` and the `fonts/` folder into `src/`, so they end up at the root of the bundle. Give each font extension its own property suffix (`examplesans`) and its own folder (`fonts/examplesans/`). If two fragments use the same `fonts/fonts.xml` path or the same property, JasperReports can load only one of them:
+
+```properties title="jasperreports_extension.properties"
+net.sf.jasperreports.extension.registry.factory.simple.font.families=net.sf.jasperreports.engine.fonts.SimpleFontExtensionsRegistryFactory
+net.sf.jasperreports.extension.simple.font.families.examplesans=fonts/examplesans/fonts.xml
+```
+
+```xml title="fonts/examplesans/fonts.xml"
+<fontFamilies>
+  <fontFamily name="Example Sans">
+    <normal>fonts/examplesans/ExampleSans-Regular.ttf</normal>
+    <bold>fonts/examplesans/ExampleSans-Bold.ttf</bold>
+    <italic>fonts/examplesans/ExampleSans-Italic.ttf</italic>
+    <boldItalic>fonts/examplesans/ExampleSans-BoldItalic.ttf</boldItalic>
+    <pdfEncoding>Identity-H</pdfEncoding>
+    <pdfEmbedded>true</pdfEmbedded>
+  </fontFamily>
+</fontFamilies>
+```
+
+- In the report, `fontName` must be exactly the family name from `fonts.xml`, here `Example Sans`. The name inside the font file does not matter.
+- Keep `Identity-H` and `pdfEmbedded` set to `true`, so the PDF keeps the letters the font contains and looks the same on every computer. Encoding and embedding do not add letters to a font. Check that each font face covers the languages you need, and check the rendered PDF.
+- After you install the fragment, restart the server, or refresh the JasperReports bundle. A fragment is attached only when its host bundle starts.
+- Only include fonts whose license allows you to share them.
+
+:::note
+
+Fonts and report files are delivered in different ways. Report files (`.jasper`, `.jrxml`, images and subreports) go into an attachment, a folder, a web server or a bundle, see [Jasper Report Deployment Refactoring and Improvement](../../new-features/v9/jasper-report-deployment-refactoring-and-improvement.md). Fonts go into a font extension, as shown above.
+
+:::
+
+### Reports without a font extension
+
+When the `fontName` of a text field is not a family of a font extension, JasperReports lays out the text with the font installed on the server. It takes the PDF font from these attributes of the field:
+
+| Attribute | Default | What it does |
+| --- | --- | --- |
+| `pdfFontName` | `Helvetica` | Standard PDF font or font file |
+| `pdfEncoding` | `Cp1252` | Letters outside this encoding are lost |
+| `isPdfEmbedded` | `false` | Whether the font file goes into the PDF |
+
+- These attributes are deprecated in JasperReports 6. A field can also inherit them from a report style, so they do not have to be set on every field.
+- With the defaults, a report loses the same letters as a print format. Use a font extension instead.
+- A field without its own `fontName`, and without one from a report style, uses the default font `SansSerif` (property `net.sf.jasperreports.default.font.name`). In a PDF, it also gets Helvetica with `Cp1252`.
+
+### Missing fonts
+
+When a report names a font that is neither in a font extension nor installed on the server, the report still runs. iDempiere tells JasperReports to ignore missing fonts (`net.sf.jasperreports.awt.ignore.missing.font` is `true`, set in `ReportStarter`). JasperReports then uses its default font and shows no error.
+
+### Related pages
+
+- [Fonts in print formats and reports](./index.md)
+- [Translate documents and printouts](../../translation-localization/translate-documents-and-printouts.md)
+- [Jasper Report Deployment Refactoring and Improvement](../../new-features/v9/jasper-report-deployment-refactoring-and-improvement.md)
+- [AD_Message+AD_Element Resource Bundle for Jasper Report](../../new-features/v9/admessageadelement-resource-bundle-for-jasper-report.md)
+- [Extend Jasper Engine](../../new-features/v6.2/extend-jasper-engine.md)
+
+---
+
+## Fonts in print formats
+
+This page is for people who design print formats: how to set a font, what ends up in the PDF, and why some letters get lost. Applies to iDempiere 10 and later.
+
+### Set the font
+
+Every print format, and every item in it, has a Print Font. You define the fonts in the Print Font window. The Code field has the form `<name>-<style>-<size>`:
+
+| Code | Font |
+| --- | --- |
+| `SansSerif-PLAIN-10` | The Java font SansSerif, plain, 10 pt |
+| `Arial-BOLD-12` | Arial, bold, 12 pt |
+| `Helvetica Neue Condensed Black-13` | The face "Helvetica Neue Condensed Black", 13 pt. You can use a face name directly, without a style. |
+
+- The styles are `PLAIN`, `BOLD`, `ITALIC` and `BOLDITALIC`.
+- `Dialog`, `DialogInput`, `SansSerif`, `Serif` and `Monospaced` are Java logical fonts. The server replaces them with one of its installed fonts, so they can look different on two servers.
+- Any other name must be a font installed on the server. You can check this with `fc-list`, see [Check a server](./install-fonts-on-servers.md#check-a-server).
+- In a table (list) print format, the header and the totals take their fonts from the Print Table Format window, not from the items. If a font change seems to do nothing, look there.
+- Without fonts of their own there, the header and the totals take the print format's font in bold and bold italic. Give the print format a family name (`Helvetica Neue`), not one face (`Helvetica Neue Medium`), or they can lose bold, see [How Java finds fonts](./how-fonts-work-in-java.md#how-java-finds-fonts).
+
+:::warning
+
+If the server does not have the font, iDempiere uses `Dialog` instead and logs nothing. A print format that looks right on a computer with the font can look different on a server without it.
+
+:::
+
+### What ends up in the PDF
+
+When iDempiere makes a PDF from a print format, it replaces each font with a PDF font:
+
+1. **Your font file, embedded.** This happens when a font file in the [`PDF_FONT_DIR`](#embed-fonts-with-pdf_font_dir) directory has the same full font name. The full font name is stored inside the file, for example "Arial Bold". The file name does not matter.
+2. **Otherwise a standard PDF font, not embedded.** The computer that opens the PDF draws it with a similar font of its own. The choice follows the name in the Print Font code:
+   - Courier for `Monospaced`, `DialogInput` and `Courier`. With the OpenPDF version of the current master branch (1.3.39), also for every name that contains "mono" or starts with "courier", such as "Courier New".
+   - Times for `Serif` and `TimesRoman`.
+   - Helvetica for every other font, also for "Times New Roman".
+
+In both cases the text is stored with the `Cp1252` (Western European) encoding.
+
+Direct printing to a printer that is defined on the server skips this step. The server draws the pages with its own fonts, so the letters are not limited to `Cp1252`. Printing from the browser prints the PDF, so it has the same limits as the PDF.
+
+### Letters that get lost
+
+Letters that are not in `Cp1252` disappear from the PDF of a print format. This affects most Central and Eastern European languages, and every language that does not use the Latin alphabet.
+
+This text was printed from a print format and read back from the PDF: `Žltý kôň: ľ š č ť ž ĺ ŕ ő ű ą ł €`
+
+| Font | PDF font | Text in the PDF |
+| --- | --- | --- |
+| Not in `PDF_FONT_DIR` | Helvetica, not embedded | `Žltý kô:  š   ž       €` |
+| Arial, in `PDF_FONT_DIR` and installed on the server | ArialMT, embedded | `Žltý kô:  š   ž       €` |
+
+Embedding the font does not help, because the encoding is still `Cp1252`. There is no setting for the encoding of print format PDFs.
+
+What you can do:
+
+- Let a JasperReports report create the PDF: in the Print Format window, fill the Jasper Process field. The PDF of that print format then comes from the report. See [Fonts in JasperReports](./jasperreports.md).
+- Print directly on a printer defined on the server. The paper output is not limited to `Cp1252`. If automatic archiving is enabled, the archive PDF still uses `Cp1252` and can lose those letters. When the archived document must keep them, use the JasperReports path.
+
+### Embed fonts with PDF_FONT_DIR
+
+The [`PDF_FONT_DIR`](../system-configurator.md#PDF_FONT_DIR) key of the System Configurator names a directory with `.ttf`, `.otf` or `.ttc` files. Fonts in this directory are embedded in print format PDFs, so the PDF looks the same on every computer.
+
+- Set the key for the "System" Tenant. iDempiere reads it only there.
+- The value is a path on the server, not on your computer. Subfolders are not read.
+- Up to iDempiere 13, the font must also be installed on the server. `PDF_FONT_DIR` only tells the PDF where the file is. Without the installed font, the layout uses `Dialog`, and no file matches.
+- Up to iDempiere 13, iDempiere reads the directory again for every PDF, and opens every font file in it. Keep only the fonts you need there. Many fonts slow down every PDF.
+
+:::note
+
+iDempiere 14 changes how the directory is used, see [PDF font caching and default directory](../../new-features/v14/pdf-font-caching-and-directory.md):
+
+- When the key is empty, iDempiere uses the `fonts` folder in `IDEMPIERE_HOME`.
+- iDempiere also registers the fonts of the directory with Java, so the layout uses them without installing them on the server.
+- iDempiere reads the directory once and keeps the fonts in a cache. After you add a font file, run Cache Reset. After you remove or replace a font file, restart the server.
+
+:::
+
+### Related pages
+
+- [Fonts in print formats and reports](./index.md)
+- [Install fonts on servers](./install-fonts-on-servers.md)
+- [How fonts work in Java](./how-fonts-work-in-java.md)
+- [Print Format Editor](../../new-features/v9/print-format-editor.md)
+
+---
+
 ## Introduction to iDempiere development
 
 The purpose of this site is to help you learn, configure, enhance, deploy, scale and support an iDempiere instance and the iDempiere community as a whole.
@@ -10840,7 +11213,7 @@ import SysConfigFilter, {Key} from '@site/src/components/SysConfigFilter';
 | PAYMENT_OVERWRITE_DOCUMENTNO_WITH_CHECK_ON_RECEIPT | On Payment window, for receipts overwrite the document number with the check number when tender type check | Y/N default Y | [FR 1876984](http://sourceforge.net/tracker/index.php?func=detail&aid=1876984&group_id=176962&atid=879335) |
 | PAYMENT_OVERWRITE_DOCUMENTNO_WITH_CREDIT_CARD | On Payment window overwrite the document number with the credit card number when tender type credit card | Y/N default Y | [FR 1876984](http://sourceforge.net/tracker/index.php?func=detail&aid=1876984&group_id=176962&atid=879335) |
 | PAYMENT_SELECTION_MANUAL_ASK_INVOKE_GENERATE | Defines if Generate Payment Selection must be called at the end of Payment Selection Manual | defaults to true | [IDEMPIERE-2134](https://idempiere.atlassian.net/browse/IDEMPIERE-2134) |
-| PDF_FONT_DIR | Path to additional font use in report, making it available for PDF export. When unset or empty, iDempiere automatically uses the `fonts` subdirectory under `IDEMPIERE_HOME` | Default none | [BF 2617308](https://sourceforge.net/tracker/index.php?func=detail&aid=2617308&group_id=176962&atid=879332) [IDEMPIERE-7212](https://idempiere.atlassian.net/browse/IDEMPIERE-7212) |
+| PDF_FONT_DIR | Path to additional font use in report, making it available for PDF export. When unset or empty, iDempiere automatically uses the `fonts` subdirectory under `IDEMPIERE_HOME` | Default none | [BF 2617308](https://sourceforge.net/tracker/index.php?func=detail&aid=2617308&group_id=176962&atid=879332) [IDEMPIERE-7212](https://idempiere.atlassian.net/browse/IDEMPIERE-7212) See [Fonts in print formats](./fonts-for-printing/print-formats.md#embed-fonts-with-pdf_font_dir) |
 | ProductUOMConversionRateValidate | Enable/disable validation -> The Product UoM needs to be the smallest UoM - Multiplier must be > 0 | Y/N default Y | [FR 1689521](http://sourceforge.net/tracker/index.php?func=detail&aid=1689521&group_id=176962&atid=879332) |
 | ProductUOMConversionUOMValidate | Enable/disable validation -> Select the Product UoM as the From Unit of Measure | Y/N default Y | [FR 1689521](http://sourceforge.net/tracker/index.php?func=detail&aid=1689521&group_id=176962&atid=879332) |
 | PROJECT_ID_PASSWORD | Developer password |  | [Project ID server](/docs/basic-development/contributing-to-core/changing-the-database/project-id-server) |
@@ -21959,6 +22332,8 @@ Refactor and improve the deployment of Jasper Report.
 1. The "RESOURCE_DIR" and "SUBREPORT_DIR" will be set to the parent path of the main jasper report file. Using the example above, it will be set to "bundle:/org/hengsin/jasper/reports/" (bundle: will be replaced by the actual bundle entries prefix, for e.g bundleentry://3.fwk1882395698/). If your Subreport expression is $P&#123;SUBREPORT_DIR&#125;+"OrderLine.jasper", it will be resolved to "bundle:org/hengsin/jasper/reports/OrderLine.jasper" (Similar translation happen for Image expression).
 1. Since v11 (https://idempiere.atlassian.net/browse/IDEMPIERE-5922), we have added a new syntax of **Jasper Report Field = "bundle:bundle symbolic name:Full path to the Jasper Report File"** (e.g bundle:org.idempiere.test:/AR_Invoice_Bundle.jrxml). With the new syntax, you don't have to create your plugin as fragment of "org.adempiere.report.jasper".
 
+Fonts are not deployed as report artifacts. They are delivered as a JasperReports font extension, see [Fonts in JasperReports](../../basic-development/fonts-for-printing/jasperreports.md#add-your-own-fonts).
+
 ---
 
 ## JSON request and response support for Web Services
@@ -25392,6 +25767,7 @@ WHERE C_Invoice_ID = $P{RECORD_ID} AND AD_Language = $P{CURRENT_LANG}
 ```
 
 - **Amounts in another currency:** `DisplayType.getCurrencyFormat(language, currencyISOCode)` formats them for the language.
+- **Letters of the language:** characters such as `ľ č ő` print only when the PDF font and its encoding contain them, for example an embedded font with `Identity-H`. See [Fonts in JasperReports](../basic-development/fonts-for-printing/jasperreports.md).
 
 :::tip
 
