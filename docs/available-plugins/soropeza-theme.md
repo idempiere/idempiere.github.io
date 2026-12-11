@@ -83,6 +83,7 @@ Before removing the bundle, turn off what points to files of the plugin, or Them
 
 1. Log in as **System**, open **Theme Configuration**, turn off the split-screen login and any dark mode or gadgets of the System tenant, and press Save. Do this first: a gadget registered in System shows checked and disabled in the tenant forms.
 2. Log in to each tenant that uses the plugin, open **Theme Configuration**, turn off dark mode in every scope and the three gadgets, and press Save. These records belong to the tenant, so a save in one tenant does not clean the others.
-3. In the **Menu** window, set the **Theme Configuration** entry inactive. Its form class goes away with the bundle, so the entry would only show an error. Set it active again if you install the bundle later.
+3. The form only handles gadgets for every role and user. If you registered one of them by hand for a role or a user, set that record inactive in the **Dashboard Content** window (Zul File Path starting with `/zul/sop/`).
+4. In the **Menu** window, set the **Theme Configuration** entry inactive. Its form class goes away with the bundle, so the entry would only show an error. Set it active again if you install the bundle later.
 
 Then remove the bundle and restart the server. The theme goes back to the standard `iceblue_c`. The form, the messages and the remaining configuration records stay in the database.
