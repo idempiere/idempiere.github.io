@@ -81,8 +81,8 @@ Importing the 2Pack again puts the login panel color and the login texts back to
 
 Before removing the bundle, turn off what points to files of the plugin, or Theme Customization still references `/css/modern-dark.css.dsp` and the split login page, and the gadgets point to files that no longer exist:
 
-1. Log in to each tenant that uses the plugin, open **Theme Configuration**, turn off dark mode in every scope and the three gadgets, and press Save. These records belong to the tenant, so a save in one tenant does not clean the others.
-2. Log in as **System**, turn off the split-screen login and press Save. If the System tenant has dark mode or gadgets of its own, turn them off too.
+1. Log in as **System**, open **Theme Configuration**, turn off the split-screen login and any dark mode or gadgets of the System tenant, and press Save. Do this first: a gadget registered in System shows checked and disabled in the tenant forms.
+2. Log in to each tenant that uses the plugin, open **Theme Configuration**, turn off dark mode in every scope and the three gadgets, and press Save. These records belong to the tenant, so a save in one tenant does not clean the others.
 3. In the **Menu** window, set the **Theme Configuration** entry inactive. Its form class goes away with the bundle, so the entry would only show an error. Set it active again if you install the bundle later.
 
 Then remove the bundle and restart the server. The theme goes back to the standard `iceblue_c`. The form, the messages and the remaining configuration records stay in the database.
