@@ -124,9 +124,8 @@ const config = {
         server: {
           name: 'idempiere-docs',
           version: '1.0.0',
-          // TODO: verify — public MCP hostname, decided by the iDempiere
-          // maintainers who own the Cloudflare account.
-          ...(process.env.MCP_SERVER_URL && { url: process.env.MCP_SERVER_URL }),
+          // Public MCP endpoint (route in wrangler.jsonc). MCP_SERVER_URL overrides it.
+          url: process.env.MCP_SERVER_URL || 'https://mcp.idempiere.org/mcp',
         },
         excludeRoutes: [
           '/404*',

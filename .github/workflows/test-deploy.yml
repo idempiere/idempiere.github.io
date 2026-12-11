@@ -25,3 +25,8 @@ jobs:
         run: npm ci
       - name: Test build website
         run: npm run build
+
+      # Bundles worker.js without deploying it, so a broken import fails
+      # here instead of on main.
+      - name: Check MCP Worker bundle
+        run: npx --yes wrangler@4 deploy --dry-run --outdir /tmp/worker

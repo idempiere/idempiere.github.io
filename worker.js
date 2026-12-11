@@ -10,9 +10,9 @@ const mcp = createWebRequestHandler({ artifacts: bundle });
 export default {
   fetch(request) {
     const url = new URL(request.url);
-    if (url.pathname === '/mcp') {
+    if (url.pathname === '/mcp' || url.pathname === '/mcp/') {
       return mcp(request);
     }
-    return Response.redirect(SITE + url.pathname + url.search, 302);
+    return Response.redirect(SITE + url.pathname + url.search, 301);
   },
 };
