@@ -96,6 +96,834 @@ By using DS annotations, you can eliminate the need for XML configuration, makin
 
 ---
 
+## Caching rules and gotchas
+
+Applies to iDempiere 12 and later. Code for the rules is on [Examples](./caching-examples).
+
+### Rules
+
+Follow these when you write cache code. Each one prevents a gotcha below.
+
+| Rule | Why |
+| --- | --- |
+| Use `MCharge.get(ctx, id)`, not `new MCharge(ctx, id, trxName)` | The constructor always queries the database |
+| After a miss, read `getResetGeneration()` before the load and store with `putIfNotReset`, or use `computeIfAbsent`. Both need iDempiere 14. For 12 and 13, see the [list example](./caching-examples#cache-a-list-per-tenant). | A save that commits during the load would leave the old value in the cache |
+| Change records through `getCopy(ctx, id, trxName)` | Cached objects are shared and read-only |
+| In your own transaction, read with `(ctx, id, trxName)` | The cache cannot see uncommitted data, also in 2Pack |
+| Name the cache after its table and key it by the record ID | A save clears entries by table name and record ID |
+| If the key is another number, such as a tenant ID, override `reset(int)` | After a save, the cache removes the entry whose key equals the record ID. Saving record 11 would remove the entry of tenant 11 and keep the old one. |
+| Make the key unique for the value, for example add the language or the role | One cache serves all users |
+| If you cache `null` for a missing record, remove it in `newRecord`. `newRecord` is called only for integer IDs: on other tables, do not cache `null`. | A cached `null` saves queries for a record that does not exist. It never expires, and creating the record does not remove it. |
+| Make cached objects read-only: `markImmutable()` for `PO`, unmodifiable lists and maps | `get` returns the cached instance itself. A caller that changes it changes it for every user. |
+| Change data with `PO` saves. Use direct SQL only for performance, and then call `CacheMgt.scheduleCacheReset` | Only `PO` saves clear caches |
+| Size the cache for the data | A small cache evicts and reloads |
+| Keep the cache in the model class of its table | A server sends a reset only for caches it has loaded |
+| Cache only data that is read much more often than it changes | A save of an existing record removes the entry whose key is its ID (or its UUID, on a table without an integer ID). A cache whose keys are of another type is cleared completely. A new record removes nothing by default. On a table that changes often, entries are removed before they are reused. |
+
+### Gotchas
+
+What goes wrong in practice, why, and how to fix it. Start from what you see.
+
+| You see | Why | Fix |
+| --- | --- | --- |
+| `PO is Immutable` | The object came from a cache | Use `getCopy` |
+| A new record is not found | The cache reads without your transaction | Read with `(ctx, id, trxName)` |
+| A new record is missing from a cached list | `newRecord` does nothing by default | Override `newRecord`. It is called only for integer IDs: for other tables, use the full reset below. |
+| A record created after a failed lookup is still not found | The lookup cached `null`, and creating the record does not remove it | Remove the key in `newRecord` (integer IDs only), or do not cache `null` |
+| Old value after SQL, even after an hour | Often-read entries never expire | `scheduleCacheReset` after the SQL |
+| Old value on another server for a moment | Resets reach other servers later | Read from the database where it matters |
+| Server B keeps an old value after a save on server A | No code on server A had created the cache yet, so the save sent no reset | Keep the cache in the model class of its table: a save loads that class, and with it the cache |
+| Old value in a cache keyed by a tenant ID or another number | A save removes only the entry whose key equals the record ID | Override `reset(int)`, see the [list example](./caching-examples#cache-a-list-per-tenant) |
+| Stale values on a table without a single integer ID (13 and later) | The reset carries the UUID | Schedule `CacheMgt.scheduleCacheReset(Table_Name, -1, false, get_TrxName())` in `afterSave` and `afterDelete` |
+| Old value for a long time after a save, mostly under load (REST, many users) | A load that read the record before the save stored it after the reset. In 12 and 13 an empty cache is not reset at all, so its first load always wins. | In 14, store with `putIfNotReset`. In 12 and 13, see the [list example](./caching-examples#cache-a-list-per-tenant). |
+| Under load, some caches of a table keep old values after a save (12 and 13) | A reset failed with `NoSuchElementException` and stopped before the table's other caches ([IDEMPIERE-7241](https://idempiere.atlassian.net/browse/IDEMPIERE-7241)) | Fixed in 14. Until then, run **Cache Reset**. |
+| Data for another language, role or tenant | The key misses something the value depends on | Complete the key |
+| `Cache.MaxSize.<table>` does nothing | It needs the cache name | Look it up on the server monitor |
+| Lookups reload during an import | Every save resets the table | Suspend resets, see [batch example](./caching-examples#change-many-records-in-a-batch) |
+| Millions of identical queries | Cache bypassed or too small | Use `get`, raise `Cache.MaxSize.<name>` |
+
+### Checklist
+
+Check these before you add a cache and after it goes live.
+
+- [ ] Measured first: the query runs often in `pg_stat_statements`.
+- [ ] Core does not cache it already.
+- [ ] Every way the data changes clears the cache: saves, SQL, imports, other applications.
+- [ ] Tested on `AbstractTestCase`: a second `get` is a hit; after `commit()` and a short wait, `get` returns the new value. See [Testing plug-ins](/docs/basic-development/testing/testing-plugins).
+- [ ] After go-live: hits, misses and heap watched on the server monitor.
+
+---
+
+## Caching examples
+
+The examples use a custom table `MY_Category` with an integer ID, `Value` and `Name`. `Query` returns `MMyCategory` only with a [model factory](../plugin-modelfactory). Applies to iDempiere 12 and later, on Java 17 or later.
+
+The code is for iDempiere 14. It reads `getResetGeneration()` before a load and stores with `putIfNotReset`, so a save that commits during the load does not leave the old value in the cache ([IDEMPIERE-7240](https://idempiere.atlassian.net/browse/IDEMPIERE-7240)). In 12 and 13, remove the `getResetGeneration()` read and call `put` instead of `putIfNotReset`, with the same arguments except the generation. A load that runs during a save can then store the old value; the [list example](#cache-a-list-per-tenant) shows a workaround.
+
+### Cache model objects by ID
+
+The pattern of core's `MCharge`. `X_MY_Category` is the generated class.
+
+<details>
+<summary>Show code: MMyCategory.java</summary>
+
+```java title="src/com/example/model/MMyCategory.java"
+package com.example.model;
+
+import java.sql.ResultSet;
+import java.util.Properties;
+
+import org.compiere.util.Env;
+import org.compiere.util.Util;
+import org.idempiere.cache.ImmutableIntPOCache;
+import org.idempiere.cache.ImmutablePOSupport;
+
+public class MMyCategory extends X_MY_Category implements ImmutablePOSupport {
+
+    private static final long serialVersionUID = 1L;
+
+    /** Cache by ID. The table name makes saves of MY_Category clear it. */
+    private static final ImmutableIntPOCache<Integer, MMyCategory> s_cache =
+        new ImmutableIntPOCache<>(Table_Name, 20);
+
+    /** Get from the cache (immutable) */
+    public static MMyCategory get(int MY_Category_ID) {
+        return get(Env.getCtx(), MY_Category_ID);
+    }
+
+    /** Get from the cache (immutable) */
+    public static MMyCategory get(Properties ctx, int MY_Category_ID) {
+        if (MY_Category_ID <= 0)
+            return null; // ID 0 would create and cache a new, unsaved record
+        MMyCategory category = s_cache.get(ctx, MY_Category_ID, e -> new MMyCategory(ctx, e));
+        if (category != null)
+            return category;
+        long resetGeneration = s_cache.getResetGeneration(); // before the load
+        category = new MMyCategory(ctx, MY_Category_ID, (String) null);
+        if (category.get_ID() == MY_Category_ID) {
+            // Not stored if a save reset the cache during the load
+            s_cache.putIfNotReset(MY_Category_ID, category,
+                e -> new MMyCategory(Env.getCtx(), e), resetGeneration);
+            return category;
+        }
+        return null;
+    }
+
+    /** Get a writable copy in a transaction */
+    public static MMyCategory getCopy(Properties ctx, int MY_Category_ID, String trxName) {
+        MMyCategory category = get(MY_Category_ID);
+        return category != null ? new MMyCategory(ctx, category, trxName) : null;
+    }
+
+    public MMyCategory(Properties ctx, int MY_Category_ID, String trxName) {
+        super(ctx, MY_Category_ID, trxName);
+    }
+
+    public MMyCategory(Properties ctx, String MY_Category_UU, String trxName) {
+        super(ctx, MY_Category_UU, trxName);
+        if (Util.isEmpty(MY_Category_UU))
+            setIsActive(true); // set your defaults for a new record here
+    }
+
+    public MMyCategory(Properties ctx, ResultSet rs, String trxName) {
+        super(ctx, rs, trxName);
+    }
+
+    /** Copy constructors, used by the cache */
+    public MMyCategory(Properties ctx, MMyCategory copy) {
+        this(ctx, copy, (String) null);
+    }
+
+    public MMyCategory(Properties ctx, MMyCategory copy, String trxName) {
+        this(ctx, 0, trxName);
+        copyPO(copy);
+    }
+
+    @Override
+    public MMyCategory markImmutable() {
+        if (is_Immutable())
+            return this;
+        makeImmutable();
+        return this;
+    }
+}
+```
+
+</details>
+
+- This is the pattern of core's `MTax.get` in iDempiere 14.
+- The copy constructors and `markImmutable` are required.
+- Copy child objects, such as lines, in the copy constructor.
+
+### Look up a record by search key
+
+The key holds the tenant, because one cache serves all tenants.
+
+<details>
+<summary>Show code</summary>
+
+```java
+/** Cache by tenant and search key. Every save of MY_Category clears it. */
+private static final ImmutablePOCache<String, MMyCategory> s_cacheByValue =
+    new ImmutablePOCache<>(Table_Name, Table_Name + "|Value", 20, 0, false, 0);
+
+public static MMyCategory getByValue(Properties ctx, String value) {
+    int clientId = Env.getAD_Client_ID(ctx);
+    String key = clientId + "|" + value;
+    MMyCategory category = s_cacheByValue.get(ctx, key, e -> new MMyCategory(ctx, e));
+    if (category != null)
+        return category;
+    long resetGeneration = s_cacheByValue.getResetGeneration();
+    category = new Query(ctx, Table_Name, "AD_Client_ID=? AND Value=?", null)
+        .setParameters(clientId, value)
+        .setOnlyActiveRecords(true)
+        .first();
+    // Do not cache a miss: creating the record later would not remove it.
+    if (category != null)
+        s_cacheByValue.putIfNotReset(key, category,
+            e -> new MMyCategory(Env.getCtx(), e), resetGeneration);
+    return category;
+}
+```
+
+</details>
+
+- Only for small tables: the cache has no size limit.
+
+### Cache a list per tenant
+
+A list needs two overrides:
+
+- `reset(int)`: a save passes the record ID, but the key is a tenant ID. The override looks up the record's tenant and clears only that list.
+- `newRecord`: a new record changes the list of its tenant.
+
+In iDempiere 14, `computeIfAbsent` does not store a list that was loaded while a reset came.
+
+<details>
+<summary>Show code: iDempiere 14</summary>
+
+```java
+private static final CCache<Integer, List<Integer>> s_activeIds =
+    new CCache<>(Table_Name, Table_Name + "|ActiveIDs", 5, 0, false, 0) {
+        private static final long serialVersionUID = 1L;
+
+        @Override
+        public int reset(int recordId) {
+            // The key is a tenant ID: clear only the tenant of the saved record
+            int clientId = DB.getSQLValue(null, "SELECT AD_Client_ID FROM " + Table_Name
+                + " WHERE " + Table_Name + "_ID=?", recordId);
+            if (clientId < 0)
+                return reset(); // record deleted, tenant unknown: clear all tenants
+            markReset(); // a load running now does not store its list
+            return remove(clientId) != null ? 1 : 0;
+        }
+
+        @Override
+        public void newRecord(int record_ID) {
+            reset(record_ID); // a new record changes the list of its tenant
+        }
+    };
+
+public static List<Integer> getActiveIds(Properties ctx) {
+    int clientId = Env.getAD_Client_ID(ctx);
+    return s_activeIds.computeIfAbsent(clientId, id -> Arrays.stream(
+            new Query(ctx, Table_Name, "AD_Client_ID=?", null)
+                .setParameters(id)
+                .setOnlyActiveRecords(true)
+                .setOrderBy("Name")
+                .getIDs())
+        .boxed().toList()); // unmodifiable: callers share it
+}
+```
+
+</details>
+
+In iDempiere 12 and 13, also override `size()`, because `CacheMgt` skips empty caches, and keep a version counter, so a query that started before a reset does not store the old list.
+
+<details>
+<summary>Show code: iDempiere 12 and 13</summary>
+
+```java
+private static final Object s_activeIdsLock = new Object();
+private static int s_activeIdsVersion;
+private static final AtomicInteger s_activeIdsLoading = new AtomicInteger();
+
+private static final CCache<Integer, List<Integer>> s_activeIds =
+    new CCache<>(Table_Name, Table_Name + "|ActiveIDs", 5, 0, false, 0) {
+        private static final long serialVersionUID = 1L;
+
+        @Override
+        public int reset() {
+            synchronized (s_activeIdsLock) {
+                s_activeIdsVersion++; // loads started before this reset are discarded
+                return super.reset();
+            }
+        }
+
+        @Override
+        public int reset(int recordId) {
+            // The key is a tenant ID: clear only the tenant of the saved record
+            int clientId = DB.getSQLValue(null, "SELECT AD_Client_ID FROM " + Table_Name
+                + " WHERE " + Table_Name + "_ID=?", recordId);
+            if (clientId < 0)
+                return reset(); // record deleted, tenant unknown: clear all tenants
+            synchronized (s_activeIdsLock) {
+                s_activeIdsVersion++;
+                return remove(clientId) != null ? 1 : 0;
+            }
+        }
+
+        @Override
+        public void newRecord(int record_ID) {
+            reset(record_ID); // a new record changes the list of its tenant
+        }
+
+        @Override
+        public int size() {
+            // CacheMgt resets only caches with entries: stay visible while a query runs.
+            // Read the counter first: a load that ends after this read has already put.
+            boolean loading = s_activeIdsLoading.get() > 0;
+            int size = super.size();
+            return size == 0 && loading ? 1 : size;
+        }
+    };
+
+public static List<Integer> getActiveIds(Properties ctx) {
+    int clientId = Env.getAD_Client_ID(ctx);
+    List<Integer> ids = s_activeIds.get(clientId);
+    if (ids != null)
+        return ids;
+    s_activeIdsLoading.incrementAndGet(); // before the version is read
+    try {
+        int version;
+        synchronized (s_activeIdsLock) {
+            version = s_activeIdsVersion;
+        }
+        int[] found = new Query(ctx, Table_Name, "AD_Client_ID=?", null)
+            .setParameters(clientId)
+            .setOnlyActiveRecords(true)
+            .setOrderBy("Name")
+            .getIDs();
+        ids = Arrays.stream(found).boxed().toList(); // unmodifiable: callers share it
+        synchronized (s_activeIdsLock) {
+            if (version == s_activeIdsVersion) // no reset since the query started
+                s_activeIds.put(clientId, ids);
+        }
+        return ids;
+    } finally {
+        s_activeIdsLoading.decrementAndGet();
+    }
+}
+```
+
+</details>
+
+- Imports: `java.util.Arrays`, `java.util.List`, `org.compiere.util.DB`, and for 12 and 13 `java.util.concurrent.atomic.AtomicInteger`.
+- The tenant lookup is one query per save, run after the commit on every server.
+
+### Cache a value from several tables
+
+The sales price list of a Business Partner Group depends on `C_BP_Group` and `M_PriceList`. Its name is not a table, so an event handler clears it on new, changed and deleted records of both tables.
+
+<details>
+<summary>Show code: BPGroupPriceListCache.java</summary>
+
+```java title="src/com/example/cache/BPGroupPriceListCache.java"
+package com.example.cache;
+
+import java.util.Properties;
+
+import org.compiere.util.CCache;
+import org.compiere.util.DB;
+import org.compiere.util.Env;
+
+public final class BPGroupPriceListCache {
+
+    /** Not a table name: only BPGroupPriceListCacheHandler clears this cache */
+    public static final String CACHE_NAME = "MY_BPGroupPriceList";
+
+    private static final CCache<String, Integer> s_cache =
+        new CCache<>(CACHE_NAME, CACHE_NAME, 50, 0, false, 0);
+
+    private BPGroupPriceListCache() {
+    }
+
+    /** Loads the class, which registers the cache on this server */
+    public static void init() {
+    }
+
+    /** Sales price list of the group, or -1 when there is none */
+    public static int getPriceListId(Properties ctx, int C_BP_Group_ID) {
+        int clientId = Env.getAD_Client_ID(ctx);
+        String key = clientId + "|" + C_BP_Group_ID;
+        Integer id = s_cache.get(key);
+        if (id != null)
+            return id;
+        long resetGeneration = s_cache.getResetGeneration();
+        id = DB.getSQLValueEx(null,
+            "SELECT COALESCE("
+            + "(SELECT pl.M_PriceList_ID FROM C_BP_Group g"
+            + " JOIN M_PriceList pl ON pl.M_PriceList_ID=g.M_PriceList_ID"
+            + " WHERE g.C_BP_Group_ID=? AND pl.IsActive='Y'),"
+            + "(SELECT MIN(M_PriceList_ID) FROM M_PriceList"
+            + " WHERE AD_Client_ID=? AND IsDefault='Y' AND IsSOPriceList='Y' AND IsActive='Y'),"
+            + "-1) FROM DUAL",
+            C_BP_Group_ID, clientId);
+        // -1 is cached too: the handler clears the cache when a price list is created
+        s_cache.putIfNotReset(key, id, resetGeneration);
+        return id;
+    }
+}
+```
+
+</details>
+
+<details>
+<summary>Show code: BPGroupPriceListCacheHandler.java</summary>
+
+```java title="src/com/example/event/BPGroupPriceListCacheHandler.java"
+package com.example.event;
+
+import org.adempiere.base.event.AbstractEventHandler;
+import org.adempiere.base.event.IEventTopics;
+import org.compiere.model.MBPGroup;
+import org.compiere.model.MPriceList;
+import org.compiere.model.PO;
+import org.compiere.util.CacheMgt;
+import org.osgi.service.event.Event;
+
+import com.example.cache.BPGroupPriceListCache;
+
+public class BPGroupPriceListCacheHandler extends AbstractEventHandler {
+
+    @Override
+    protected void initialize() {
+        BPGroupPriceListCache.init();
+        for (String table : new String[] {MBPGroup.Table_Name, MPriceList.Table_Name}) {
+            registerTableEvent(IEventTopics.PO_AFTER_NEW, table);
+            registerTableEvent(IEventTopics.PO_AFTER_CHANGE, table);
+            registerTableEvent(IEventTopics.PO_AFTER_DELETE, table);
+        }
+    }
+
+    @Override
+    protected void doHandleEvent(Event event) {
+        PO po = getPO(event);
+        // -1 clears the whole cache, after the commit, on every server
+        CacheMgt.scheduleCacheReset(BPGroupPriceListCache.CACHE_NAME, -1, false, po.get_TrxName());
+    }
+}
+```
+
+</details>
+
+- `init()` registers the cache on every server, so a save on any server sends the reset.
+- Register the handler as in [Event handlers](../plugin-eventhandler).
+
+### Clear the cache after SQL
+
+Only saves through `PO` clear caches. After SQL, schedule the reset for after the commit.
+
+<details>
+<summary>Show code</summary>
+
+```java
+int count = DB.executeUpdateEx(
+    "UPDATE C_Charge SET IsActive='N' WHERE C_ChargeType_ID=?",
+    new Object[] {C_ChargeType_ID}, trxName);
+if (count > 0)
+    // -1 clears all C_Charge caches after the commit
+    CacheMgt.scheduleCacheReset(MCharge.Table_Name, -1, false, trxName);
+```
+
+</details>
+
+- With a transaction name, `scheduleCacheReset` adds a transaction listener and queues the reset after the commit. Without one, it queues it at once. The reset runs on a background thread, so a read right after can still return the old value. If the next line must read the new value, call `CacheMgt.get().reset(MCharge.Table_Name)` after the commit instead.
+- It sends nothing when no cache for the table was created on this server yet, so other servers keep their old entries. If that can happen, add your own `TrxEventListener` to the transaction and call `CacheMgt.get().reset(MCharge.Table_Name)` in its `afterCommit`.
+
+### Change many records in a batch
+
+Suspend resets, commit inside the suspended period, and reset the table once at the end.
+
+<details>
+<summary>Show code</summary>
+
+```java
+Trx trx = Trx.get(Trx.createTrxName("ChargeBatch"), true);
+try {
+    CacheMgt.get().suspendTableCacheReset(MCharge.Table_Name);
+    // change many C_Charge records with trx.getTrxName(),
+    // and call trx.commit(true) every few hundred records
+    trx.commit(true); // throws SQLException
+} catch (Throwable t) {
+    trx.rollback(); // close() would commit the failed chunk
+    throw t;
+} finally {
+    trx.close();
+    CacheMgt.get().resumeTableCacheReset(MCharge.Table_Name);
+    // One reset for the whole batch, also when a later chunk failed
+    CacheMgt.get().reset(MCharge.Table_Name);
+}
+```
+
+</details>
+
+- `Trx.close()` commits an active transaction, so roll back a failed chunk first.
+- The suspension applies to the whole server and drops resets. Some can still run after you resume.
+
+### Load many records in one query
+
+One query for all cache misses, instead of one per `get`.
+
+<details>
+<summary>Show code</summary>
+
+```java
+public static Map<Integer, MMyCategory> getAll(Properties ctx, Collection<Integer> ids) {
+    Map<Integer, MMyCategory> result = new HashMap<>(ids.size() * 2);
+    List<Integer> missing = new ArrayList<>();
+    for (Integer id : ids) {
+        MMyCategory category = s_cache.get(ctx, id, e -> new MMyCategory(ctx, e));
+        if (category != null)
+            result.put(id, category);
+        else
+            missing.add(id);
+    }
+    long resetGeneration = s_cache.getResetGeneration(); // before the queries
+    // Oracle allows at most 1000 values in an IN list
+    for (int from = 0; from < missing.size(); from += 1000) {
+        List<Integer> chunk = missing.subList(from, Math.min(from + 1000, missing.size()));
+        String in = chunk.stream().map(String::valueOf).collect(Collectors.joining(","));
+        List<MMyCategory> loaded =
+            new Query(ctx, Table_Name, "MY_Category_ID IN (" + in + ")", null).list();
+        for (MMyCategory category : loaded) {
+            // marks the object immutable, also when it is not stored
+            s_cache.putIfNotReset(category.get_ID(), category,
+                e -> new MMyCategory(Env.getCtx(), e), resetGeneration);
+            result.put(category.get_ID(), category);
+        }
+    }
+    return result;
+}
+```
+
+</details>
+
+- Oracle allows at most 1000 values in an `IN` list.
+
+### Cache small records instead of model objects
+
+A Java `record` is small, immutable and needs no copy.
+
+<details>
+<summary>Show code</summary>
+
+```java
+public record CategoryInfo(int id, String value, String name) {
+}
+
+private static final CCache<Integer, CategoryInfo> s_info =
+    new CCache<>(Table_Name, Table_Name + "|Info", 100, 0, false, 5000);
+
+public static CategoryInfo getInfo(int MY_Category_ID) {
+    CategoryInfo info = s_info.get(MY_Category_ID);
+    if (info != null)
+        return info;
+    long resetGeneration = s_info.getResetGeneration();
+    String sql = "SELECT Value, Name FROM MY_Category WHERE MY_Category_ID=?";
+    try (PreparedStatement pstmt = DB.prepareStatement(sql, null)) {
+        pstmt.setInt(1, MY_Category_ID);
+        try (ResultSet rs = pstmt.executeQuery()) {
+            if (rs.next()) {
+                info = new CategoryInfo(MY_Category_ID, rs.getString(1), rs.getString(2));
+                s_info.putIfNotReset(MY_Category_ID, info, resetGeneration);
+            }
+        }
+    } catch (SQLException e) {
+        throw new DBException(e, sql);
+    }
+    return info;
+}
+```
+
+</details>
+
+### Compute an expensive value only once
+
+When many threads miss at once, the first computes and the others wait.
+
+<details>
+<summary>Show code</summary>
+
+```java
+private static final CCache<String, BigDecimal> s_prices =
+    new CCache<>(Table_Name, Table_Name + "|Price", 100, 60, false, 5000);
+private static final ConcurrentHashMap<String, CompletableFuture<BigDecimal>> s_loading =
+    new ConcurrentHashMap<>();
+
+public static BigDecimal getPrice(int clientId, int MY_Category_ID) {
+    String key = clientId + "|" + MY_Category_ID;
+    BigDecimal price = s_prices.get(key);
+    if (price != null)
+        return price;
+    CompletableFuture<BigDecimal> mine = new CompletableFuture<>();
+    CompletableFuture<BigDecimal> running = s_loading.putIfAbsent(key, mine);
+    if (running != null)
+        return running.join(); // another thread is computing it
+    try {
+        price = s_prices.get(key); // it may have finished meanwhile
+        if (price == null) {
+            long resetGeneration = s_prices.getResetGeneration();
+            price = computePrice(clientId, MY_Category_ID); // your expensive code
+            s_prices.putIfNotReset(key, price, resetGeneration);
+        }
+        mine.complete(price);
+        return price;
+    } catch (RuntimeException | Error e) {
+        mine.completeExceptionally(e); // never leave waiting threads blocked
+        throw e;
+    } finally {
+        s_loading.remove(key, mine);
+    }
+}
+```
+
+</details>
+
+- `computePrice` must not return `null`.
+- Do not compute inside `ConcurrentHashMap.computeIfAbsent`: it blocks other keys.
+- `CCache.computeIfAbsent` (14) holds no lock while it loads, so several threads can compute the same key at once. This example lets only one compute.
+
+---
+
+## Caching extension points
+
+What a plug-in can change. Applies to iDempiere 12 and later. The distributed backend needs iDempiere 14.
+
+### Local caches
+
+A plug-in can change how its own caches react to resets. The caches themselves stay in iDempiere.
+
+| Extension point | What it does | Example |
+| --- | --- | --- |
+| Subclass `CCache` | Override `reset()`, `reset(int)`, `resetByStringKey`, `newRecord` or `size()` | [List example](./caching-examples#cache-a-list-per-tenant) |
+| `getResetGeneration`, `putIfNotReset`, `markReset` (14) | Store a loaded value only if no reset came during the load. Call `markReset()` in your own reset override. | [List example](./caching-examples#cache-a-list-per-tenant) |
+| `CCache` with table name `null` that implements `CacheChangeListener` | Gets the resets of every table, also while empty | `ReferenceCache` in core's [`DefaultEvaluatee`](https://github.com/idempiere/idempiere/blob/master/org.adempiere.base/src/org/compiere/util/DefaultEvaluatee.java) |
+
+A `CacheChangeListener` only hears tables that have a cache on the server, and gets no `newRecord` notices. For one record, `CacheMgt` calls `reset(tableName, key)` with the bare record ID or UUID as `key`. If your keys contain the table name, build the key from both arguments. `ReferenceCache` stores `table|ID` but removes only `key`, so its entries stay until 1 minute without access.
+
+Not replaceable: `CacheMgt`, the storage behind each cache, and when `PO` sends resets.
+
+### Distributed backend (iDempiere 14)
+
+The service that carries resets between servers can be replaced by a plug-in, the way Redis was added.
+
+1. Register `ICacheService`, `IClusterService` and `IMessageService` as OSGi components that require `(osgi.condition.id=distributed.provider.<name>)`.
+2. Start the servers with `-Didempiere.distributed.backend=<name>`.
+
+Hazelcast (default) and Redis then stay inactive. A backend must implement all three services:
+
+| Service | Used for |
+| --- | --- |
+| `ICacheService` | Resets between servers, `distributed=true` caches, scheduler locks |
+| `IClusterService` | Cluster members, server monitor, system info, scheduler state |
+| `IMessageService` | Messages between servers: running jobs, recent items, calendar |
+
+In iDempiere 12 and 13, replacing the backend means replacing the Hazelcast bundle.
+
+---
+
+## How caching works
+
+iDempiere keeps often-read data in memory on each server. Applies to iDempiere 12 and later.
+
+### What it covers
+
+The cache saves database reads for data that many users read often. It is not a general data store.
+
+| Covers | Does not cover |
+| --- | --- |
+| In-memory caches on each server, filled on first read | A shared cache server holding the data |
+| Clearing an entry after a save commits, also on other servers | Caching every database read automatically |
+| Master data, such as products, price list headers, units of measure, settings | Calculated results, such as product prices |
+| | API responses: see [REST API](./caching-rest-api) |
+| | Changes from outside iDempiere, such as SQL scripts: they need **Cache Reset** |
+
+### Cache classes
+
+Pick the class by what you store. Model objects need a cache that protects them from changes.
+
+| Class | For |
+| --- | --- |
+| `ImmutableIntPOCache` | Model objects by record ID. Most core model classes. |
+| `ImmutablePOCache` | Model objects by `String` key |
+| `CCache` | Other values: IDs, strings, lists, records |
+
+All of them are `CCache`, a thread-safe `Map` registered with `CacheMgt`.
+
+### Cached objects are read-only
+
+Many users share one cached object, so nobody may change it.
+
+- A setter or save that changes a cached object throws `PO is Immutable`.
+- Store only objects loaded without a transaction.
+- Another `Properties` object gets its own copy on every `get`.
+
+### When a cache is cleared
+
+A cache entry is cleared after the database change is committed, not before. Some changes do not clear it at all.
+
+![Diagram of one server. On a read, your code calls MCharge.get. On a cache hit it gets the immutable object. On a miss, MCharge.get loads the record from the database itself and puts it into the cache, which marks it immutable. On a write, saveEx registers a cache reset with the transaction, then the transaction commits. After the commit, a background thread removes the record's entry from the cache, or clears the whole cache when its key type differs. On a rollback nothing is cleared.](/img/docs/plugin-development/cache-local.svg)
+
+| Event | Effect |
+| --- | --- |
+| Save or delete through `PO`, after commit | Removes the entry with that record ID. With an integer ID, clears `String`-keyed caches completely. |
+| Rollback | Nothing |
+| New record | Nothing, by default |
+| SQL script, import by script, other application | Nothing: run **Cache Reset** |
+| Cache is empty | The reset is skipped. In 14, a running load that stores with `putIfNotReset` still drops its value. |
+| Table without a single integer ID (13 and later) | Removes only the entry keyed by the UUID |
+
+Details and fixes: [Rules and gotchas](./caching-best-practices).
+
+### Caches in a cluster
+
+With several servers, each keeps its own copy, and the server that saved a change tells the others to clear theirs.
+
+![Timeline with four columns: Server A, Database, Hazelcast or Redis, and Server B. Server A saves and commits a record, clears its own cache and sends a reset with the table and the record ID or key. The distributed service delivers it to Server B, which waits a delay of 0 up to Cache.ResetStaggerMaxMs milliseconds and then clears its own cache. Until then Server B can still return the old value. The next get on Server B loads the new row from the database.](/img/docs/plugin-development/cache-cluster.svg)
+
+- Each server has its own cache, and only resets travel between servers. The exception is a cache created with `distributed=true`, which the cluster service stores.
+- iDempiere 14 sends them through Hazelcast (default) or Redis. iDempiere 12 and 13 run the reset on every server and wait.
+- Other servers can show the old value for a moment.
+
+### Settings
+
+The administrator can change cache sizes and cluster behavior without code. These are Java system properties, for example in `IDEMPIERE_JAVA_OPTIONS`, read once at startup.
+
+| Property | Default | Effect |
+| --- | --- | --- |
+| `Cache.MaxSize` | `1000` | Entries per cache, if the code passes no limit. A limit of `0` in the code means no limit. |
+| `Cache.MaxSize.<cache name>` | none | Entries for one cache, overrides the code. Names are on the server monitor. |
+| `Cache.ExpireMinute` | `60` | Minutes without access before an entry expires. Cached `null` values do not expire. |
+| `Cache.ClusterResetDebounceTables` (14) | none | Tables whose resets to other servers are combined |
+| `Cache.ClusterResetDebounceMs` (14) | `1000` | Interval for those combined resets |
+| `Cache.ResetStaggerMaxMs` (14) | `500` | Maximum delay before other servers clear. `0` turns it off. |
+
+The server monitor lists caches with size, hits and misses at `/idempiereMonitor?CacheDetails=Yes`.
+
+### Public resources
+
+The source code, tickets and libraries behind this section.
+
+- Source: [`CCache`](https://github.com/idempiere/idempiere/blob/master/org.adempiere.base/src/org/compiere/util/CCache.java), [`CacheMgt`](https://github.com/idempiere/idempiere/blob/master/org.adempiere.base/src/org/compiere/util/CacheMgt.java), [`ImmutablePOCache`](https://github.com/idempiere/idempiere/blob/master/org.adempiere.base/src/org/idempiere/cache/ImmutablePOCache.java), [`CacheTest`](https://github.com/idempiere/idempiere/blob/master/org.idempiere.test/src/org/idempiere/test/performance/CacheTest.java)
+- Tickets: [IDEMPIERE-4287](https://idempiere.atlassian.net/browse/IDEMPIERE-4287) immutable objects, [IDEMPIERE-5267](https://idempiere.atlassian.net/browse/IDEMPIERE-5267) size per cache, [IDEMPIERE-6851](https://idempiere.atlassian.net/browse/IDEMPIERE-6851) reset after commit, [IDEMPIERE-6989](https://idempiere.atlassian.net/browse/IDEMPIERE-6989) Redis, [IDEMPIERE-7090](https://idempiere.atlassian.net/browse/IDEMPIERE-7090) cluster resets, [IDEMPIERE-7240](https://idempiere.atlassian.net/browse/IDEMPIERE-7240) load during a reset, [IDEMPIERE-7241](https://idempiere.atlassian.net/browse/IDEMPIERE-7241) failed resets under load
+- Libraries: [Caffeine](https://github.com/ben-manes/caffeine/wiki), [Hazelcast](https://docs.hazelcast.com/hazelcast/latest/), [Redisson](https://redisson.org/docs/), [caching patterns](https://docs.aws.amazon.com/whitepapers/latest/database-caching-strategies-using-redis/caching-patterns.html) (AWS)
+
+---
+
+## Caching and the REST API
+
+The REST API is the separate [idempiere-rest](https://github.com/bxservice/idempiere-rest) plug-in, not core. It reads records with `Query`, so the record itself comes from the database. Table definitions, references and lookups come from the core caches, so the other pages apply to those. Applies to iDempiere 12 and later.
+
+### What REST clients should know
+
+For definitions and lookups, REST requests use the same caches as the web UI, with the same limits.
+
+- Behind a load balancer, a request after a save can reach a server that has not reset yet. The record is current, but a changed lookup or translation can be old for a moment. Sticky sessions make this rarer, but do not prevent it: the reset runs on a background thread after the commit, so even the same server can return the old value for a moment.
+- Lookups in a response come from core caches. If they are too small, every request reloads them.
+- The plug-in sends no caching headers or `ETag`. For fast responses, the core developers suggest a process that returns prebuilt JSON, a summary table, or a cache in front of the API.
+- A cache in front of the API must keep responses apart by user, tenant and role, and check access. Otherwise it serves one user's data to another. Do not cache authenticated responses without that.
+
+### Cache endpoints
+
+The plug-in can list and reset the core caches, for example from an integration after it changed data.
+
+| Request | Does | Who |
+| --- | --- | --- |
+| `GET /api/v1/caches` | Lists caches. Filter with `table_name` or `name`. | Users with the System role |
+| `DELETE /api/v1/caches` | Resets all caches, or one table (`table_name`), or one record (`table_name` and a positive `record_id`), on all servers. `record_id` without `table_name` resets all caches. With `record_id`, caches whose keys are not integers are cleared completely. `entriesReset` sums all servers in 12 and 13. In 14 it counts only this server, so it is `0` in a cluster, except for tables in `Cache.ClusterResetDebounceTables`. | Roles with access to **Cache Reset** |
+
+### Reported and fixed
+
+Caching problems that REST users found in production and that were fixed in core.
+
+| Problem | Ticket | Fixed in |
+| --- | --- | --- |
+| Changed translation returned until a manual reset | [IDEMPIERE-6506](https://idempiere.atlassian.net/browse/IDEMPIERE-6506) | 12, 13 |
+| Reading a product loaded every locator | [IDEMPIERE-5224](https://idempiere.atlassian.net/browse/IDEMPIERE-5224) | 9, 10 |
+| Bulk saves refreshed lookup fields once per record | [IDEMPIERE-6065](https://idempiere.atlassian.net/browse/IDEMPIERE-6065) | 12 |
+| "PO is Immutable" when running a report | [IDEMPIERE-5413](https://idempiere.atlassian.net/browse/IDEMPIERE-5413) | 9, 10 |
+| Hazelcast unstable in containers: Redis added | [IDEMPIERE-6989](https://idempiere.atlassian.net/browse/IDEMPIERE-6989) | 14 |
+| Cluster resets on Redis, with stagger and debounce | [IDEMPIERE-7090](https://idempiere.atlassian.net/browse/IDEMPIERE-7090) | 14 |
+| A value read during a save stayed cached under API read load | [IDEMPIERE-7240](https://idempiere.atlassian.net/browse/IDEMPIERE-7240) | 14 |
+| A reset under concurrent load left other caches of the table old | [IDEMPIERE-7241](https://idempiere.atlassian.net/browse/IDEMPIERE-7241) | 14 |
+
+Open: [IDEMPIERE-4466](https://idempiere.atlassian.net/browse/IDEMPIERE-4466), flexible locator cache size. Until then, use `-DCache.MaxSize.M_Locator`.
+
+---
+
+## Troubleshooting
+
+Sometimes a user changes something in iDempiere and "it did not work": the old value still shows, a rule still applies, or a setting has no effect. Often the change was saved correctly, and the server still uses a copy it keeps in memory. This page explains these cases without code. Applies to iDempiere 12 and later.
+
+### Why it happens
+
+iDempiere keeps often-used data in memory, such as products, price list headers, units of measure and settings. When a record is saved in a window, iDempiere clears its copy after the save is complete, usually within a second. Some changes do not clear the copy:
+
+- changes made outside the windows, such as SQL scripts, imports by script, or other applications writing to the database;
+- a few settings that the server reads only once, when it starts;
+- some tables where iDempiere 13 and later do not clear the copy, see the table below.
+
+If the company runs several servers, each one has its own copy. The other servers get the message to clear it a moment later.
+
+### What users see
+
+Start from what the user reports. Most cases are solved by waiting a moment or by **Cache Reset**.
+
+| What the user sees | Why | What to do |
+| --- | --- | --- |
+| A colleague still sees the old value for a few seconds | With several servers, the other server clears its copy a moment later. | Wait a few seconds and refresh. If it stays, run **Cache Reset** and tell the developer. |
+| Data changed by a script, import or another application does not show | Only saves in iDempiere clear the copy. | Run **Cache Reset**. |
+| A System Configurator setting has no effect | Most settings apply after saving, but some are read only when the server starts, for example the map URLs of locations. | Check the setting's description. If it is read at startup, restart the server. |
+| A changed or deleted Table Validation Rule still applies (iDempiere 13 and later) | iDempiere does not clear this copy after the change. | Run **Cache Reset**. Logging in again does not help. |
+| A change to product category accounting, such as the costing method, is not used yet (iDempiere 13 and later) | iDempiere does not clear this copy after the change. It expires after 5 minutes without use. | Run **Cache Reset**. |
+| A changed translation still shows (iDempiere 11 and earlier) | Older releases did not clear translations. | Run **Cache Reset**, or update. Fixed in iDempiere 12. |
+| The web shop or app still shows an old price | iDempiere calculates product prices on every request, but reads price list settings, such as the precision, from its copy. | Clear the cache of the shop, app or CDN. If price list settings were changed by a script, also run **Cache Reset**. |
+| Windows are slow during a large import | Saved records make open lookup fields reload again and again. | Run large imports outside working hours, or ask the developer to suspend cache resets during the import and reset the tables at the end. |
+| The error "PO is Immutable" | A program tried to change a copy from memory. This is a bug in the code, not a user mistake. | Report it to the developer with the steps to reproduce. |
+| The database is busy with millions of small queries | A memory cache is too small for the data, or code does not use it. | Ask the administrator to check the cache sizes on the server monitor. |
+
+### Why it matters
+
+Reports from production servers in the community:
+
+| Measured | Cause | After the fix |
+| --- | --- | --- |
+| 2 million locator queries in 2 hours | 3000 locators in use, cache limit 1000 | 44,000 queries with a limit of 10,000 |
+| 4.4 million reference queries in 2 hours | Code that did not use the cache | Remedy: use the cache in that code |
+
+### Cache Reset
+
+**Cache Reset** is a menu item. Which roles can run it depends on their process access. It clears all copies on all servers.
+
+- It does not change any data.
+- Right after it, the next actions are a little slower, because iDempiere reads the data from the database again.
+- It does not help for settings that are read at startup. Those need a server restart.
+
+The administrator can see all caches, with their size and how often they are used, on the server monitor at `/idempiereMonitor?CacheDetails=Yes`.
+
+### Before you escalate to a developer
+
+Collect these facts. They save a lot of time:
+
+1. What was changed, in which window, record and field.
+2. How it was changed: in a window, by import, by script, or by another application.
+3. When it was changed, and on which server, if there are several.
+4. What the user sees, and on which server.
+5. Whether **Cache Reset** fixed it. If it did, the cause is a cache. If not, it is something else.
+
+---
+
 ## Developing Plug-ins Without Affecting the Core
 
 This guide explains how to develop plug-ins **separately from the iDempiere core**, ensuring clean separation between your customizations and the official core codebase. This approach is ideal for:
@@ -12531,6 +13359,8 @@ The cache size can be configured per table passing the parameter -DCache.MaxSize
 
 Set the cache size for AD_Column to 15.000 records
 
+The name in the parameter is the cache name. For the caches of model classes this is usually the table name. `-DCache.MaxSize=[size]` sets the default for all caches (1000 when not set). See [Caching in plug-ins](/docs/basic-development/plugin-development/caching/caching-overview#settings) for the other settings.
+
 Formerly the cache size was configured programatically.  You can check the cache details and sizes in the idempiereMonitor?CacheDetails=Yes page
 
 **Technical Info:** [IDEMPIERE-5267](https://idempiere.atlassian.net/browse/IDEMPIERE-5267)
@@ -19530,6 +20360,8 @@ A key prefix (`idempiere:<INSTANCE_NAME>:`) is applied automatically to all Redi
 - **Remote execution**: IClusterService.execute() is supported via topic-based request/response. Calls can target a single member or a list of members.
 - **Resilience**: A circuit breaker detects Redis unavailability. Optionally, iDempiere can fall back to a local in-memory cache while Redis is down.
 - **Diagnostics**: OSGi console commands are available to inspect Redis state: `redisStatus`, `redisHealth`, `redisMembers`, `redisKeys`, `redisBound`, `redisKeyspace`.
+
+For settings that limit the cache reset messages between servers, see [Cluster settings](/docs/basic-development/plugin-development/caching/caching-overview#settings).
 
 ---
 
