@@ -1,7 +1,7 @@
 ---
 sidebar_label: UI Settings Center
 sidebar_position: 9
-description: Introduces a unified, searchable, role-aware UI Settings tab in the ZK Web UI for personal preferences, dashboard gadgets, personal customizations, curated UI SysConfig keys, and an admin customization hub.
+description: A unified, searchable, UI Settings tab for personal preferences, dashboard gadgets, personal customizations, UI SysConfig keys, and an admin customization hub.
 tags:
   - functional
   - technical
@@ -10,7 +10,7 @@ applies_to: ">=14"
 last_reviewed: 2026-12-12
 ---
 
-# UI settings center
+# User interface settings center
 
 **Goal:** Functional & Technical  
 **Developer:** [Heng Sin Low](https://github.com/hengsin)  
@@ -33,7 +33,7 @@ Because of this fragmentation, both end users and administrators struggle to dis
 
 A new unified, role-aware, searchable **UI Settings** embedded desktop tab (`WUISettingsWindow`) brings personal preferences, dashboard gadgets, personal customizations, curated UI `AD_SysConfig` settings, and administrative customization tools together in one place.
 
-### Opening UI Settings
+### Opening user interface Settings
 
 1. Click the user badge in the top-right header (`UserPanel`).
 2. Click **UI Settings** (located directly below the existing **Preference** button).
@@ -70,7 +70,7 @@ For the 48 curated UI `AD_SysConfig` settings in **Appearance**, **Desktop**, an
 - **Auto-save and Reset to Inherited:** Changes save automatically on toggle/selection or blur/Enter with an inline saved indicator, immediately invalidating the `MSysConfig` cache (`CacheMgt.get().reset(MSysConfig.Table_Name)`). Scoped overrides can be cleared back to their inherited value with **Reset to Inherited**.
 - **Reload banner:** Changing a setting whose `ReloadBehavior` is `REOPEN_WINDOW` or `RELOAD_PAGE` displays a non-intrusive top banner explaining whether to reopen affected windows or reload the browser page (with a **Reload Page** button).
 
-## Extending UI Settings from a plugin
+## Extending user interface settings from a plugin
 
 Plugins can register their own categories and curated `AD_SysConfig` UI settings by implementing the OSGi service interface `org.adempiere.webui.settings.IUISettingProvider` (exported from `org.adempiere.ui.zk`).
 
