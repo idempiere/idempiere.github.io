@@ -8,7 +8,7 @@ applies_to: ">=14"
 last_reviewed: 2026-12-13
 ---
 
-# Pluggable CSS grid layout and JSON LayoutConfig for ADTabpanel
+# Pluggable CSS grid layout and JSON layout configuration for form
 
 **Goal:** Usability, Customization, Technical  
 **Developer:** [Heng Sin Low](https://github.com/hengsin)  
@@ -31,8 +31,8 @@ last_reviewed: 2026-12-13
 
 - **Grid (Legacy) (`G`):** Keeps the existing ZK `Grid` rendering, `ADTabpanel.form`, and `allCollapsibleGroups` unchanged for full backward compatibility.
 - **CSS Grid (`C`):** A responsive CSS Grid + CSS `@container` layout engine (`CssGridTabpanelLayout`) supporting two authoring modes:
-  1. **Relational Hybrid Mode** (when `LayoutConfig` is empty) — renders existing `AD_Field` metadata with CSS Grid, honoring `XPosition`, `ColumnSpan`, `RowSpan`, `LabelPlacement`, and `AD_FieldGroup` types (`Label`, `Collapse`, in-flow `Tab`, `Card`, `Accordion`).
-  2. **Structured JSON Mode** (when `LayoutConfig` is populated) — renders a composable layout tree of grids, cards, collapsible sections, accordions, in-flow tabs, individual fields, field groups, spacers, and dividers.
+  1. **Relational Hybrid Mode** (when `LayoutConfig` is empty), renders existing `AD_Field` metadata with CSS Grid, honoring `XPosition`, `ColumnSpan`, `RowSpan`, `LabelPlacement`, and `AD_FieldGroup` types (`Label`, `Collapse`, in-flow `Tab`, `Card`, `Accordion`).
+  2. **Structured JSON Mode** (when `LayoutConfig` is populated), renders a composable layout tree of grids, cards, collapsible sections, accordions, in-flow tabs, individual fields, field groups, spacers, and dividers.
 - **Upgraded Tab Editor (`WTabEditor`):** Adds `FormLayoutType`, `RowSpan`, and `LabelPlacement` controls alongside a built-in visual container tree designer, JSON source editor with live validation, starter JSON generator, and Desktop/Tablet/Mobile live preview.
 
 ## Configuration and resolution precedence
@@ -42,7 +42,7 @@ last_reviewed: 2026-12-13
 | Location | Column / Key | Description |
 | --- | --- | --- |
 | `AD_SysConfig` | `ZK_TABPANEL_LAYOUT` | Default form layout engine (`G` Grid Legacy, `C` CSS Grid, or custom OSGi layout key). Defaults to `G`. |
-| `AD_Tab` / `AD_UserDef_Tab` | `FormLayoutType` | Per-tab (or Window Customization) layout engine override (`G` or `C`). Leave blank to inherit. |
+| `AD_Tab` / `AD_UserDef_Tab` | `FormLayoutType` | Per-tab (or Window Customization) layout engine override (`G` or `C` or custom OSGi layout type). Leave blank to inherit. |
 | `AD_Tab` / `AD_UserDef_Tab` | `LayoutConfig` | Optional structured JSON layout definition (`JSONB` on PostgreSQL, `CLOB CHECK (IS JSON)` on Oracle). A non-empty `AD_UserDef_Tab.LayoutConfig` fully replaces `AD_Tab.LayoutConfig`. |
 | `AD_Field` / `AD_UserDef_Field` | `RowSpan` | Number of CSS Grid rows a field occupies (default `1`). |
 | `AD_Field` / `AD_UserDef_Field` | `LabelPlacement` | Per-field label position override: `L` (Left), `A` (Above), `N` (None). |
@@ -66,7 +66,7 @@ Layout resolution follows this precedence order:
 | `C` (CSS Grid) | Non-empty JSON | Renders CSS Grid in **Structured JSON Mode** |
 | `G` (Grid Legacy) | Empty or Non-empty | Forces **Grid (Legacy)** and ignores `LayoutConfig` (instant fallback without deleting saved JSON) |
 
-## Structured JSON `LayoutConfig` reference
+## Structured JSON layout configuration reference
 
 ### Root properties
 
@@ -184,7 +184,7 @@ Layout resolution follows this precedence order:
 }
 ```
 
-### Validation and CSS safety
+### Validation and style sheet safety
 
 `MTab` and `MUserDefTab` validate `LayoutConfig` in `beforeSave()` via `TabLayoutValidator` and reject invalid configurations with `InvalidLayoutConfig`:
 
@@ -192,7 +192,7 @@ Layout resolution follows this precedence order:
 - Enforces bounds (`columns`, `colStart`, `colSpan`, `rowSpan` within `1..24`, maximum nesting depth `12`).
 - Sanitizes CSS-facing properties (`sclass`, `gap`, `labelWidth`, `columnTemplate`) to reject injection tokens such as `;`, `{`, `}`, `url(...)`, `expression(...)`, and quotes.
 
-## Authoring layouts in Tab Editor
+## Authoring layouts in tab editor
 
 Open **Tab Editor** from any `AD_Tab` (Window, Tab & Field) or `AD_UserDef_Tab` (Window Customization):
 
@@ -200,7 +200,7 @@ Open **Tab Editor** from any `AD_Tab` (Window, Tab & Field) or `AD_UserDef_Tab` 
 2. Adjust per-field **Row Span** and **Label Placement** in the field property panel when needed.
 3. Click **Generate JSON from Fields** to convert the tab's existing `AD_Field` layout and field groups into a starter `LayoutConfig` JSON.
    - On `AD_UserDef_Tab`, click **Copy from Tab** to copy the base tab's `LayoutConfig` as a starting point.
-   - Click **Reset JSON** at any time to clear `LayoutConfig` and revert to relational field layout.
+   - Click **Reset JSON** at any time to clear `LayoutConfig`. If the base tab has no `LayoutConfig`, the tab shows the relational field layout. If the base tab has `LayoutConfig`, the tab inherits that JSON. To show the relational field layout in that case, set **Form Layout Type** to `Grid (Legacy)`.
 4. Use the **Visual Layout** tab to add containers (`Grid`, `Card Section`, `Collapsible Section`, `Label Section`, `Accordion`, `Tabs Container`, `Tab Page`, `Field Group`, `Remaining Fields`, `Divider`, `Spacer`), drag-and-drop fields from the visible field list into containers, reorder nodes, and edit node properties.
 5. Switch to **JSON Source & Preview** to inspect/edit raw JSON with live validation, format JSON, and preview the live CSS Grid output across **Desktop (1200px)**, **Tablet (900px)**, and **Mobile (520px)** widths.
 
