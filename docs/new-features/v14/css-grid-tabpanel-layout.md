@@ -1,7 +1,7 @@
 ---
 sidebar_label: Pluggable CSS Grid Tab Layout
 sidebar_position: 10
-description: Pluggable, responsive CSS Grid form layout engine for ADTabpanel with optional structured JSON LayoutConfig, new Card/Accordion field groups, and upgraded Tab Editor visual/JSON designer.
+description: Pluggable, responsive CSS Grid form layout engine for ADTabpanel with optional structured JSON LayoutConfig, and upgraded Tab Editor visual/JSON designer.
 tags:
   - user-experience
   - customization
