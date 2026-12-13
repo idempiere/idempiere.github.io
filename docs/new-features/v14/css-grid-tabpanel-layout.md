@@ -4,7 +4,6 @@ sidebar_position: 10
 description: Pluggable, responsive CSS Grid form layout engine for ADTabpanel with optional structured JSON LayoutConfig, and upgraded Tab Editor visual/JSON designer.
 tags:
   - user-experience
-  - customization
 applies_to: ">=14"
 last_reviewed: 2026-12-13
 ---
@@ -30,7 +29,7 @@ last_reviewed: 2026-12-13
 
 `ADTabpanel` now delegates form layout rendering and dynamic visibility updates to a pluggable strategy interface (`IADTabpanelLayout`) resolved through an OSGi service factory (`IADTabpanelLayoutFactory`):
 
-- **Grid (Legacy) (`G`) — Default:** Keeps the existing ZK `Grid` rendering, `ADTabpanel.form`, and `allCollapsibleGroups` unchanged for full backward compatibility.
+- **Grid (Legacy) (`G`):** Keeps the existing ZK `Grid` rendering, `ADTabpanel.form`, and `allCollapsibleGroups` unchanged for full backward compatibility.
 - **CSS Grid (`C`):** A responsive CSS Grid + CSS `@container` layout engine (`CssGridTabpanelLayout`) supporting two authoring modes:
   1. **Relational Hybrid Mode** (when `LayoutConfig` is empty) — renders existing `AD_Field` metadata with CSS Grid, honoring `XPosition`, `ColumnSpan`, `RowSpan`, `LabelPlacement`, and `AD_FieldGroup` types (`Label`, `Collapse`, in-flow `Tab`, `Card`, `Accordion`).
   2. **Structured JSON Mode** (when `LayoutConfig` is populated) — renders a composable layout tree of grids, cards, collapsible sections, accordions, in-flow tabs, individual fields, field groups, spacers, and dividers.
@@ -75,14 +74,14 @@ Layout resolution follows this precedence order:
 | --- | --- | --- | --- |
 | `version` | integer | `1` | Schema version (currently `1`). |
 | `columns` | integer | `12` | Default CSS Grid column count (`1`–`24`). |
-| `columnTemplate` | string | — | Optional custom `grid-template-columns` value (e.g., `2fr 1fr`). |
-| `gap` | string | — | CSS gap length or row/column pair (e.g., `8px 12px`, `0.75rem`). |
+| `columnTemplate` | string || Optional custom `grid-template-columns` value (e.g., `2fr 1fr`). |
+| `gap` | string || CSS gap length or row/column pair (e.g., `8px 12px`, `0.75rem`). |
 | `density` | string | `"comfortable"` | Spacing preset: `"compact"`, `"comfortable"`, or `"spacious"`. |
 | `labelPlacement` | string | `"left"` | Default label placement: `"left"`, `"above"`, or `"none"`. |
 | `labelWidth` | string | `"150px"` | CSS width for left-aligned labels (e.g., `150px`, `clamp(110px, 28%, 170px)`). |
 | `reflowHidden` | boolean | `false` | Controls whether hidden fields reflow in the grid. |
 | `unreferencedFields` | string | `"append"` | Handling for displayed `AD_Field`s not referenced in `items`: `"append"` (append at bottom) or `"hide"`. |
-| `breakpoints` | object | — | Optional map of named `@container` breakpoints (`maxWidth` in px, `columns`, `labelPlacement`). |
+| `breakpoints` | object || Optional map of named `@container` breakpoints (`maxWidth` in px, `columns`, `labelPlacement`). |
 | `items` | array | `[]` | Ordered list of layout nodes. |
 
 ### Supported node types
