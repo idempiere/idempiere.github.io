@@ -40,7 +40,7 @@ A new unified, role-aware, searchable **UI Settings** embedded desktop tab (`WUI
 
 The existing **Preference** popup (`WPreference`) remains unchanged, including developer-only options such as **Dictionary Maintenance**, **Log Migration Scripts**, and **Migration Script Comment**.
 
-If **UI Settings** is already open, clicking it again focuses the existing tab rather than opening a duplicate. When opened while an application window (`ADWindow`) is active, **UI Settings** captures that window context to offer a quick-customize shortcut in the **Admin Customizations** hub.
+If **UI Settings** is already open, clicking it again focuses the existing tab rather than opening a duplicate. When opened while a Window (`ADWindow`), Info Window (`InfoPanel`), Process/Report dialog (`ProcessDialog`), or Form (`ADForm`) is active, **UI Settings** captures that active context to offer contextual quick-customize shortcuts in the **Admin Customizations** hub.
 
 ### Navigation and live search
 
@@ -58,7 +58,7 @@ If **UI Settings** is already open, clicking it again focuses the existing tab r
 | **Appearance** (`appearance`) | Administrators | Curated `AD_SysConfig` keys for theme, branding, logos, and colors. |
 | **Desktop** (`desktop`) | Administrators | Curated `AD_SysConfig` keys for desktop header, tabs, menu, and navigation behavior. |
 | **Windows & Grids** (`windows-grids`) | Administrators | Curated `AD_SysConfig` keys for windows, forms, grids, info windows, mobile, and reports. |
-| **Admin Customizations** (`admin-customizations`) | Administrators | Role-filtered hub cards with live active record counts and zoom links (`AEnv.zoom()`) for `AD_UserDef_Win`, `AD_UserDef_Info`, `AD_UserDef_Proc`, `AD_UserDef_Form`, `AD_UserDef_Theme`, `AD_ToolBarButtonRestrict`, `AD_Style`, `AD_StatusLine`, and `AD_CtxHelp`, plus a contextual **Active Window** quick-customize card. |
+| **Admin Customizations** (`admin-customizations`) | Administrators | Role-filtered hub cards with live active record counts and zoom links (`AEnv.zoom()`) for `AD_UserDef_Win`, `AD_UserDef_Info`, `AD_UserDef_Proc`, `AD_UserDef_Form`, `AD_UserDef_Theme`, `AD_ToolBarButtonRestrict`, `AD_Style`, `AD_StatusLine`, and `AD_CtxHelp`, plus a contextual quick-customize card for the active Window, Info Window, Process/Report dialog, or Form. |
 
 ### Scoped `AD_SysConfig` editing for administrators
 
