@@ -43,7 +43,13 @@ If an Asset Addition changes the asset cost while an Accounting Schema is inacti
 
 1. Reactivate the Accounting Schema.
 2. Open **Asset => Asset Balances** and select the balance for that Accounting Schema. Run **Update depreciation** for that workfile to regenerate the expenses using the updated cost.
-3. Check the **Records** tab of the existing draft for the regenerated expenses of the affected Asset. The draft can still contain expenses for other assets. If the regenerated expenses are missing, create a new **Post Depreciation Entry** for the same Accounting Schema, Posting Type and Account Date. Verify that the new entry contains the regenerated expenses before completing it.
+3. Check the existing draft's **Records** tab for the regenerated expenses of the affected Asset and verify the **Posting Type** on each line. If the draft contains all the expenses intended for this close, complete it without creating a replacement.
+4. If the regenerated expenses are missing, handle the existing draft before creating a replacement.
+
+   - To post its remaining expenses separately, verify that every line belongs in this close, then complete the draft and confirm that it posted.
+   - To include its remaining expenses in the replacement, delete the existing draft. This releases the linked expenses for selection. Delete an empty draft as well.
+
+5. Create a new **Post Depreciation Entry** for the same Accounting Schema, Posting Type and Account Date. Before completing it, verify that **Records** contains the regenerated expenses, any released expenses intended for this close, and the intended Posting Type on each line.
 
 ## Migration impact
 
