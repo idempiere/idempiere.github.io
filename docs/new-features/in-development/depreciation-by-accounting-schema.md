@@ -11,14 +11,15 @@ last_reviewed: 2026-12-09
 
 :::warning Not yet in a stable release
 
-This change is pending review and may change before release.
+This change has been merged into the iDempiere 14 development branch (`master`).
 
 :::
 
 **Goal:** Functional  
 **Developer:** [Carlo Gonzalez](https://github.com/Carl0gonzalez)  
 **Feature Ticket:** [IDEMPIERE-7235](https://idempiere.atlassian.net/browse/IDEMPIERE-7235)  
-**Version:** iDempiere 14 (target)  
+**Version:** iDempiere 14 (development branch)
+
 **Core pull request:** [idempiere/idempiere#3512](https://github.com/idempiere/idempiere/pull/3512)
 
 ## The problem
