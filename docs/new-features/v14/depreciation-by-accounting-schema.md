@@ -26,15 +26,24 @@ When an asset had depreciation in several Accounting Schemas, an earlier unproce
 
 - Post Depreciation Entry checks earlier pending expenses for the same Asset, Posting Type and Accounting Schema. An earlier pending expense in that schema still blocks completion.
 - An inactive Accounting Schema cannot be used to complete a depreciation entry or process an individual depreciation expense.
-- **Update depreciation** skips workfiles for inactive schemas, reports the reason and preserves any existing pending expenses in those schemas.
+- **Update depreciation** skips workfiles for inactive Accounting Schemas and leaves their pending expenses in place. For a single workfile, the process reports that its Accounting Schema is inactive. With **All Assets** selected, the result shows only the number of workfiles rebuilt.
 - Asset Addition, Asset Transfer and Asset Disposal continue to check earlier pending depreciation across Accounting Schemas.
 
 ## Close depreciation for an active schema
 
 1. Open the Post Depreciation Entry window.
-2. Select the active Accounting Schema, the Posting Type and the Period.
-3. Run **Complete**. When the document posts, review the accounting entries in the schema selected on the document.
-4. If completion reports an earlier pending expense, check previous periods for the same asset, schema and posting type.
+2. Select the active Accounting Schema and the Posting Type. Set **Account Date** to a date in the month you intend to close, then save.
+3. Verify the **Period** derived from **Account Date**. Check the **Records** tab for depreciation expenses in that month.
+4. Run **Complete** (`CO`). When the document posts, review the accounting entries in the schema selected on the document.
+5. If completion reports an earlier pending expense, check previous periods for the same asset, schema and posting type.
+
+## Rebuild depreciation after an Asset Addition
+
+If an Asset Addition changes the asset cost while an Accounting Schema is inactive, iDempiere deactivates the affected pending depreciation expenses. Reactivating the schema leaves those expenses inactive.
+
+1. Reactivate the Accounting Schema.
+2. Open **Asset => Asset Balances** and select the balance for that Accounting Schema. Run **Update depreciation** for that workfile to regenerate the expenses using the updated cost.
+3. If the rebuild leaves an existing draft with no lines, create a replacement in **Post Depreciation Entry** for the same Accounting Schema, Posting Type and Account Date. Check that the new entry contains the regenerated expenses before completing it.
 
 ## Migration impact
 
