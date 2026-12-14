@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" width="560" height="420" role="img" aria-labelledby="t d" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="t">Functional integration</title>
+<desc id="d">Enterprise resource planning, customer relationship management and analytical processing overlap in one system. All three work from the same source transactions.</desc>
+<defs><marker id="ah-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker><marker id="as-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+<rect x="0.5" y="0.5" width="559" height="419" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+<circle cx="210" cy="160" r="115" fill="#0c5f91" fill-opacity=".12" stroke="#0c5f91" stroke-width="1.6"/>
+<circle cx="350" cy="160" r="115" fill="#6d28d9" fill-opacity=".10" stroke="#6d28d9" stroke-width="1.6"/>
+<circle cx="280" cy="275" r="115" fill="#0f766e" fill-opacity=".12" stroke="#0f766e" stroke-width="1.6"/>
+<text x="170.0" y="111.9" font-size="13" font-weight="700" fill="#0c5f91" text-anchor="middle" dominant-baseline="central">Enterprise</text>
+<text x="170.0" y="128.1" font-size="13" font-weight="700" fill="#0c5f91" text-anchor="middle" dominant-baseline="central">Resource Planning</text>
+<text x="390.0" y="111.9" font-size="13" font-weight="700" fill="#6d28d9" text-anchor="middle" dominant-baseline="central">Customer</text>
+<text x="390.0" y="128.1" font-size="13" font-weight="700" fill="#6d28d9" text-anchor="middle" dominant-baseline="central">Relationship</text>
+<text x="280.0" y="321.9" font-size="13" font-weight="700" fill="#0f766e" text-anchor="middle" dominant-baseline="central">Analytical</text>
+<text x="280.0" y="338.1" font-size="13" font-weight="700" fill="#0f766e" text-anchor="middle" dominant-baseline="central">Processing</text>
+<text x="280.0" y="192.5" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle" dominant-baseline="central">source</text>
+<text x="280.0" y="207.5" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle" dominant-baseline="central">transaction</text>
+</svg>

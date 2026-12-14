@@ -10,31 +10,47 @@ exceptions:
   - AI
   - API
   - Application Dictionary
+  - Bank Statements?
   - Business Partner
+  - Cash Book
   - Compiere
   - CSV
+  - Customer Relationship Management
   - Docker
   - Docusaurus
   - Eclipse
+  - FIFO
   - GardenWorld
+  - General Ledger
   - Git
   - GitHub
   - IDEMPIERE
   - iDempiere
-  - Java
   - JasperReports
+  - Java
   - Jira
+  - LIFO
+  - Material Receipts?
   - Maven
+  - Open Item Management
   - Oracle
   - Organization
   - OSGi
+  - Partner Management
+  - Performance Analysis
   - PostgreSQL
   - Product
+  - Purchase Orders?
+  - Quote to Cash
+  - Requisition to Pay
   - REST
-  - Sales Order
+  - Sales Orders?
+  - SOAP
   - SQL
+  - Supply Chain Management
   - System Configurator
   - Tenant
   - Tycho
+  - Web Store
   - ZK
   - 2Pack

@@ -156,6 +156,18 @@ const config = {
         blog: false,
         docs: {
           sidebarPath: require.resolve('./sidebars.js'),
+          // Leave the business-overview folder out of the main Docs sidebar. It has
+          // its own sidebar (businessSidebar) and navbar entry.
+          async sidebarItemsGenerator({defaultSidebarItemsGenerator, ...args}) {
+            const items = await defaultSidebarItemsGenerator(args);
+            if (args.item.dirName !== '.') {
+              return items;
+            }
+            const inBusinessOverview = (item) =>
+              (item.type === 'doc' && item.id.startsWith('business-overview/')) ||
+              (item.type === 'category' && item.items.some(inBusinessOverview));
+            return items.filter((item) => !inBusinessOverview(item));
+          },
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
           editUrl:
@@ -199,6 +211,12 @@ const config = {
             sidebarId: 'tutorialSidebar',
             position: 'left',
             label: 'Docs',
+          },
+          {
+            type: 'docSidebar',
+            sidebarId: 'businessSidebar',
+            position: 'left',
+            label: 'Business overview',
           },
           {
             to: '/upgrade/compare',
