@@ -43,13 +43,13 @@ If an Asset Addition changes the asset cost while an Accounting Schema is inacti
 
 1. Reactivate the Accounting Schema.
 2. Open **Asset => Asset Balances** and select the balance for that Accounting Schema. Run **Update depreciation** for that workfile to regenerate the expenses using the updated cost.
-3. Check the existing draft's **Records** tab for the regenerated expenses of the affected Asset and verify the **Posting Type** on each line. If the draft contains all the expenses intended for this close, complete it without creating a replacement.
+3. In the existing draft's **Records** tab, check that the regenerated expenses are present and verify the **Posting Type** on each line. Complete the draft without creating a replacement only if all intended expenses are present and every selected line belongs in this close. If any line is unintended, keep the entry as a draft while you review the selection.
 4. If the regenerated expenses are missing, handle the existing draft before creating a replacement.
 
    - To post its remaining expenses separately, verify that every line belongs in this close, then complete the draft and confirm that it posted.
    - To include its remaining expenses in the replacement, delete the existing draft. This releases the linked expenses for selection. Delete an empty draft as well.
 
-5. Create a new **Post Depreciation Entry** for the same Accounting Schema, Posting Type and Account Date. Before completing it, verify that **Records** contains the regenerated expenses, any released expenses intended for this close, and the intended Posting Type on each line.
+5. Create a new **Post Depreciation Entry** with the same **Organization**, Accounting Schema, Posting Type and Account Date as the original draft. In **Records**, verify that the regenerated expenses and any released expenses intended for this close are present. Before completing the replacement, check that every selected line belongs in this close, including its **Posting Type**.
 
 ## Migration impact
 
