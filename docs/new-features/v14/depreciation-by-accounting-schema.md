@@ -1,6 +1,6 @@
 ---
 sidebar_label: Depreciation by accounting schema
-sidebar_position: 2
+sidebar_position: 10
 description: Close depreciation for one accounting schema while earlier expenses remain pending in a different schema.
 tags: [functional]
 applies_to: ">=14"
@@ -9,16 +9,12 @@ last_reviewed: 2026-12-09
 
 # Close depreciation by accounting schema
 
-:::warning Not yet in a stable release
-
-This change has been merged into the iDempiere 14 development branch (`master`).
-
-:::
+Use the Post Depreciation Entry window to close depreciation for one Accounting Schema while earlier expenses remain pending in another schema.
 
 **Goal:** Functional  
 **Developer:** [Carlo Gonzalez](https://github.com/Carl0gonzalez)  
 **Feature Ticket:** [IDEMPIERE-7235](https://idempiere.atlassian.net/browse/IDEMPIERE-7235)  
-**Version:** iDempiere 14 (development branch)
+**Version:** iDempiere 14
 
 **Core pull request:** [idempiere/idempiere#3512](https://github.com/idempiere/idempiere/pull/3512)
 
@@ -42,6 +38,6 @@ When an asset had depreciation in several Accounting Schemas, an earlier unproce
 
 ## Migration impact
 
-Existing pending expenses are preserved. No schema change or data migration is required.
+No database schema change or data migration is required.
 
 See the [Fixed Assets overview](/docs/new-features/v1.0/fixed-assets).
