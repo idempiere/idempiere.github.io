@@ -33,7 +33,7 @@ When an asset had depreciation in several Accounting Schemas, an earlier unproce
 
 1. Open the Post Depreciation Entry window.
 2. Select the active Accounting Schema and the Posting Type. Set **Account Date** to a date in the month you intend to close, then save.
-3. Verify the **Period** derived from **Account Date**. When a new entry is saved, it picks up unlinked expenses for the same Accounting Schema, month, Tenant and Organization. These can include several Posting Types. In the **Records** tab, check the **Posting Type** on each line. Complete the entry only if all selected expenses belong in this close.
+3. Verify the **Period** derived from **Account Date** and confirm that it is open for the document type and Organization. When a new entry is saved, it picks up unlinked expenses for the same Accounting Schema, month, Tenant and Organization. These can include several Posting Types. In the **Records** tab, verify that every selected expense is active and belongs in this close. Check the **Posting Type** on each line against the header, which supplies the Posting Type for the accounting entries.
 4. Run **Complete** (`CO`). When the document posts, review the accounting entries in the schema selected on the document.
 5. If completion reports an earlier pending expense, check previous periods for the same asset, schema and posting type.
 
@@ -45,17 +45,19 @@ If any expense belongs to another close, leave the entry as a draft. Ask the acc
 
 ## Rebuild depreciation after an Asset Addition
 
-If an Asset Addition changes the asset cost while an Accounting Schema is inactive, iDempiere deactivates the affected pending depreciation expenses. Reactivating the schema leaves those expenses inactive.
+If an Asset Addition or its reversal changes the cost of an existing Asset while an Accounting Schema is inactive, iDempiere deactivates affected pending depreciation expenses from the workfile's current period onward. Reactivating the schema leaves those expenses inactive.
 
 1. Reactivate the Accounting Schema.
-2. Open **Asset => Asset Balances** and select the balance for that Accounting Schema. Run **Update depreciation** for that workfile to regenerate the expenses using the updated cost.
+2. Before creating or completing an entry, rebuild every affected workfile whose expenses can be selected for the close. In **Asset => Asset Balances**, select each affected Asset's balance for the Accounting Schema and run **Update depreciation** on that workfile. Include all affected workfiles for the entry's Tenant, Organization, Accounting Schema and month, including workfiles for another Posting Type whose expenses can be selected.
 3. Follow [Select the regenerated expenses](#select-the-regenerated-expenses) for the month you intend to close.
 
 ### Select the regenerated expenses
 
 Saving an unchanged draft or running **Complete** (`CO`) keeps its current selection. To pick up regenerated expenses that are unlinked, save a new entry.
 
-- **If no draft exists for the close**, create an entry using [Close depreciation for an active schema](#close-depreciation-for-an-active-schema). Use the Organization and Accounting Schema of the affected workfile and set **Account Date** for the intended month. Verify that the regenerated expenses are present in **Records** before completing.
+Before completing an existing or new entry, check **Records** for all expenses intended for that entry and verify that every selected line is active and belongs in the close. If an inactive expense is still selected after rebuilding, leave the entry as a draft and review the expense's workfile and its current period before retrying.
+
+- **If no draft exists for the close**, create an entry using [Close depreciation for an active schema](#close-depreciation-for-an-active-schema). Use the Tenant, Organization and Accounting Schema of the workfiles being closed, and set **Account Date** for the intended month. Verify that the regenerated expenses are present in **Records** before completing.
 - **If a draft exists**, check its **Records** tab for the regenerated expenses and verify the **Posting Type** on each line. Complete the existing draft and stop here if it contains every intended expense and every selected line belongs in this close. If it contains unintended expenses, follow [Handle mixed posting types](#handle-mixed-posting-types) before completing either entry.
 - **If the existing draft is missing regenerated expenses**, either complete and post its remaining lines separately if every line belongs in this close, or delete the draft to release its linked expenses. Delete an empty draft as well. If intended expenses remain unposted, save a replacement **Post Depreciation Entry** with the same **Organization**, **Accounting Schema**, **Posting Type** and **Account Date** as the original draft. Check that **Records** contains the regenerated expenses and any released expenses intended for the close. Complete the replacement only if every selected line belongs in this close.
 
