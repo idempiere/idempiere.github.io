@@ -37,19 +37,25 @@ When an asset had depreciation in several Accounting Schemas, an earlier unproce
 4. Run **Complete** (`CO`). When the document posts, review the accounting entries in the schema selected on the document.
 5. If completion reports an earlier pending expense, check previous periods for the same asset, schema and posting type.
 
+### Handle mixed posting types
+
+The **Records** tab is read-only in the standard window, so you cannot unlink an individual expense there. Changing **Posting Type** on the header does not filter the lines. Deleting and recreating the entry for the same Organization, Accounting Schema and month can select the same expenses again.
+
+If any expense belongs to another close, leave the entry as a draft. Ask the accounting administrator to review the affected depreciation workfiles and correct the source of any unintended expenses before you retry. If the different Posting Types are intentional and still share the same selection criteria, the standard window cannot close just one Posting Type. Complete the entry only after **Records** shows exactly the expenses you intend to post.
+
 ## Rebuild depreciation after an Asset Addition
 
 If an Asset Addition changes the asset cost while an Accounting Schema is inactive, iDempiere deactivates the affected pending depreciation expenses. Reactivating the schema leaves those expenses inactive.
 
 1. Reactivate the Accounting Schema.
 2. Open **Asset => Asset Balances** and select the balance for that Accounting Schema. Run **Update depreciation** for that workfile to regenerate the expenses using the updated cost.
-3. In the existing draft's **Records** tab, check that the regenerated expenses are present and verify the **Posting Type** on each line. Complete the draft without creating a replacement only if all intended expenses are present and every selected line belongs in this close. If any line is unintended, keep the entry as a draft while you review the selection.
+3. In the existing draft's **Records** tab, check that the regenerated expenses are present and verify the **Posting Type** on each line. If every intended expense is present and every selected line belongs in this close, complete the draft and stop here. If any line is unintended, follow [Handle mixed posting types](#handle-mixed-posting-types) before proceeding.
 4. If the regenerated expenses are missing, handle the existing draft before creating a replacement.
 
    - To post its remaining expenses separately, verify that every line belongs in this close, then complete the draft and confirm that it posted.
    - To include its remaining expenses in the replacement, delete the existing draft. This releases the linked expenses for selection. Delete an empty draft as well.
 
-5. Create a new **Post Depreciation Entry** with the same **Organization**, Accounting Schema, Posting Type and Account Date as the original draft. In **Records**, verify that the regenerated expenses and any released expenses intended for this close are present. Before completing the replacement, check that every selected line belongs in this close, including its **Posting Type**.
+5. If intended expenses still need to be posted after you handle the original draft, create a new **Post Depreciation Entry** with the same **Organization**, Accounting Schema, Posting Type and Account Date as that draft. In **Records**, verify that the regenerated expenses and any released expenses intended for this close are present. Before completing the replacement, check that every selected line belongs in this close, including its **Posting Type**.
 
 ## Migration impact
 
