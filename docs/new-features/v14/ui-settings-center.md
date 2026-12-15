@@ -33,7 +33,7 @@ Because of this fragmentation, both end users and administrators struggle to dis
 
 A new unified, role-aware, searchable **UI Settings** embedded desktop tab (`WUISettingsWindow`) brings personal preferences, dashboard gadgets, personal customizations, curated UI `AD_SysConfig` settings, and administrative customization tools together in one place.
 
-### Opening user interface Settings
+### Opening user interface settings
 
 1. Click the user badge in the top-right header (`UserPanel`).
 2. Click **UI Settings** (located directly below the existing **Preference** button).
