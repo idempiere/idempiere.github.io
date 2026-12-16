@@ -68,6 +68,11 @@ Layout resolution follows this precedence order:
 
 ## Structured JSON layout configuration reference
 
+A machine-readable JSON Schema (Draft 2020-12) for `LayoutConfig` v1 is published as a static resource:
+
+- **Schema file:** [tab-layout-config.v1.schema.json](/schemas/tab-layout-config.v1.schema.json)
+- **Editor integration:** Add `"$schema": "https://docs.idempiere.org/schemas/tab-layout-config.v1.schema.json"` at the top of a layout JSON file for autocompletion and validation in VS Code, IntelliJ, or other JSON Schema–aware editors.
+
 ### Root properties
 
 | Property | Type | Default | Description |
