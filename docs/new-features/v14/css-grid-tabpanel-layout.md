@@ -87,6 +87,7 @@ A machine-readable JSON Schema (Draft 2020-12) for `LayoutConfig` v1 is publishe
 | `labelWidth` | string | `"150px"` | CSS width for left-aligned labels (e.g., `150px`, `clamp(110px, 28%, 170px)`). |
 | `reflowHidden` | boolean | `false` | Controls whether hidden fields reflow in the grid. |
 | `unreferencedFields` | string | `"append"` | Handling for displayed `AD_Field`s not referenced in `items`: `"append"` (append at bottom) or `"hide"`. |
+| `mobileMode` | string | `"responsive"` | Mobile device behavior: `"responsive"` (collapse JSON layout via breakpoints, hiding spacers and tightening padding), `"relational"` (fall back to relational CSS Grid field order on mobile), or `"legacy"` (fall back to legacy Grid on mobile). |
 | `breakpoints` | object || Optional map of named `@container` breakpoints (`maxWidth` in px, `columns`, `labelPlacement`). |
 | `items` | array | `[]` | Ordered list of layout nodes. |
 
@@ -250,4 +251,5 @@ Fields without a registered schema still get syntax highlighting, folding, forma
 - **Dynamic display & mandatory fields:** `CssGridTabpanelLayout.dynamicDisplay()` synchronizes field wrapper visibility with each `WEditor`, hides empty rows, sections, and tabs, switches to the first visible tab if the active tab becomes hidden, and automatically expands collapsed sections that contain mandatory unfilled fields.
 - **Translation and 2Pack safety:** `AD_Field_v` and `AD_Field_vt` expose `AD_FieldGroup_UU` (`GridField.getFieldGroupUU()`). In JSON `fieldGroup` nodes, `fieldGroupUU` is matched first so layouts remain portable across languages and 2Pack imports.
 - **Theme support:** Dedicated responsive stylesheets (`adtab-cssgrid.css.dsp`) are included in both `iceblue_c` and `breeze` themes using CSS Grid, `subgrid` with same-cascade fallback, and `@container` queries.
+- **Mobile adaptation:** At narrow widths (`< 600px` or custom 1-column breakpoints), `spacer` nodes are automatically hidden and card/section padding is tightened. Tabs whose desktop JSON layout is too complex for phones can set `"mobileMode": "relational"` (fall back to relational CSS Grid field order on mobile) or `"mobileMode": "legacy"` (fall back to legacy Grid on mobile).
 - **Backward compatibility:** Existing tabs remain on `GridTabpanelLayout` (`G`) by default, preserving `ADTabpanel.form` and `allCollapsibleGroups` for plugins that inspect those fields.
