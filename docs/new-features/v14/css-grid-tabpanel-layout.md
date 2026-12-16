@@ -5,7 +5,7 @@ description: Pluggable, responsive CSS Grid form layout engine for ADTabpanel wi
 tags:
   - user-experience
 applies_to: ">=14"
-last_reviewed: 2026-12-13
+last_reviewed: 2026-12-16
 ---
 
 # Pluggable CSS grid layout and JSON layout configuration for form
@@ -33,7 +33,8 @@ last_reviewed: 2026-12-13
 - **CSS Grid (`C`):** A responsive CSS Grid + CSS `@container` layout engine (`CssGridTabpanelLayout`) supporting two authoring modes:
   1. **Relational Hybrid Mode** (when `LayoutConfig` is empty), renders existing `AD_Field` metadata with CSS Grid, honoring `XPosition`, `ColumnSpan`, `RowSpan`, `LabelPlacement`, and `AD_FieldGroup` types (`Label`, `Collapse`, in-flow `Tab`, `Card`, `Accordion`).
   2. **Structured JSON Mode** (when `LayoutConfig` is populated), renders a composable layout tree of grids, cards, collapsible sections, accordions, in-flow tabs, individual fields, field groups, spacers, and dividers.
-- **Upgraded Tab Editor (`WTabEditor`):** Adds `FormLayoutType`, `RowSpan`, and `LabelPlacement` controls alongside a built-in visual container tree designer, JSON source editor with live validation, starter JSON generator, and Desktop/Tablet/Mobile live preview.
+- **Upgraded Tab Editor (`WTabEditor`):** Adds `FormLayoutType`, `RowSpan`, and `LabelPlacement` controls alongside a built-in visual container tree designer, a schema-aware CodeMirror JSON editor (`JsonCodeEditor`) with live validation and tab-specific autocompletion, a starter JSON generator, and Desktop/Tablet/Mobile live preview.
+- **Reusable JSON Editor (`WJsonEditorDialog` & `JsonCodeEditor`):** All `DisplayType.JSON` fields now open a dedicated CodeMirror 6 + `vscode-json-languageservice` popup dialog (with syntax highlighting, folding, formatting, and optional JSON Schema autocompletion/hover docs/validation) instead of the plain Text/HTML dialog.
 
 ## Configuration and resolution precedence
 
@@ -191,11 +192,11 @@ A machine-readable JSON Schema (Draft 2020-12) for `LayoutConfig` v1 is publishe
 
 ### Validation and style sheet safety
 
-`MTab` and `MUserDefTab` validate `LayoutConfig` in `beforeSave()` via `TabLayoutValidator` and reject invalid configurations with `InvalidLayoutConfig`:
+`LayoutConfigEventHandler` (`org.idempiere.ui.zk.json.layout`) validates `MTab` and `MUserDefTab` `LayoutConfig` on `PO_BEFORE_NEW` and `PO_BEFORE_CHANGE` via `LayoutValidator` and rejects invalid configurations with `InvalidLayoutConfig`:
 
-- Verifies JSON syntax, schema version, node types, section variants, required attributes (`columnName` on `field`, `fieldGroupUU` or `fieldGroup` on `fieldGroup`), and valid child types inside `tabs`.
-- Enforces bounds (`columns`, `colStart`, `colSpan`, `rowSpan` within `1..24`, maximum nesting depth `12`).
-- Sanitizes CSS-facing properties (`sclass`, `gap`, `labelWidth`, `columnTemplate`) to reject injection tokens such as `;`, `{`, `}`, `url(...)`, `expression(...)`, and quotes.
+- Verifies JSON syntax, strict types, PostgreSQL `JSONB` numeric bounds, schema version, node types, section variants, required attributes (`columnName` on `field`, `fieldGroupUU` or `fieldGroup` on `fieldGroup`), and valid child types inside `tabs` and `accordion`.
+- Enforces bounds (`columns`, `colStart`, `colSpan`, `rowSpan` within `1..24`, maximum nesting depth `12`, monotonic breakpoint widths/columns).
+- Sanitizes CSS-facing properties (`sclass`, `gap`, `labelWidth`, `columnTemplate`) to reject injection tokens such as `;`, `{`, `}`, `url(...)`, `expression(...)`, unbalanced parentheses, and quotes.
 
 ## Authoring layouts in tab editor
 
@@ -207,7 +208,7 @@ Open **Tab Editor** from any `AD_Tab` (Window, Tab & Field) or `AD_UserDef_Tab` 
    - On `AD_UserDef_Tab`, click **Copy from Tab** to copy the base tab's `LayoutConfig` as a starting point.
    - Click **Reset JSON** at any time to clear `LayoutConfig`. If the base tab has no `LayoutConfig`, the tab shows the relational field layout. If the base tab has `LayoutConfig`, the tab inherits that JSON. To show the relational field layout in that case, set **Form Layout Type** to `Grid (Legacy)`.
 4. Use the **Visual Layout** tab to add containers (`Grid`, `Card Section`, `Collapsible Section`, `Label Section`, `Accordion`, `Tabs Container`, `Tab Page`, `Field Group`, `Remaining Fields`, `Divider`, `Spacer`), drag-and-drop fields from the visible field list into containers, reorder nodes, and edit node properties.
-5. Switch to **JSON Source & Preview** to inspect/edit raw JSON with live validation, format JSON, and preview the live CSS Grid output across **Desktop (1200px)**, **Tablet (900px)**, and **Mobile (520px)** widths.
+5. Switch to **JSON Source & Preview** to inspect/edit formatted JSON in the CodeMirror editor (with JSON Schema autocompletion including the tab's `columnName` and `fieldGroup` values, hover documentation, inline diagnostics, and *Format JSON*), and preview the live CSS Grid output across **Desktop (1200px)**, **Tablet (768px)**, and **Mobile (390px)** widths.
 
 ## Adding a custom layout engine in a plugin
 
@@ -232,6 +233,17 @@ public class CustomTabpanelLayoutFactory implements IADTabpanelLayoutFactory {
 ```
 
 `Extensions.getADTabpanelLayout(layoutType, gridTab)` queries registered factories in descending `service.ranking` order and falls back to `GridTabpanelLayout` if none returns a layout.
+
+## Registering a JSON Schema for `DisplayType.JSON` fields
+
+`WJsonEditor` opens `WJsonEditorDialog` (backed by `JsonCodeEditor`) for any `DisplayType.JSON` field and resolves an optional JSON Schema via `Core.getJsonSchema("TableName.ColumnName")`. Two hooks are supported:
+
+1. **`@JsonSchema` annotation on a model getter (simplest for static schemas):**
+   Annotate the column getter on the table's `M*` model class with `org.adempiere.base.annotation.JsonSchema` and place the schema file on the model bundle's classpath (for example, `MTab.getLayoutConfig()` and `MUserDefTab.getLayoutConfig()` use `@JsonSchema("tab-layout-config.v1.schema.json")`).
+2. **`IJsonSchemaProvider` OSGi service (for dynamic schemas, overrides, or non-table identifiers):**
+   Implement `org.adempiere.base.IJsonSchemaProvider` (`String getJsonSchema(String identifier)`) and register it as an OSGi service. `Core.getJsonSchema(identifier)` queries registered providers in descending `service.ranking` order before falling back to `@JsonSchema`.
+
+Fields without a registered schema still get syntax highlighting, folding, formatting, and live JSON syntax linting in `WJsonEditorDialog`.
 
 ## Technical notes
 
