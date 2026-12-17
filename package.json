@@ -12,6 +12,7 @@
     "serve": "docusaurus serve",
     "write-translations": "docusaurus write-translations",
     "write-heading-ids": "docusaurus write-heading-ids",
+    "wrangler": "npx --yes wrangler@4.175.0",
     "lint:frontmatter": "node scripts/check-frontmatter.js",
     "lint:java": "node scripts/check-java-snippets.js",
     "lint:md": "npx --yes markdownlint-cli2@0.23.2 \"docs/**/*.{md,mdx}\""

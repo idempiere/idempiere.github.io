@@ -67,7 +67,8 @@ export default function CopyMarkdown() {
     status === 'copied' ? 'Copied' : status === 'failed' ? 'Copy failed' : 'Copy page as Markdown';
 
   return (
-    <div className={styles.bar}>
+    // data-noindex keeps the buttons out of the MCP index (docusaurus.config.js).
+    <div className={styles.bar} data-noindex>
       <button type="button" className={styles.button} onClick={copy}>
         {label}
       </button>

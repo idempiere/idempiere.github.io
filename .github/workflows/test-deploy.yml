@@ -16,6 +16,8 @@ jobs:
         with:
           # The Docs changelog page reads the full git history.
           fetch-depth: 0
+          # This job runs third-party code and never pushes.
+          persist-credentials: false
       - uses: actions/setup-node@v3
         with:
           node-version: 22
@@ -29,4 +31,4 @@ jobs:
       # Bundles worker.js without deploying it, so a broken import fails
       # here instead of on main.
       - name: Check MCP Worker bundle
-        run: npx --yes wrangler@4 deploy --dry-run --outdir /tmp/worker
+        run: npm run wrangler -- deploy --dry-run --outdir /tmp/worker

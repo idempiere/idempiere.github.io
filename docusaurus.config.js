@@ -64,6 +64,10 @@ const config = {
           'standalone',
           'queryString',
         ],
+        // The MCP index is not published to GitHub Pages (deploy.yml).
+        injectManifestConfig: {
+          globIgnores: ['**/node_modules/**/*', 'mcp/**'],
+        },
         pwaHead: [
           {
             tagName: 'link',
@@ -134,6 +138,19 @@ const config = {
           ...llmsExcludedDirs.map((dir) => `/docs/${dir}/**`),
           // Each folder's generated category page (slug v8-2 for folder v8.2).
           ...llmsExcludedDirs.map((dir) => `/docs/${dir.replace(/\./g, '-')}`),
+        ],
+        // Replaces the plugin defaults, so they are repeated here.
+        excludeSelectors: [
+          'nav',
+          'header',
+          'footer',
+          'aside',
+          '[role="navigation"]',
+          '[role="banner"]',
+          '[role="contentinfo"]',
+          '.theme-doc-toc-mobile',
+          // "Copy page as Markdown" and "View as Markdown" buttons.
+          '[data-noindex]',
         ],
       },
     ],

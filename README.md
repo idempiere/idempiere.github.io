@@ -112,7 +112,7 @@ To try it locally:
 
 ```shell
 npm run build
-npx wrangler@4 dev
+npm run wrangler -- dev
 # In another terminal:
 claude mcp add --transport http idempiere-docs-local http://localhost:8787/mcp
 ```
