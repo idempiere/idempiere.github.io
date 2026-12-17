@@ -64,6 +64,10 @@ const config = {
           'standalone',
           'queryString',
         ],
+        // The MCP index is not published to GitHub Pages (deploy.yml).
+        injectManifestConfig: {
+          globIgnores: ['**/node_modules/**/*', 'mcp/**'],
+        },
         pwaHead: [
           {
             tagName: 'link',
@@ -116,7 +120,41 @@ const config = {
         ignoreFiles: llmsExcludedDirs.map((dir) => `${dir}/**`),
       },
     ],
-],
+    [
+      // MCP server for AI agents: builds build/mcp/bundle.json, which
+      // worker.js serves at /mcp. See wrangler.jsonc.
+      'docusaurus-plugin-mcp-server',
+      {
+        server: {
+          name: 'idempiere-docs',
+          version: '1.0.0',
+          // Public MCP endpoint (route in wrangler.jsonc). MCP_SERVER_URL overrides it.
+          url: process.env.MCP_SERVER_URL || 'https://mcp.idempiere.org/mcp',
+        },
+        excludeRoutes: [
+          '/404*',
+          '/search*',
+          '/docs/tags/**',
+          ...llmsExcludedDirs.map((dir) => `/docs/${dir}/**`),
+          // Each folder's generated category page (slug v8-2 for folder v8.2).
+          ...llmsExcludedDirs.map((dir) => `/docs/${dir.replace(/\./g, '-')}`),
+        ],
+        // Replaces the plugin defaults, so they are repeated here.
+        excludeSelectors: [
+          'nav',
+          'header',
+          'footer',
+          'aside',
+          '[role="navigation"]',
+          '[role="banner"]',
+          '[role="contentinfo"]',
+          '.theme-doc-toc-mobile',
+          // "Copy page as Markdown" and "View as Markdown" buttons.
+          '[data-noindex]',
+        ],
+      },
+    ],
+  ],
 
   customFields: {
     llmsExcludedDirs,
