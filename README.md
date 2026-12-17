@@ -51,7 +51,7 @@ sudo apt install git
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.1/install.sh | bash
 source ~/.bashrc
 nvm list-remote
-# The site needs Node 22.12 or later (Wrangler needs it).
+# The site needs Node 22.19 or later (Wrangler needs it).
 # If you already manage Node on your machine, you can skip these nvm commands.
 nvm install --lts
 nvm use --lts
