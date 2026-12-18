@@ -16,8 +16,6 @@ Use the Post Depreciation Entry window to close depreciation for one Accounting 
 **Feature Ticket:** [IDEMPIERE-7235](https://idempiere.atlassian.net/browse/IDEMPIERE-7235)  
 **Version:** iDempiere 14
 
-**Core pull request:** [idempiere/idempiere#3512](https://github.com/idempiere/idempiere/pull/3512)
-
 ## The problem
 
 When an asset had depreciation in several Accounting Schemas, an earlier unprocessed expense in one schema could block completion in another schema. This could happen after retiring a schema if it still held pending expenses.
