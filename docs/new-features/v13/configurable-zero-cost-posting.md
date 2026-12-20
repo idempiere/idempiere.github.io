@@ -5,8 +5,8 @@ description: Configure zero-cost accounting checks via System Configurator for P
 tags:
   - functional
   - technical
-applies_to: ">=14"
-last_reviewed: 2026-11-20
+applies_to: ">=13"
+last_reviewed: 2026-12-20
 ---
 
 # Configurable zero-cost posting checks
@@ -14,7 +14,7 @@ last_reviewed: 2026-11-20
 **Goal:** Functional  
 **Developer:** [Heng Sin Low](https://github.com/hengsin)  
 **Feature Ticket:** [IDEMPIERE-7223](https://idempiere.atlassian.net/browse/IDEMPIERE-7223)  
-**Version:** iDempiere 14
+**Version:** iDempiere 13
 
 ## The problem
 
