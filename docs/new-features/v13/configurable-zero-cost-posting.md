@@ -5,7 +5,7 @@
 **Goal:** Functional  
 **Developer:** [Heng Sin Low](https://github.com/hengsin)  
 **Feature Ticket:** [IDEMPIERE-7223](https://idempiere.atlassian.net/browse/IDEMPIERE-7223)  
-**Version:** iDempiere 14
+**Version:** iDempiere 13
 
 ## The problem
 
