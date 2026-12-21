@@ -51,7 +51,7 @@ A dedicated **Role Template** window is available at **System Admin > General Ru
 
 ![Role template window](/img/docs/new-features/v13/role-template-window.png)
 
-### Updated Role and Role Data Access windows
+### Updated role and role data access windows
 
 - **Role** window: The main **Role** tab now filters records with `AD_Role.IsMasterRole='N'`. The **Role Template** (`IsMasterRole`) field is hidden and defaults to `N`, and conditional display logic based on `IsMasterRole` is removed from fields and subtabs. The **User Level** field remains mandatory on this tab.
 - **Role Data Access** window: The **Role** tab is now read-only (no record insertion or editing) and displays a read-only **Role Template** field so administrators can distinguish regular roles from Role Templates when configuring data access rules.
