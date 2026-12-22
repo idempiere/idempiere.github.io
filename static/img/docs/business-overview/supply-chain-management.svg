@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" width="760" height="470" role="img" aria-labelledby="t d" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="t">Supply chain management</title>
+<desc id="d">The warehouse is at the centre. Material Receipts bring goods in and Customer Shipments take them out. Inventory Moves, Physical Inventory and Production change stock in the warehouse. Valuation and costing, available to promise and replenishment are calculated from warehouse data.</desc>
+<defs><marker id="ah-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0c5f91"/></marker><marker id="as-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0c5f91"/></marker><marker id="ah-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker><marker id="as-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker><marker id="ah-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="as-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="ah-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/></marker><marker id="as-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/></marker></defs>
+<rect x="0.5" y="0.5" width="759" height="469" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+<path d="M380.0,90.0 L380.0,200.0" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-line)" marker-start="url(#as-line)"/>
+<path d="M380.0,270.0 L380.0,379.0" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-line)" marker-start="url(#as-line)"/>
+<path d="M300.0,215.8 L200.0,120.0" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-line)"/>
+<path d="M300.0,235.0 L200.0,235.0" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-line)"/>
+<path d="M300.0,254.2 L200.0,350.0" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-line)"/>
+<path d="M460.0,215.8 L560.0,120.0" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-line)"/>
+<path d="M460.0,235.0 L560.0,235.0" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-line)"/>
+<path d="M460.0,254.2 L560.0,350.0" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-line)"/>
+<path d="M300.0,208.0 A80.0,8 0 0 1 460.0,208.0 V262.0 A80.0,8 0 0 1 300.0,262.0 Z" fill="#e6f4f2" stroke="#0f766e" stroke-width="1.6"/>
+<path d="M300.0,208.0 A80.0,8 0 0 0 460.0,208.0" fill="none" stroke="#0f766e" stroke-width="1.6"/>
+<text x="380.0" y="239.0" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Warehouse</text>
+<path d="M298.0,38.0 H458.0 L470.0,50.0 V82.0 Q470.0,90.0 462.0,90.0 H298.0 Q290.0,90.0 290.0,82.0 V46.0 Q290.0,38.0 298.0,38.0 Z" fill="#e6f4f2" stroke="#0f766e" stroke-width="1.6"/>
+<path d="M458.0,38.0 V50.0 H470.0" fill="none" stroke="#0f766e" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="290.0" y="48.0" width="4" height="32" rx="2" fill="#0f766e"/>
+<text x="380.0" y="55.9" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Material Receipt</text>
+<text x="380.0" y="72.1" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">(Shipment)</text>
+<path d="M298.0,379.0 H458.0 L470.0,391.0 V423.0 Q470.0,431.0 462.0,431.0 H298.0 Q290.0,431.0 290.0,423.0 V387.0 Q290.0,379.0 298.0,379.0 Z" fill="#e8f1f8" stroke="#0c5f91" stroke-width="1.6"/>
+<path d="M458.0,379.0 V391.0 H470.0" fill="none" stroke="#0c5f91" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="290.0" y="389.0" width="4" height="32" rx="2" fill="#0c5f91"/>
+<text x="380.0" y="396.9" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Customer</text>
+<text x="380.0" y="413.1" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Shipment</text>
+<path d="M48.0,92.0 H188.0 L200.0,104.0 V140.0 Q200.0,148.0 192.0,148.0 H48.0 Q40.0,148.0 40.0,140.0 V100.0 Q40.0,92.0 48.0,92.0 Z" fill="#f1f5f9" stroke="#475569" stroke-width="1.6"/>
+<path d="M188.0,92.0 V104.0 H200.0" fill="none" stroke="#475569" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="40.0" y="102.0" width="4" height="36" rx="2" fill="#475569"/>
+<text x="120.0" y="111.9" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Valuation</text>
+<text x="120.0" y="128.1" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Costing</text>
+<path d="M48.0,207.0 H188.0 L200.0,219.0 V255.0 Q200.0,263.0 192.0,263.0 H48.0 Q40.0,263.0 40.0,255.0 V215.0 Q40.0,207.0 48.0,207.0 Z" fill="#f1f5f9" stroke="#475569" stroke-width="1.6"/>
+<path d="M188.0,207.0 V219.0 H200.0" fill="none" stroke="#475569" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="40.0" y="217.0" width="4" height="36" rx="2" fill="#475569"/>
+<text x="120.0" y="226.9" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Available</text>
+<text x="120.0" y="243.1" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">to Promise</text>
+<path d="M48.0,322.0 H188.0 L200.0,334.0 V370.0 Q200.0,378.0 192.0,378.0 H48.0 Q40.0,378.0 40.0,370.0 V330.0 Q40.0,322.0 48.0,322.0 Z" fill="#f1f5f9" stroke="#475569" stroke-width="1.6"/>
+<path d="M188.0,322.0 V334.0 H200.0" fill="none" stroke="#475569" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="40.0" y="332.0" width="4" height="36" rx="2" fill="#475569"/>
+<text x="120.0" y="341.9" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Replenishment</text>
+<text x="120.0" y="358.1" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">(Demand)</text>
+<path d="M568.0,92.0 H708.0 L720.0,104.0 V140.0 Q720.0,148.0 712.0,148.0 H568.0 Q560.0,148.0 560.0,140.0 V100.0 Q560.0,92.0 568.0,92.0 Z" fill="#e6f4f2" stroke="#0f766e" stroke-width="1.6"/>
+<path d="M708.0,92.0 V104.0 H720.0" fill="none" stroke="#0f766e" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="560.0" y="102.0" width="4" height="36" rx="2" fill="#0f766e"/>
+<text x="640.0" y="111.9" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Inventory</text>
+<text x="640.0" y="128.1" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Move</text>
+<path d="M568.0,207.0 H708.0 L720.0,219.0 V255.0 Q720.0,263.0 712.0,263.0 H568.0 Q560.0,263.0 560.0,255.0 V215.0 Q560.0,207.0 568.0,207.0 Z" fill="#e6f4f2" stroke="#0f766e" stroke-width="1.6"/>
+<path d="M708.0,207.0 V219.0 H720.0" fill="none" stroke="#0f766e" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="560.0" y="217.0" width="4" height="36" rx="2" fill="#0f766e"/>
+<text x="640.0" y="226.9" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Physical</text>
+<text x="640.0" y="243.1" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Inventory</text>
+<path d="M568.0,322.0 H708.0 L720.0,334.0 V370.0 Q720.0,378.0 712.0,378.0 H568.0 Q560.0,378.0 560.0,370.0 V330.0 Q560.0,322.0 568.0,322.0 Z" fill="#e6f4f2" stroke="#0f766e" stroke-width="1.6"/>
+<path d="M708.0,322.0 V334.0 H720.0" fill="none" stroke="#0f766e" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="560.0" y="332.0" width="4" height="36" rx="2" fill="#0f766e"/>
+<text x="640.0" y="350.0" font-size="13" font-weight="650" fill="#0f172a" text-anchor="middle" dominant-baseline="central">Production</text>
+<text x="120.0" y="40.0" font-size="11.5" font-weight="600" fill="#475569" text-anchor="middle" dominant-baseline="central">Analysis</text>
+<text x="640.0" y="40.0" font-size="11.5" font-weight="600" fill="#475569" text-anchor="middle" dominant-baseline="central">Stock transactions</text>
+</svg>

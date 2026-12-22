@@ -961,3 +961,92 @@ article:has(> .theme-doc-card-container) {
     font-size: 0.95rem;
   }
 }
+
+/* Source credit at the end of pages adapted from contributed material. */
+.source-credit {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  margin-top: 2.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-left: 3px solid var(--ifm-color-primary);
+  border-radius: 8px;
+  background: var(--ifm-color-emphasis-100);
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.source-credit::before {
+  content: '';
+  flex: 0 0 18px;
+  height: 18px;
+  margin-top: 1px;
+  background-color: var(--ifm-color-primary);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z'/%3E%3Cpath d='M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z'/%3E%3Cpath d='M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.source-credit p {
+  margin: 0;
+}
+
+.source-credit strong {
+  color: var(--ifm-color-emphasis-800);
+}
+
+/* Diagrams that draw their own light card: follow the dark theme. Invert them
+   and rotate the hue back, so the colours keep their meaning. */
+[data-theme='dark'] .diagram img {
+  filter: invert(0.88) hue-rotate(180deg) saturate(1.3);
+}
+
+/* Sidebar groups, in the style of docs.cube.dev. A category with
+   "collapsible": false, "link": null and "className": "sidebar-group" in its
+   _category_.json becomes a plain label that heads the pages below it. */
+.menu__list-item.sidebar-group {
+  margin-top: 1.75rem;
+}
+
+.sidebar-group > .menu__list-item-collapsible > .menu__link {
+  cursor: default;
+  background: none;
+  color: var(--ifm-color-emphasis-900);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.sidebar-group > .menu__list-item-collapsible:hover,
+.sidebar-group > .menu__list-item-collapsible > .menu__link:hover {
+  background: none;
+}
+
+.sidebar-group > .menu__list {
+  margin-top: 0.25rem;
+  padding-left: 0;
+}
+
+.sidebar-group > .menu__list .menu__link {
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.875rem;
+}
+
+.sidebar-group > .menu__list .menu__link--active:not(.menu__link--sublist) {
+  background: color-mix(in srgb, var(--ifm-color-primary) 12%, transparent);
+  color: var(--ifm-color-primary);
+  font-weight: 600;
+}
+
+/* Top-level pages in a sidebar with groups, such as Overview, match the
+   items inside the groups. */
+.menu:has(.sidebar-group) > .menu__list > .menu__list-item:not(.sidebar-group) > .menu__link {
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.875rem;
+}
+
+.menu:has(.sidebar-group) > .menu__list > .menu__list-item:not(.sidebar-group) > .menu__link--active {
+  background: color-mix(in srgb, var(--ifm-color-primary) 12%, transparent);
+  color: var(--ifm-color-primary);
+  font-weight: 600;
+}
