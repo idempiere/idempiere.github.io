@@ -33,8 +33,8 @@ It's also important to take a backup of the database. The RUN_SyncDB process at 
 ```shell
 # stop the server
 cd $IDEMPIERE_HOME   # change to the folder where your iDempiere is installed, usually recommended /opt/idempiere-server
-bash update.sh https://jenkins.idempiere.org/job/iDempiere11/ws/org.idempiere.p2/target/repository/
-# this URL is for 12 - if you want to keep up to date with master (a.k.a 13 Development Build) then use:
+bash update.sh https://jenkins.idempiere.org/job/iDempiere13/ws/org.idempiere.p2/target/repository/
+# this URL is for 13 - if you want to keep up to date with master (a.k.a 14 Development Build) then use:
 # bash update.sh https://jenkins.idempiere.org/job/iDempiere/ws/org.idempiere.p2/target/repository/
 bash sign-database-build-alt.sh
 cd utils
