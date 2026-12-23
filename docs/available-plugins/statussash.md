@@ -56,7 +56,7 @@ All settings are optional. Without a record, the default applies. Create the rec
 | `STATUSSASH_OPACITY` | `0.92` | System | Opacity of the sash, from 0.1 to 1. |
 | `STATUSSASH_TEXT_COLOR` | `#ffffff` | System | Color of the text. |
 | `STATUSSASH_COLOR_<code>` | See below | System | Color for one document status, for example `STATUSSASH_COLOR_CO`. |
-| `STATUSSASH_COLOR_UNKNOWN` | `#6a6d70` | System | Color for a status value that is not a two-letter code. A custom two-letter code, such as `ZZ`, gets no color rule and does not use this fallback. |
+| `STATUSSASH_COLOR_UNKNOWN` | `#6a6d70` | System | Color for Unknown (`??`), custom status codes such as `ZZ`, and any other status without its own color. Version 1.0.1 and later. |
 | `STATUSSASH_COLOR_INACTIVE` | `#354a5f` | System | Color of the "Inactive" sash. |
 
 Default colors per document status:
