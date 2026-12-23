@@ -75,11 +75,11 @@ When launched from the **Info Window Customization** toolbar button:
 - Removing a join in Step 1 automatically hides (`IsDisplayed='N'`, `IsQueryCriteria='N'`) columns referencing the removed join alias so validation and preview remain valid.
 - Provides a per-column **Reset** button in the Column Properties Inspector to revert individual column overrides back to the base `AD_InfoColumn`.
 - Runs Step 4's live preview directly against the authenticated tenant's real data before saving.
-- Persists **diff-only** overrides on save — writing only fields that differ from the base `AD_InfoWindow` and deleting `AD_UserDef_Info_Column` / `AD_UserDef_Info_Related` rows that were reset back to base.
+- Persists **diff-only** overrides on save, writing only fields that differ from the base `AD_InfoWindow` and deleting `AD_UserDef_Info_Column` / `AD_UserDef_Info_Related` rows that were reset back to base.
 
 ## How to use it
 
-### Create a new Info Window (System)
+### Create a new info window (System)
 
 1. Log in as **System Administrator**.
 2. Open **Application Dictionary > Info Window Builder** (or click the **Info Window Builder** toolbar button on **Table and Column**).
