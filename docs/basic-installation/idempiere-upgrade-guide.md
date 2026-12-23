@@ -107,6 +107,15 @@ cd /opt/idempiere-server
 
 This script downloads and applies the latest patches from the official repository.
 
+Then sign the database and apply the pending migration scripts:
+
+```shell
+bash sign-database-build-alt.sh
+cd utils
+bash RUN_SyncDB.sh
+# in case of errors, fix the error and execute RUN_SyncDB.sh again until no errors are shown
+```
+
 #### Step 2: Update Plug-ins via P2 Repository
 
 ```shell
