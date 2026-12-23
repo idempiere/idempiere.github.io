@@ -2,9 +2,14 @@ import React from 'react';
 import DocItem from '@theme-original/DocItem';
 import Giscus from '@giscus/react';
 import { useColorMode } from '@docusaurus/theme-common';
+import { useTitleFormatter } from '@docusaurus/theme-common/internal';
 
 export default function DocItemWrapper(props) {
   const { colorMode } = useColorMode();
+  // Same text as the browser tab title. With mapping="title", Giscus reads
+  // document.title itself, sometimes before Docusaurus has updated it, and
+  // then shows the comments of another page.
+  const pageTitle = useTitleFormatter().format(props.content.metadata.title);
   return (
     <>
       <DocItem {...props} />
@@ -16,7 +21,8 @@ export default function DocItemWrapper(props) {
                 repoId = "R_kgDOJPlqug"
                 category = "Announcements"
                 categoryId = "DIC_kwDOJPlqus4CXavE"
-                mapping = "title"
+                mapping = "specific"
+                term = {pageTitle}
                 strict = "1"
                 reactionsEnabled = "1"
                 emitMetadata = "0"
