@@ -15,7 +15,7 @@ This plug-in is tested on iDempiere 11 only. It may also work on newer or older 
 
 :::
 
-- **Maintainer:** <!-- TODO: your name - your company -->
+- **Maintainer:** Rusli
 - **Status:** Beta, tested on iDempiere 11 only
 - **License:** GPLv2
 - **Sources:** [GitHub](https://github.com/rusliraffasya/idempiere-statussash)
