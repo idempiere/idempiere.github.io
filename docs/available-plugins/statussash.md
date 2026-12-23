@@ -15,7 +15,7 @@ This plug-in is tested on iDempiere 11 only. It may also work on newer or older 
 
 :::
 
-- **Maintainer:** Rusli
+- **Maintainer:** <!-- TODO: your name - your company -->
 - **Status:** Beta, tested on iDempiere 11 only
 - **License:** GPLv2
 - **Sources:** [GitHub](https://github.com/rusliraffasya/idempiere-statussash)
@@ -35,12 +35,12 @@ This plug-in is tested on iDempiere 11 only. It may also work on newer or older 
 ## Install
 
 1. Download `idempiere.statussash_<version>.jar` from the sources link.
-2. Open the Apache Felix web console at `http://<server>:8080/osgi/system/console/bundles`.
+2. Open the Apache Felix web console at `https://<server>:8443/osgi/system/console/bundles`.
 3. Click **Install/Update...**, select **Start Bundle**, choose the JAR file and click **Install or Update**.
 4. Check that the bundle `idempiere.statussash` is **Active**.
 5. Log in again, or reload the browser page.
 
-The plug-in does not write to the database. It adds no tables, columns, windows or Application Dictionary records. To remove it, stop or uninstall the bundle in the Felix console.
+The plug-in does not write to the database. It adds no tables, columns, windows or Application Dictionary records. To remove it, stop or uninstall the bundle in the Felix console. This stops new tabs from getting a sash, but tabs that are already open keep their sash and listeners. Ask users to close the open windows or log in again after you remove the bundle.
 
 ## Configure
 
@@ -56,7 +56,7 @@ All settings are optional. Without a record, the default applies. Create the rec
 | `STATUSSASH_OPACITY` | `0.92` | System | Opacity of the sash, from 0.1 to 1. |
 | `STATUSSASH_TEXT_COLOR` | `#ffffff` | System | Color of the text. |
 | `STATUSSASH_COLOR_<code>` | See below | System | Color for one document status, for example `STATUSSASH_COLOR_CO`. |
-| `STATUSSASH_COLOR_UNKNOWN` | `#6a6d70` | System | Color for any other or custom status code. |
+| `STATUSSASH_COLOR_UNKNOWN` | `#6a6d70` | System | Color for a status value that is not a two-letter code. A custom two-letter code, such as `ZZ`, gets no color rule and does not use this fallback. |
 | `STATUSSASH_COLOR_INACTIVE` | `#354a5f` | System | Color of the "Inactive" sash. |
 
 Default colors per document status:
