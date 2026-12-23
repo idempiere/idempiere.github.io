@@ -1,6 +1,6 @@
 ---
 sidebar_label: Interactive Info Window Builder
-description: Visual 4-step builder for creating, editing, and tenant-customizing Info Windows with guided foreign-key joins, smart column defaults, and in-memory live preview.
+description: Visual 4-step builder for creating, editing, and tenant-customizing Info Windows with guided foreign-key joins, smart column defaults, and live preview.
 tags:
   - user-experience
   - application-dictionary
