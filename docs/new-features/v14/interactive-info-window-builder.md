@@ -61,7 +61,7 @@ A clickable stepper bar and **Back** / **Next** navigation let you move freely b
    - **Role Access** (System mode): Manage `AD_InfoWindow_Access` for active manual roles (`IsManual='Y'`).
 
 4. **Live Preview & Save**:
-   - Runs in-memory SQL validation (`WHERE (1=2)`) and embeds a live, read-only `PreviewInfoWindow` built from an unsaved `TransientInfoWindow` — zero database writes and zero migration script log noise until you click **Save** or **Save & Open**.
+   - Runs in-memory SQL validation (`WHERE (1=2)`) and embeds a live, read-only `PreviewInfoWindow` built from an unsaved `TransientInfoWindow`, zero database writes and zero migration script log noise until you click **Save** or **Save & Open**.
    - Strictly enforces the current authenticated session's `MRole.getDefault()` (no cross-tenant data access bypass).
    - Disables `New`, `Zoom`, and `AD_InfoProcess` execution in preview mode, provides a **Show Generated SQL** toggle, and displays a clear error banner if SQL validation or preview rendering fails.
    - **Save** and **Save & Open** persist the Info Window and all children atomically in a single transaction, reconciling added, updated, and deleted child rows cleanly.
