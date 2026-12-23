@@ -214,7 +214,11 @@ To enable annotation scanning, create an OSGi component that extends `Annotation
     property = {"service.ranking:Integer=1"}
 )
 public class MyAnnotationProcessFactory extends AnnotationBasedProcessFactory {
-    // The base class automatically scans for @Process annotations
+    // Packages to scan for @Process annotations. Subpackages are not scanned.
+    @Override
+    protected String[] getPackages() {
+        return new String[] {"com.example.process"};
+    }
 }
 ```
 

@@ -135,7 +135,7 @@ This is to be used when you don't have a graphical environment, and is non-inter
 
 ## Import the Database
 
-This is the default way to import the database for oracle (>=12c) and postgresql (>=10):
+This is the default way to import the database for oracle (>=23ai) and postgresql (>=14):
 
 After setting up the server (is a prerequisite) you can run:
 

@@ -14,14 +14,14 @@ The purpose of this page is to help you get iDempiere up and running with docker
 
 ## Docker Quick Start
 iDempiere Docker uses a postgres admin password and user to create a clean database, example `POSTGRES_PASSWORD=postgres`
-This is just an example, please choose a safer password for your instance, also you may need to change the postgres port in case you have one previously running, example `-p 5433:5432`. You could use any postgres version >= 11, in this example we use 16.
+This is just an example, please choose a safer password for your instance, also you may need to change the postgres port in case you have one previously running, example `-p 5433:5432`. You could use any postgres version >= 14, in this example we use 16.
 
 ```shell
 docker run -d --name postgres -p 5432:5432 -e POSTGRES_PASSWORD=postgres postgres:16
 ```
 
 ```shell
-docker run -d --name idempiere -p 8443:8443 --link postgres:postgres idempiereofficial/idempiere:12-release
+docker run -d --name idempiere -p 8443:8443 --link postgres:postgres idempiereofficial/idempiere:13-release
 ```
 then you can follow the creation of the server using
 ```shell
@@ -38,7 +38,7 @@ version: '3.7'
 
 services:
   idempiere:
-    image: idempiereofficial/idempiere:12-release
+    image: idempiereofficial/idempiere:13-release
     volumes:
       - idempiere_config:/opt/idempiere/configuration
       - idempiere_plugins:/opt/idempiere/plugins

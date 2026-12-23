@@ -177,7 +177,11 @@ To enable annotation scanning, create an OSGi component that extends `Annotation
     property = {"service.ranking:Integer=1"}
 )
 public class MyAnnotationFormFactory extends AnnotationBasedFormFactory {
-    // The base class automatically scans for @Form annotations
+    // Packages to scan for @Form annotations. Subpackages are not scanned.
+    @Override
+    protected String[] getPackages() {
+        return new String[] {"com.mycompany.webui.apps.form"};
+    }
 }
 ```
 
