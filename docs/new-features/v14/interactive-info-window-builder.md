@@ -88,11 +88,15 @@ When launched from the **Info Window Customization** toolbar button:
 5. In **Step 3**, configure Zoom windows, optional Menu creation under a summary folder, Processes, Related Info, and manual role access.
 6. In **Step 4**, verify the live preview and generated SQL, then click **Save** or **Save & Open**.
 
+![Create a new Info Window from Table and Column using the Info Window Builder](/img/docs/new-features/v14/info-window-builder-create-from-table.jpg)
+
 ### Edit an existing info window (System)
 
 1. Open the **Info Window** window, select an existing Info Window (such as *Business Partner Info*), and click the **Info Window Builder** toolbar button (or choose it from **Open Existing** when launched from the Menu).
 2. Review or modify joins, columns, criteria, and options across Steps 1–3.
 3. Verify in **Step 4** and save.
+
+![Edit an existing Info Window across all 4 steps in the Info Window Builder](/img/docs/new-features/v14/info-window-builder-edit-existing.jpg)
 
 ### Customize an info window (Tenant)
 
@@ -101,6 +105,8 @@ When launched from the **Info Window Customization** toolbar button:
 3. Click the **Info Window Builder** toolbar button.
 4. Customize header fields, joins, column labels/visibility/order/criteria, or related info `DisplayLogic`, and preview live against your tenant's data in **Step 4**.
 5. Click **Save** or **Save & Open** to store only the changed overrides.
+
+![Customize an Info Window for a tenant by removing joins and saving diff-only overrides](/img/docs/new-features/v14/info-window-builder-tenant-customization.jpg)
 
 ## Technical notes
 
