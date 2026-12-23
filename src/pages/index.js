@@ -34,7 +34,7 @@ function HomepageHeader() {
 
 const PATHS = [
   {label: 'Evaluators', title: 'See if iDempiere fits', to: '/docs/start-here/for-evaluators', description: 'Learn what it does and try the demo in your browser.'},
-  {label: 'Business users', title: 'Work with iDempiere', to: '/docs/start-here/for-business-users', description: 'Log in, find your way around windows and records, and learn the vocabulary.'},
+  {label: 'Users', title: 'Work with iDempiere', to: '/docs/start-here/for-users', description: 'Log in, find your way around windows and records, and learn the vocabulary.'},
   {label: 'Implementers', title: 'Set up iDempiere for a company', to: '/docs/start-here/for-implementers', description: 'Configure settings, languages, widgets and plug-ins.'},
   {label: 'Administrators', title: 'Install and run the server', to: '/docs/start-here/for-administrators', description: 'Install, secure and upgrade an iDempiere server.'},
   {label: 'Developers', title: 'Extend iDempiere', to: '/docs/start-here/for-developers', description: 'Build plug-ins without changing the core.'},

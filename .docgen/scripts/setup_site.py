@@ -105,7 +105,7 @@ edit("docusaurus.config.js", "llms.txt description", llms_desc)
 
 # ---------------------------------------------------------------- home page
 PATHS = """const PATHS = [
-  {label: 'Business users', title: 'Use iDempiere', to: '/docs/start-here/for-business-users',
+  {label: 'Users', title: 'Use iDempiere', to: '/docs/start-here/for-users',
     description: 'Log in, work with windows and records, and learn the basic vocabulary.'},
   {label: 'Implementers', title: 'Configure and implement', to: '/docs/start-here/for-implementers',
     description: 'Set up iDempiere for an organization: settings, languages, widgets and plug-ins.'},

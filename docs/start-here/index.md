@@ -22,9 +22,9 @@ iDempiere is an open source ERP, CRM and SCM system. Choose your role to get a s
 
   Learn what it does and try the demo in your browser.
 
-- **Business users**
+- **Users**
 
-  [Work with iDempiere](./for-business-users.md)
+  [Work with iDempiere](./for-users.md)
 
   Log in, find your way around windows and records, and learn the vocabulary.
 

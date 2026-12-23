@@ -10,7 +10,7 @@ last_reviewed: 2026-11-20
 
 This area is for people who work in the iDempiere web client every day. It explains the screens, the basic actions and the terms that are the same in every industry. Applies to all iDempiere versions.
 
-New to iDempiere? Follow the [path for business users](../start-here/for-business-users.md), which lists these pages in reading order.
+New to iDempiere? Follow the [path for users](../start-here/for-users.md), which lists these pages in reading order.
 
 ## Tutorials
 

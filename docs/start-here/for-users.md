@@ -1,12 +1,12 @@
 ---
 sidebar_position: 10
-sidebar_label: For business users
+sidebar_label: For users
 description: Reading path for people who use iDempiere in daily work, from the first login to working confidently with windows and records.
 tags: [functional, user-experience]
 applies_to: all
 last_reviewed: 2026-11-20
 ---
-# Path for business users
+# Path for users
 
 This path is for people who enter and look up data in iDempiere: sales, purchasing, warehouse, finance and back-office staff. It takes you from your first login to working on your own. Applies to all iDempiere versions.
 

@@ -5,7 +5,7 @@ import styles from './styles.module.css';
 /**
  * Grid of linked cards for landing and section pages.
  * Usage in MDX:
- *   <CardGrid items={[{title: 'Use iDempiere', to: '/docs/use', description: '...', label: 'Business users'}]} />
+ *   <CardGrid items={[{title: 'Use iDempiere', to: '/docs/use', description: '...', label: 'Users'}]} />
  * In docs pages, wrap a Markdown list instead. The Markdown copy of the page then keeps the links:
  * Each item has three paragraphs: **label**, [title](./page.md) and description.
  */
