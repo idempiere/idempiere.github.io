@@ -1,0 +1,9 @@
+{
+  "label": "Technical reference",
+  "position": 90,
+  "link": {
+    "type": "generated-index",
+    "slug": "/develop/reference",
+    "description": "How core iDempiere documents and tables work, generated from the source code and checked against it."
+  }
+}

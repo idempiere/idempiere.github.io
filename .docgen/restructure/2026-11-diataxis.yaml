@@ -1,0 +1,89 @@
+# Reorganization plan for docs/. Run: python3 -I .docgen/docgen.py restructure --plan .docgen/restructure/2026-11-diataxis.yaml [--dry-run]
+# A plan is applied once. Moves whose source no longer exists are skipped, so re-running an applied plan changes nothing.
+# For the next reorganization, copy this file, list the new moves, and run it on a clean branch.
+applied: '2026-11-20'
+description: 'Diátaxis + persona restructure: start-here, use, configure, operate, develop, contribute, releases.'
+moves:
+- from: introduction.md
+  to: start-here/about-these-docs.md
+- from: getting-started.md
+  to: use/getting-started.md
+- from: basic-functional/login.md
+  to: use/login.md
+- from: basic-functional/window-handling.md
+  to: use/window-handling.md
+- from: basic-functional/menu-overview.md
+  to: use/system-overview.md
+- from: basic-functional/business-partner.md
+  to: use/business-partner.md
+- from: basic-functional/vocabulary.md
+  to: use/vocabulary.md
+- from: basic-functional/PNGs
+  to: use/PNGs
+- from: basic-development/system-configurator.md
+  to: configure/system-configurator.md
+- from: widgets-quick-info/quick-info-2packs.md
+  to: configure/quick-info-widgets.md
+- from: available-plugins
+  to: configure/available-plugins
+- from: translation-localization
+  to: configure/localization
+- from: basic-installation/installing-for-execution
+  to: operate/install
+- from: basic-installation/docker.md
+  to: operate/docker.md
+- from: basic-installation/idempiere-upgrade-guide.md
+  to: operate/upgrade-guide.md
+- from: basic-installation/installing-for-development
+  to: develop/setup
+- from: basic-development/plugin-development
+  to: develop/plugins
+- from: basic-development/2pack
+  to: develop/2pack
+- from: basic-development/creating-windows.md
+  to: develop/creating-windows.md
+- from: technical-reference
+  to: develop/reference
+- from: basic-development/contributing-to-core
+  to: contribute/core
+- from: documentation-standards.md
+  to: contribute/documentation-standards.md
+- from: widgets-quick-info/how-to-contribute.md
+  to: contribute/quick-info-widgets.md
+replaced:
+- page: basic-functional/introduction.md
+  redirect_to: /docs/use
+- page: basic-installation/introduction.md
+  redirect_to: /docs/operate
+- page: basic-development/introduction.md
+  redirect_to: /docs/develop
+folder_redirects:
+- from: /docs/basic-functional
+  to: /docs/use
+- from: /docs/basic-installation
+  to: /docs/operate
+- from: /docs/basic-development
+  to: /docs/develop
+- from: /docs/widgets-quick-info
+  to: /docs/configure/quick-info-widgets
+labels:
+  configure/localization: Localization and translation
+  operate/install: Install for production
+  develop/setup: Set up a development environment
+  develop/plugins: Plug-in development
+  develop/reference: Technical reference
+  contribute/core: Contributing to core
+remove_empty_folders:
+- basic-functional
+- basic-installation
+- basic-development
+- widgets-quick-info
+category_descriptions:
+  develop/plugins: Build OSGi plug-ins that add processes, callouts, event handlers, forms and other services without changing
+    the core.
+  develop/plugins/osgi: How OSGi works in iDempiere, with background and a glossary for plug-in developers.
+  develop/setup: Set up a development environment to build, run and debug iDempiere from source.
+  develop/setup/manual-install: 'Set up the development environment step by step: prerequisites, code, database seed and Eclipse.'
+  operate/install: Install an iDempiere server from the installers on Ubuntu with PostgreSQL, then secure and run it.
+  contribute/core: 'How to contribute to the iDempiere core: workflow, guidelines, reviews and database changes.'
+  configure/available-plugins: Community and third-party plug-ins that add functions to iDempiere without custom code.

@@ -1,0 +1,70 @@
+# Page <-> code <-> expert mapping. Human-approved; the pipeline never edits this file.
+# generator: script (deterministic, no LLM) | llm (expert prompt) | human
+# source: globs relative to the iDempiere clone. A structural change in any of them marks the page stale.
+# views: codemap views (from build_views.py) given to the expert as input.
+
+defaults:
+  applies_to: "14"
+  core_ref: master            # verified against this ref of idempiere/idempiere
+
+sections:
+  - path: docs/develop/reference
+    label: Technical reference
+    position: 90
+  - path: docs/develop/reference/sales
+    label: Sales
+    position: 10
+
+pages:
+  - id: sales-order-lifecycle
+    path: docs/develop/reference/sales/sales-order-lifecycle.md
+    generator: llm
+    expert: document-lifecycle
+    template: concept
+    level: L3
+    personas: [developer, functional-consultant]
+    tags: [development, functional]
+    views: [global, entity:C_Order, entity:C_OrderLine]
+    intent: [.docgen/intent/sales-order.md]
+    source:
+      - org.adempiere.base/src/org/compiere/model/MOrder.java
+      - org.adempiere.base/src/org/compiere/model/MDocType.java
+      - org.adempiere.base/src/org/compiere/process/DocAction.java
+
+  - id: order-columns
+    path: docs/develop/reference/sales/order-columns.md
+    generator: script
+    script:
+      name: entity_reference
+      tables: [C_Order, C_OrderLine]
+    level: L5
+    personas: [developer, functional-consultant, data-steward]
+    tags: [development]
+    source:
+      - org.adempiere.base/src/org/compiere/model/I_C_Order.java
+      - org.adempiere.base/src/org/compiere/model/I_C_OrderLine.java
+
+  - id: order-callouts
+    path: docs/develop/reference/sales/order-callouts.md
+    generator: llm
+    expert: extension
+    template: reference
+    level: L4
+    personas: [developer]
+    tags: [development]
+    views: [module:org.adempiere.base.callout, entity:C_Order]
+    source:
+      - org.adempiere.base.callout/src/org/compiere/model/CalloutOrder.java
+
+  - id: sales-order-accounting
+    path: docs/develop/reference/sales/sales-order-accounting.md
+    generator: llm
+    expert: accounting
+    template: concept
+    level: L3
+    personas: [developer, functional-consultant]
+    tags: [development, functional]
+    views: [module:org.idempiere.acct, entity:C_Order]
+    source:
+      - org.idempiere.acct/src/org/idempiere/acct/doc/Doc_Order.java
+      - org.idempiere.acct/src/org/idempiere/acct/doc/Doc_InOut.java

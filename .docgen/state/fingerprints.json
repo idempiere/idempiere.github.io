@@ -1,0 +1,34 @@
+{
+ "order-callouts": {
+  "files": {
+   "org.adempiere.base.callout/src/org/compiere/model/CalloutOrder.java": "4f2425707d40e3f7"
+  },
+  "generator": "llm",
+  "hash": "da35fc0b207572d5"
+ },
+ "order-columns": {
+  "files": {
+   "org.adempiere.base/src/org/compiere/model/I_C_Order.java": "8d4bb34307ae2008",
+   "org.adempiere.base/src/org/compiere/model/I_C_OrderLine.java": "0400eb840bfe6e01"
+  },
+  "generator": "script",
+  "hash": "b06fc3098b39fb8e"
+ },
+ "sales-order-accounting": {
+  "files": {
+   "org.idempiere.acct/src/org/idempiere/acct/doc/Doc_InOut.java": "753b7089032d4e8f",
+   "org.idempiere.acct/src/org/idempiere/acct/doc/Doc_Order.java": "52a5875cd20d6240"
+  },
+  "generator": "llm",
+  "hash": "fe9a99b17ecbcbbe"
+ },
+ "sales-order-lifecycle": {
+  "files": {
+   "org.adempiere.base/src/org/compiere/model/MDocType.java": "63d33743df366b94",
+   "org.adempiere.base/src/org/compiere/model/MOrder.java": "458e30f27978c7e9",
+   "org.adempiere.base/src/org/compiere/process/DocAction.java": "940ecbc741dccc73"
+  },
+  "generator": "llm",
+  "hash": "4685ba6d33fa0015"
+ }
+}

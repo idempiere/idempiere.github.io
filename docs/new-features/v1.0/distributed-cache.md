@@ -50,4 +50,4 @@ Norbert Bede experience - version 7.1 - hazelcast makes group by database userna
 
 In current releases the cluster name is set in the `<cluster-name>` element of `hazelcast-template.xml`. The default is `@ADEMPIERE_DB_USER@.@ADEMPIERE_DB_NAME@/@ADEMPIERE_DB_SERVER@:@ADEMPIERE_DB_PORT@`. Remove `@ADEMPIERE_DB_USER@.` to group the servers by database only.
 
-Most iDempiere caches are local to each server. Hazelcast mainly carries the messages that tell the other servers to clear their caches. See [Caching in plug-ins](/docs/basic-development/plugin-development/caching/caching-overview#caches-in-a-cluster).
+Most iDempiere caches are local to each server. Hazelcast mainly carries the messages that tell the other servers to clear their caches. See [Caching in plug-ins](/docs/develop/plugins/caching/caching-overview#caches-in-a-cluster).

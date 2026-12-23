@@ -20,4 +20,4 @@ Samely for export you can choose a server folder, or a zip file and download dir
 
 **Technical Info:** [IDEMPIERE-810](http://idempiere.atlassian.net/browse/IDEMPIERE-810), [IDEMPIERE-1345](http://idempiere.atlassian.net/browse/IDEMPIERE-1345), [IDEMPIERE-1452](http://idempiere.atlassian.net/browse/IDEMPIERE-1452)
 
-See also: [Translation and localization](/docs/translation-localization) and [Ship translations](/docs/translation-localization/ship-translations), which describes the file format and the import options.
+See also: [Translation and localization](/docs/configure/localization) and [Ship translations](/docs/configure/localization/ship-translations), which describes the file format and the import options.

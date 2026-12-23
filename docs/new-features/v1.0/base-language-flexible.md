@@ -24,4 +24,4 @@ PO.updateTranslations and Synchronize Doc Translation were changed to synchroniz
 
 **Technical Info:** [IDEMPIERE-136](http://idempiere.atlassian.net/browse/IDEMPIERE-136) [IDEMPIERE-489](http://idempiere.atlassian.net/browse/IDEMPIERE-489)
 
-See also: [How translation works](/docs/translation-localization/how-translation-works), which describes how translations are updated today.
+See also: [How translation works](/docs/configure/localization/how-translation-works), which describes how translations are updated today.

@@ -48,4 +48,4 @@ With the process *Create/Complete Table*, accessible from the gear button in *Ta
 
 **Technical Info:** [IDEMPIERE-4858](https://idempiere.atlassian.net/browse/IDEMPIERE-4858)
 
-See also: [How translation works](/docs/translation-localization/how-translation-works).
+See also: [How translation works](/docs/configure/localization/how-translation-works).

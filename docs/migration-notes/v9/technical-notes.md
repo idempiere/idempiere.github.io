@@ -23,7 +23,7 @@ In nginx, add the following line to the definition of the `/webui` and `/webui/z
 proxy_set_header  X-Forwarded-Proto $scheme;
 ```
 
-See [Post-installation](/docs/basic-installation/installing-for-execution/post-installation) for the current proxy setup guidance, and the "Proxy iDempiere Through Nginx" wiki page for the original detailed walkthrough.
+See [Post-installation](/docs/operate/install/post-installation) for the current proxy setup guidance, and the "Proxy iDempiere Through Nginx" wiki page for the original detailed walkthrough.
 
 <!-- TODO: verify — the "Proxy iDempiere Through Nginx" wiki page has not been migrated to Docusaurus yet; linking out to https://wiki.idempiere.org/en/Proxy_iDempiere_Through_Nginx until it is. -->
 

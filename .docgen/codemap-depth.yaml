@@ -1,0 +1,29 @@
+# Depth rules for the codemap. First matching rule wins.
+# Levels: D0 system, D1 bundle, D2 package, D3 type, D4 members (signatures/columns). D5 (bodies) is never stored.
+# Detail: skeleton | standard | rich
+store:
+  max_level: D4
+rules:
+  - match: {role: [generated-model, generated-interface]}
+    level: D3
+    detail: skeleton
+    keep: [table_name, table_id, columns]
+  - match: {role: [vendored-lib, i18n-bundle, test, exception]}
+    level: D2
+    detail: skeleton
+  - match: {is_document: true}
+    level: D4
+    detail: rich
+  - match: {role: [service-interface, factory, model-validator, event-handler, accounting-doc]}
+    level: D4
+    detail: rich
+  - match: {exported: true, rank_top: 200}
+    level: D4
+    detail: rich
+  - match: {}
+    level: D3
+    detail: standard
+views:
+  global: {top_types: 50, budget_tokens: 8000}
+  module: {deep_score_min: 0.6, budget_tokens: 30000}
+  entity: {budget_tokens: 12000}

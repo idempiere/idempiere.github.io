@@ -1,0 +1,9 @@
+{
+  "label": "Contributing to core",
+  "position": 4,
+  "link": {
+    "type": "generated-index",
+    "slug": "/contribute/core",
+    "description": "How to contribute to the iDempiere core: workflow, guidelines, reviews and database changes."
+  }
+}

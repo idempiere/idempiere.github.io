@@ -20,7 +20,7 @@ Added new feature to allow customization of Account Info window with custom plug
 
 How To : 
 
-to customize Account Info, you need to create or use your own plugin. copy default account info window from org.adempiere.webui.acct.WAcctViewer class to your plugin, ex. com.company.form.WCustomAcctViewer and register the new form using [FormFactory](/docs/basic-development/plugin-development/plugin-forms.md).
+to customize Account Info, you need to create or use your own plugin. copy default account info window from org.adempiere.webui.acct.WAcctViewer class to your plugin, ex. com.company.form.WCustomAcctViewer and register the new form using [FormFactory](/docs/develop/plugins/plugin-forms).
 
 example of FormFactory : 
 

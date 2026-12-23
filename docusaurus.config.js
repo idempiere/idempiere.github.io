@@ -108,14 +108,18 @@ const config = {
         docsDir: 'docs',
         title: 'iDempiere Documentation',
         description:
-          'Documentation for iDempiere, an open source ERP: installation, OSGi plug-in development, 2Pack, functional guides and release notes.',
+          'Documentation for iDempiere, an open source ERP: reading paths per role, daily use, configuration, installation and operation, OSGi plug-in development, 2Pack, a technical reference and release notes.',
         // Current material first.
         includeOrder: [
-          'basic-development/plugin-development/**',
+          'start-here/**',
+          'develop/plugins/**',
           'migration-notes/v14/**',
           'migration-notes/v13/**',
           'migration-notes/v12/**',
-          'basic-installation/**',
+          'operate/**',
+          'develop/**',
+          'configure/**',
+          'use/**',
         ],
         ignoreFiles: llmsExcludedDirs.map((dir) => `${dir}/**`),
       },
@@ -194,6 +198,17 @@ const config = {
         blog: false,
         docs: {
           sidebarPath: require.resolve('./sidebars.js'),
+          // Group the release folders (which keep their URLs) under the Releases area.
+          sidebarItemsGenerator: async ({defaultSidebarItemsGenerator, ...args}) => {
+            const items = await defaultSidebarItemsGenerator(args);
+            if (args.item.dirName !== '.') return items;
+            const releaseLabels = ['New features', 'Release changelogs', 'Migration notes'];
+            const releases = items.find((i) => i.type === 'category' && i.label === 'Releases');
+            if (!releases) return items;
+            const moved = items.filter((i) => i.type === 'category' && releaseLabels.includes(i.label));
+            releases.items = [...(releases.items || []), ...moved];
+            return items.filter((i) => !moved.includes(i));
+          },
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
           editUrl:
@@ -232,12 +247,14 @@ const config = {
           src: 'img/logo.png',
         },
         items: [
+          {to: '/docs/start-here', position: 'left', label: 'Start here'},
           {
             type: 'docSidebar',
             sidebarId: 'tutorialSidebar',
             position: 'left',
             label: 'Docs',
           },
+          {to: '/docs/releases', position: 'left', label: 'Releases'},
           {
             to: '/upgrade/compare',
             position: 'left',
@@ -262,18 +279,13 @@ const config = {
           {
             title: 'Docs',
             items: [
-              {
-                label: 'Basic installation guide',
-                to: '/docs/basic-installation',
-              },
-              {
-                label: 'Basic functional guide',
-                to: '/docs/basic-functional',
-              },
-              {
-                label: 'Basic developer guide',
-                to: '/docs/basic-development',
-              },
+              {label: 'Start here', to: '/docs/start-here'},
+              {label: 'Use iDempiere', to: '/docs/use'},
+              {label: 'Configure and implement', to: '/docs/configure'},
+              {label: 'Install and operate', to: '/docs/operate'},
+              {label: 'Develop', to: '/docs/develop'},
+              {label: 'Contribute', to: '/docs/contribute'},
+              {label: 'Releases', to: '/docs/releases'},
             ],
           },
           {

@@ -1,0 +1,9 @@
+{
+  "label": "OSGi",
+  "position": 10,
+  "link": {
+    "type": "generated-index",
+    "slug": "/develop/plugins/osgi",
+    "description": "How OSGi works in iDempiere, with background and a glossary for plug-in developers."
+  }
+}
