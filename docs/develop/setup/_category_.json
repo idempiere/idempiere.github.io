@@ -1,0 +1,9 @@
+{
+  "label": "Set up a development environment",
+  "position": 40,
+  "link": {
+    "type": "generated-index",
+    "slug": "/develop/setup",
+    "description": "Set up a development environment to build, run and debug iDempiere from source."
+  }
+}

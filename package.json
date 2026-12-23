@@ -15,7 +15,11 @@
     "wrangler": "npx --yes wrangler@4.175.0",
     "lint:frontmatter": "node scripts/check-frontmatter.js",
     "lint:java": "node scripts/check-java-snippets.js",
-    "lint:md": "npx --yes markdownlint-cli2@0.23.2 \"docs/**/*.{md,mdx}\""
+    "lint:md": "npx --yes markdownlint-cli2@0.23.2 \"docs/**/*.{md,mdx}\"",
+    "docgen": "python3 -I .docgen/docgen.py",
+    "docgen:all": "python3 -I .docgen/docgen.py all",
+    "docgen:verify": "python3 -I .docgen/docgen.py verify",
+    "docgen:check": "python3 -I .docgen/docgen.py check"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.1",

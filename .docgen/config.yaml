@@ -1,0 +1,12 @@
+# docgen configuration. Paths are relative to the repository root.
+# Environment variables override: IDEMPIERE_SRC, IDEMPIERE_DSN.
+
+idempiere_source: ../idempiere        # clone of github.com/idempiere/idempiere
+out: .docgen/out                      # generated codemap, views, dictionary data (not committed)
+state: .docgen/state                  # committed: structural hashes from the last accepted run
+manifest: .docgen/manifest.yaml
+depth: .docgen/codemap-depth.yaml
+
+dictionary:
+  dsn_env: IDEMPIERE_DSN              # e.g. "host=localhost dbname=idempiere user=adempiere"
+  languages: []                       # e.g. [de_DE, es_CO]; empty = base language only

@@ -6,7 +6,7 @@ tags: [technical]
 ---
 # Run Script with 2Pack (iDempiere 8.2)
 
-This page describes the feature as introduced in iDempiere 8.2. For the current guide, see [Run Script with 2Pack](/docs/basic-development/2pack/run-script-with-2pack).
+This page describes the feature as introduced in iDempiere 8.2. For the current guide, see [Run Script with 2Pack](/docs/develop/2pack/run-script-with-2pack).
 
 **Goal:** Technical
 

@@ -204,18 +204,18 @@ Both ways to export a 2Pack file (using the Windo or the Export Button) use 2Pac
 ## Code
 We followed the documentation done by Jan Thielemann at [:Category:Plug-In_Development](https://wiki.idempiere.org/en/:Category:Plug-In_Development). We used the following documents in our workshop:
 
-- [Developing_plug-ins_without_affecting_the_trunk](/docs/basic-development/plugin-development/developing-plugins)
-- [Developing_Plug-Ins_-_Get_your_Plug-In_running](/docs/basic-development/plugin-development/plugin-running-locally)
+- [Developing_plug-ins_without_affecting_the_trunk](/docs/develop/plugins/developing-plugins)
+- [Developing_Plug-Ins_-_Get_your_Plug-In_running](/docs/develop/plugins/plugin-running-locally)
 
 We want that in the tax table it is not possible to set a CountryGroup and a Country at the very same time. To get this there are different ways:
 
-- [Developing_Plug-Ins_-_IModelFactory](/docs/basic-development/plugin-development/plugin-modelfactory)
+- [Developing_Plug-Ins_-_IModelFactory](/docs/develop/plugins/plugin-modelfactory)
 : With that you can create a whole new model class. We can use this for our own tables like C_CountryGroup (Using the GenerateModel Launch Configuration insode Eclipse). There is also a way to use this for extended trunk classes. For that you can use GenerateModel to only create the Interface of C_Tax. Then you can extend the trunk Tax class implementing your new interface. You have to extend the getters and setters by hand. This is a bit dangerous because
 
-- [Developing_Plug-Ins_-_ModelValidator](/docs/basic-development/plugin-development/plugin-modelvalidator)
+- [Developing_Plug-Ins_-_ModelValidator](/docs/develop/plugins/plugin-modelvalidator)
 : This is like the old ADempiere way of validating a model. There are events for some different points in the lifetime of a record.
 
-- [Developing_Plug-Ins_-_Model_Events](/docs/basic-development/plugin-development/plugin-eventhandler)
+- [Developing_Plug-Ins_-_Model_Events](/docs/develop/plugins/plugin-eventhandler)
 : This is the most powerful way to set events in the lifetime of objects but it also takes events about login, windows, etc.
 
 ## Results

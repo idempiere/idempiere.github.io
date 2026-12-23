@@ -1,0 +1,9 @@
+{
+  "label": "Install for production",
+  "position": 30,
+  "link": {
+    "type": "generated-index",
+    "slug": "/operate/install",
+    "description": "Install an iDempiere server from the installers on Ubuntu with PostgreSQL, then secure and run it."
+  }
+}

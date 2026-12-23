@@ -17,4 +17,4 @@ Another use case can be to catch all the communications in a single email addres
 
 ![01 RestrictEMail](pathname:///img/new-features/v2.1/01_RestrictEMail.png)
 
-**Technical Info:** [IDEMPIERE-2104](http://idempiere.atlassian.net/browse/IDEMPIERE-2104), [MAIL_DONT_SEND_TO_ADDRESS](../../basic-development/system-configurator.md#MAIL_DONT_SEND_TO_ADDRESS), [MAIL_SEND_BCC_TO_ADDRESS](../../basic-development/system-configurator.md#MAIL_SEND_BCC_TO_ADDRESS)
+**Technical Info:** [IDEMPIERE-2104](http://idempiere.atlassian.net/browse/IDEMPIERE-2104), [MAIL_DONT_SEND_TO_ADDRESS](../../configure/system-configurator.md#MAIL_DONT_SEND_TO_ADDRESS), [MAIL_SEND_BCC_TO_ADDRESS](../../configure/system-configurator.md#MAIL_SEND_BCC_TO_ADDRESS)

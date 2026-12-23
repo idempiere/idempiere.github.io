@@ -1,0 +1,10 @@
+# Follow-up to 2026-11-diataxis.yaml: folders that were added to main after that plan was applied.
+applied: '2026-12-23'
+description: 'Follow-up restructure: testing and fonts.'
+moves:
+- from: basic-development/testing
+  to: develop/testing
+- from: basic-development/fonts-for-printing
+  to: configure/fonts-for-printing
+remove_empty_folders:
+- basic-development

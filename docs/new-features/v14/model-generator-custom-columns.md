@@ -39,7 +39,7 @@ The rule at every level: each model stays with the owner of its entity type.
 Implementations add fields to standard documents all the time: a delivery note on the Sales Order, a customs code on the Product. The model generator already covers tables that a plug-in owns:
 
 - Core generates `I_` and `X_` classes with entity type `D` into `org.compiere.model`. Business logic is in the `M` classes.
-- A plug-in with its own tables generates `I_` and `X_` classes for its entity type into its own package, writes `M` classes and registers a [model factory](/docs/basic-development/plugin-development/plugin-modelfactory).
+- A plug-in with its own tables generates `I_` and `X_` classes for its entity type into its own package, writes `M` classes and registers a [model factory](/docs/develop/plugins/plugin-modelfactory).
 
 Run it with the [Generate Model](/docs/new-features/v11/generate-model-template) process or the `model.generator` launch configuration in Eclipse. This is level A, and its output does not change.
 
@@ -156,7 +156,7 @@ The owner must generate its own classes with its own column entity type (`--colu
 | No accessor over an encrypted column | Refused by the generator |
 | The suffix must not give the name of an existing table | Refused by the generator |
 | A table in a `--tables` list, or a `--columns` name, that matches nothing | Refused, nothing is written |
-| Logic goes in [event handlers](/docs/basic-development/plugin-development/plugin-eventhandler) and [callouts](/docs/basic-development/plugin-development/plugin-callouts), never in the accessor | `--check` reports edited files |
+| Logic goes in [event handlers](/docs/develop/plugins/plugin-eventhandler) and [callouts](/docs/develop/plugins/plugin-callouts), never in the accessor | `--check` reports edited files |
 | Do not call or expose another plug-in's accessor. Pass the `PO`. | Review |
 | Classes must match the dictionary | `--check` in the build |
 

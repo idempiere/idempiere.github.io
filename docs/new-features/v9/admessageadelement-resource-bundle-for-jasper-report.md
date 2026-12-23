@@ -28,4 +28,4 @@ Tip for concatenation with a field:
 
 ```
 
-See also: [Translate documents and printouts](/docs/translation-localization/translate-documents-and-printouts).
+See also: [Translate documents and printouts](/docs/configure/localization/translate-documents-and-printouts).

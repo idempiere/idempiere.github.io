@@ -1,0 +1,9 @@
+{
+  "label": "Plug-in development",
+  "position": 5,
+  "link": {
+    "type": "generated-index",
+    "slug": "/develop/plugins",
+    "description": "Build OSGi plug-ins that add processes, callouts, event handlers, forms and other services without changing the core."
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "label": "Manual install",
+  "position": 1,
+  "link": {
+    "type": "generated-index",
+    "slug": "/develop/setup/manual-install",
+    "description": "Set up the development environment step by step: prerequisites, code, database seed and Eclipse."
+  }
+}

@@ -14,7 +14,7 @@ tags: [user-experience]
 
 iDempiere can use now font icons.
 
-Configuration is simply to set the System Configurator flag [ZK_THEME_USE_FONT_ICON_FOR_IMAGE](../../basic-development/system-configurator.md#ZK_THEME_USE_FONT_ICON_FOR_IMAGE) = Y, and then execute a Cache Reset.
+Configuration is simply to set the System Configurator flag [ZK_THEME_USE_FONT_ICON_FOR_IMAGE](../../configure/system-configurator.md#ZK_THEME_USE_FONT_ICON_FOR_IMAGE) = Y, and then execute a Cache Reset.
 
 After that windows will look like:
 

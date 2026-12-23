@@ -1,0 +1,9 @@
+{
+  "label": "Sales",
+  "position": 10,
+  "link": {
+    "type": "generated-index",
+    "slug": "/develop/reference/sales",
+    "description": "Sales Order document, columns, callouts and accounting."
+  }
+}
