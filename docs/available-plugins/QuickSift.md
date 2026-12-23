@@ -31,7 +31,7 @@ This plug-in is tested on iDempiere 11 only. It may also work on newer or older 
 - Right-click a grid cell to filter by its value, exclude it, open the referenced record or copy the value.
 - See the number of records and the totals of amount and quantity columns below the grid.
 
-<!-- TODO: add a screenshot of a Sales Order grid with the search row and the right-click menu (GardenWorld, default theme, en_US) -->
+![Sales Order grid with the QuickSift search row and filter examples for Document No and Date Ordered](https://raw.githubusercontent.com/rusliraffasya/QuickSift-iDempiere/main/quicksift-search-row.png)
 
 ## Install
 
@@ -43,7 +43,7 @@ This plug-in is tested on iDempiere 11 only. It may also work on newer or older 
 
 On start, the plug-in creates one record in the Toolbar Button window (name `QuickFind`) and one message for its tooltip. It does not change any other table and adds no columns.
 
-To remove it, stop or uninstall the bundle in the Felix console. Tabs that are already open keep their search row until users close the window or log in again. The `QuickFind` record in the Toolbar Button window stays. Deactivate it so the button no longer shows.
+To remove it, stop or uninstall the bundle in the Felix console. Tabs that are already open keep their search row until users close the window or log in again. The `QuickFind` record in the Toolbar Button window stays. Deactivate it so the button no longer shows. If you install the plug-in again later, it finds this record and leaves it inactive. Activate the `QuickFind` record again in the Toolbar Button window to bring the button back.
 
 ## Configure
 
@@ -91,6 +91,8 @@ Dates use `DD/MM/YYYY`, `DD/MM/YY` or `YYYY-MM-DD`. A date range includes the wh
 
 ### Find from the toolbar
 
+![Quick Find dialog with a description of each field and button](https://raw.githubusercontent.com/rusliraffasya/QuickSift-iDempiere/main/quicksift-quick-find.png)
+
 1. Click the **Quick Find** button at the end of the window toolbar, or press Ctrl+Shift+F.
 2. In **Search in**, choose **All columns** or one column.
 3. Type a value and press Enter.
@@ -98,6 +100,8 @@ Dates use `DD/MM/YYYY`, `DD/MM/YY` or `YYYY-MM-DD`. A date range includes the wh
 The button shows the number of active filters. To save the active filters, type a name in **Save as** and click **Save**. Pick a saved filter under **Favorites** and click **Apply** to use it again. Favorites are stored per user and per tab. Ctrl+Shift+X clears all filters of the active tab.
 
 ### Right-click menu
+
+![Right-click menu on a grid cell with a description of each item](https://raw.githubusercontent.com/rusliraffasya/QuickSift-iDempiere/main/quicksift-context-menu.png)
 
 Right-click a data cell in the grid view:
 
@@ -117,7 +121,7 @@ Right-click a data cell in the grid view:
 
 - Tested on iDempiere 11 only.
 - Filters are added on top of the window query: the tab where clause, the Find or zoom query and the "only current rows" mode stay active. Clearing the filters returns to that state.
-- The right-click menu does not open on the row that is being edited. That row keeps the browser menu for copy and paste.
+- The right-click menu does not open on an input field that is being edited. That field keeps the browser menu for copy and paste.
 - Totals are not calculated above 20,000 rows.
 - Favorites are stored as files under `$IDEMPIERE_HOME/quicksift/favorites/`. In a cluster, every node needs the same folder.
 - The clipboard can be blocked on plain `http`. QuickSift then shows a box with the text selected, so the user can press Ctrl+C.
