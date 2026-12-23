@@ -3,7 +3,7 @@ sidebar_position: 10
 description: How a Sales Order moves through its document statuses in MOrder, what each action changes, and where plug-ins can hook in.
 tags: [development, functional]
 applies_to: "14"
-last_reviewed: 2026-11-20
+last_reviewed: 2026-12-23
 ---
 # Sales Order lifecycle
 
@@ -21,7 +21,7 @@ A Sales Order is a row in `C_Order` with `IsSOTrx='Y'`. `MOrder` implements `Doc
 | Complete (`CO`) | `completeIt` | Completed (`CO`), Waiting Payment (`WP`) or Invalid (`IN`) | Finalizes the order and, depending on the subtype, creates the shipment and invoice |
 | Void (`VO`) | `voidIt` | Voided (`VO`) | Sets line quantities to zero, reverses generated documents, releases reservations |
 | Close (`CL`) | `closeIt` | Closed (`CL`) | Reduces ordered quantity to the delivered quantity and records the rest as lost sales |
-| Reverse - Correct (`RC`) | `reverseCorrectIt` | Voided (`VO`) | Runs the same logic as Void |
+| Reverse - Correct (`RC`) | `reverseCorrectIt` | Reversed (`RE`) | Runs the same logic as Void |
 | Reverse - Accrual (`RA`) | `reverseAccrualIt` | No change | Not supported for orders. The method always returns `false` |
 | Re-activate (`RE`) | `reActivateIt` | In Progress (`IP`) | Reopens the order for editing and deletes its accounting facts |
 
@@ -38,7 +38,7 @@ A Sales Order is a row in `C_Order` with `IsSOTrx='Y'`. `MOrder` implements `Doc
 7. Bill of materials products are exploded into their components (`explodeBOM`).
 8. Stock is reserved for binding subtypes (`reserveStock`). A Proposal reserves nothing. This step is skipped when Complete will create the shipment immediately and no reservation exists yet.
 9. Volume, weight and taxes are calculated (`calculateTaxTotal`).
-10. A payment schedule is created for payment rule On Credit or Direct Debit when the grand total is not zero.
+10. A payment schedule is created for payment rule On Credit or Direct Debit when the grand total is not zero. In all other cases an existing payment schedule makes the order Invalid.
 11. The credit manager checks the Business Partner's credit status (`Core.getCreditManager`).
 
 ## Complete
@@ -84,7 +84,7 @@ The subtype of the target document type decides what Complete creates. The codes
 
 ## Plug-in hook points
 
-Each method fires `ModelValidationEngine.fireDocValidate` before and after its work. A model validator or event handler that returns an error message stops the action and sets the status to Invalid.
+Each method calls `ModelValidationEngine.fireDocValidate` with a before and an after timing. A model validator or event handler that returns an error message stops the action. Prepare and Complete then set the status to Invalid (`IN`). The other actions fail, and the order keeps its status.
 
 | Timing | Fired in |
 | --- | --- |
@@ -95,6 +95,8 @@ Each method fires `ModelValidationEngine.fireDocValidate` before and after its w
 | `TIMING_BEFORE_REVERSECORRECT`, `TIMING_AFTER_REVERSECORRECT` | `reverseCorrectIt` |
 | `TIMING_BEFORE_REVERSEACCRUAL`, `TIMING_AFTER_REVERSEACCRUAL` | `reverseAccrualIt` |
 | `TIMING_BEFORE_REACTIVATE`, `TIMING_AFTER_REACTIVATE` | `reActivateIt` |
+
+`reverseCorrectIt` fires both of its timings before it calls `voidIt`. To react after the order is reversed, use `TIMING_AFTER_VOID`.
 
 `TIMING_AFTER_COMPLETE` fires after the shipment and invoice exist, so a validator can read them. An error there still marks the order Invalid.
 

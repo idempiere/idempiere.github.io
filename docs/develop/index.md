@@ -20,7 +20,7 @@ New to iDempiere development? Follow the [path for developers](../start-here/for
 
 ## Tutorials
 
-- [Creating a new window](./creating-windows.md): table, columns, window and menu entry, end to end.
+[Creating a new window](./creating-windows.md) takes you from the table and its columns to the window and menu entry.
 
 ## How-to guides
 
@@ -30,6 +30,10 @@ Plug-in services, one page each:
 - [Model factory](./plugins/plugin-modelfactory.md), [document factory](./plugins/plugin-doc-factory.md), [forms](./plugins/plugin-forms.md) and [field editors](./plugins/plugin-editor-factory.md)
 - [Tax provider](./plugins/plugin-tax-provider-factory.md), [product pricing](./plugins/plugin-product-pricing.md) and [credit management](./plugins/plugin-credit-manager-factory.md)
 - [Dashboard panels](./plugins/plugin-dashboard-panels.md), [WebUI themes](./plugins/plugin-webui-themes.md) and [server push](./plugins/plugin-server-push.md)
+
+Cache data:
+
+- [Caching examples](./plugins/caching/caching-examples.md), [best practices](./plugins/caching/caching-best-practices.md) and [troubleshooting](./plugins/caching/caching-troubleshooting.md)
 
 Build, run and ship:
 
@@ -46,6 +50,7 @@ Test:
 
 - [Developing plug-ins without affecting the core](./plugins/developing-plugins.md)
 - [How iDempiere uses OSGi](./plugins/osgi/osgi-in-idempiere.md) and [OSGi background](./plugins/osgi/osgi-background.md)
+- [How caching works](./plugins/caching/caching-overview.md)
 - [What is a 2Pack?](./2pack/what-is-2pack.md)
 - [Testing overview](./testing/testing-overview.md)
 - [Sales Order lifecycle](./reference/sales/sales-order-lifecycle.md) and [Sales Order accounting](./reference/sales/sales-order-accounting.md)

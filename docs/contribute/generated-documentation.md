@@ -7,7 +7,7 @@ last_reviewed: 2026-11-20
 ---
 # Generated documentation
 
-Some pages on this site are generated from the iDempiere source code and checked against it. This page explains how that works, how to run the `docgen` tool locally and how to review its pull requests. It is for documentation contributors and maintainers. Applies to all iDempiere versions.
+Some pages on this site are generated from the iDempiere source code and checked against it. This page explains how that works, how to run the `docgen` tool and how to review its changes. It is for documentation contributors and maintainers. Applies to all iDempiere versions.
 
 ## How it works
 
@@ -16,7 +16,7 @@ The tool lives in `.docgen/` in this repository and reads a local clone of `idem
 1. **Extract.** It parses the Java code into a codemap: bundles, OSGi services, classes, model tables and their columns. Optionally it reads the Application Dictionary from a seeded database.
 2. **Generate.** Reference pages such as [Order columns](../develop/reference/sales/order-columns.md) are written by scripts. Explanation pages such as [Sales Order lifecycle](../develop/reference/sales/sales-order-lifecycle.md) are written by an LLM from the code, following the prompts in `.docgen/experts/`.
 3. **Verify.** Every class, method, table and column named on a generated page must exist in the code. The check also enforces the writing rules of the [documentation standards](./documentation-standards.md).
-4. **Sync.** A weekly workflow finds pages whose source changed structurally, updates only those, and opens a pull request for review.
+4. **Sync.** The `stale` command lists pages whose source changed structurally, so only those need an update. A contributor runs it and opens a pull request for review.
 
 Generated text sits between `<!-- gen:start id=... -->` and `<!-- gen:end id=... -->` markers. The tool never changes text outside them, so you can add your own explanations, tips and examples around the generated blocks.
 
@@ -55,7 +55,7 @@ npm run docgen -- ad views
 
 - Read the diff inside the gen markers. Check that the text matches what the code change did.
 - Do not edit generated blocks by hand. Fix the expert prompt or the intent note in `.docgen/intent/` and let the next run regenerate the page.
-- The pull request is only opened when verification and the site build pass.
+- Check that `npm run docgen -- verify` and `npm run docgen -- check` passed.
 
 ## Reorganize the site
 

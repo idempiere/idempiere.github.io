@@ -25,7 +25,7 @@ You need a user name and password from your administrator, or you can use one of
 
 ## 3. Work with master data
 
-1. [Business Partner](../use/business-partner.md): customers, vendors and employees, and how to create one.
+[Business Partner](../use/business-partner.md) explains customers, vendors and employees, and how to create one.
 
 ## Where to go next
 

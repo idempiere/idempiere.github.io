@@ -1,14 +1,14 @@
 ---
 sidebar_position: 20
 sidebar_label: For implementers
-description: Reading path for consultants and integrators who set up iDempiere for a company, from a test system to configuration and go-live.
+description: Reading path for consultants who set up iDempiere for a company, from a test system to configuration and go-live.
 tags: [functional, configuration]
 applies_to: all
 last_reviewed: 2026-11-20
 ---
 # Path for implementers
 
-This path is for consultants, integrators and key users who set up iDempiere for an organization. It covers getting a system to work on, learning the configuration tools and preparing the system for its users. Applies to all iDempiere versions.
+This path is for consultants and key users who set up iDempiere for an organization. It covers getting a system to work on, learning the configuration tools and preparing the system for its users. Applies to all iDempiere versions.
 
 ## 1. Get a system to work on
 
@@ -21,7 +21,8 @@ This path is for consultants, integrators and key users who set up iDempiere for
 1. [System Configurator](../configure/system-configurator.md): the global settings in `AD_SysConfig` and what each key does.
 2. [Translation and localization](../configure/localization/index.md): languages, translated printouts and country localization.
 3. [Quick Info widgets](../configure/quick-info-widgets.md): ready-made information panels you can install as 2Packs.
-4. [Available plug-ins](/docs/configure/available-plugins): community plug-ins that add functions without custom code.
+4. [Fonts in print formats and reports](../configure/fonts-for-printing/index.md): choose and install fonts for printed documents.
+5. [Available plug-ins](/docs/configure/available-plugins): community plug-ins that add functions without custom code.
 
 ## 3. Move configuration between systems
 
@@ -37,4 +38,4 @@ This path is for consultants, integrators and key users who set up iDempiere for
 ## Where to go next
 
 - When configuration is not enough, see [Path for developers](./for-developers.md).
-- To understand a core document in depth, read the [Technical reference](../develop/reference/sales/sales-order-lifecycle.md).
+- To understand a core document in depth, read [Sales Order lifecycle](../develop/reference/sales/sales-order-lifecycle.md).

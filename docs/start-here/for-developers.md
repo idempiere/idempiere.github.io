@@ -33,6 +33,7 @@ Prefer scripts? See [Fast Linux development setup](../develop/setup/fast-linux-d
 3. [Developing plug-in event handlers](../develop/plugins/plugin-eventhandler.md)
 4. [Using IModelFactory](../develop/plugins/plugin-modelfactory.md)
 5. [Running plug-ins locally](../develop/plugins/plugin-running-locally.md)
+6. [Testing plugins](../develop/testing/testing-plugins.md)
 
 Use [declarative service annotations](../develop/plugins/annotations-instead-xml.md) instead of XML where your version supports them.
 
@@ -50,5 +51,6 @@ Use [declarative service annotations](../develop/plugins/annotations-instead-xml
 
 ## Where to go next
 
+- To connect another system instead of writing a plug-in, see the [Path for integrators](./for-integrators.md).
 - To change the core itself, follow the [Path for contributors](./for-contributors.md).
 - Check [Migration notes](/docs/migration-notes) for API changes before you upgrade your plug-ins.

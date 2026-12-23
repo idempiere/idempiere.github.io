@@ -41,5 +41,4 @@ npm run docgen -- check            # lint docgen-owned pages and build the site
 | `state/` | yes | Accepted structural fingerprints, updated with each docgen pull request |
 | `out/` | no | Generated codemap, views, dictionary data, prompt bundles |
 
-CI: `.github/workflows/docgen.yml` (weekly, manual, or `repository_dispatch: idempiere-core-merged`). Needs the
-`ANTHROPIC_API_KEY` secret for LLM pages; script pages and verification run without it.
+There is no scheduled job. Run the tool locally and open a pull request with the result.

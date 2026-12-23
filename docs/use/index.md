@@ -14,7 +14,7 @@ New to iDempiere? Follow the [path for business users](../start-here/for-busines
 
 ## Tutorials
 
-- [Getting started](./getting-started.md): a first walk through the home screen, the menu, search and widgets.
+[Getting started](./getting-started.md) is a first walk through the home screen, the menu, search and widgets.
 
 ## How-to guides
 
@@ -28,7 +28,7 @@ New to iDempiere? Follow the [path for business users](../start-here/for-busines
 
 ## Reference
 
-- [Vocabulary](./vocabulary.md): definitions of Tenant, Organization, Role and the other basic terms.
+[Vocabulary](./vocabulary.md) defines Tenant, Organization, Role and the other basic terms.
 
 ## Related areas
 

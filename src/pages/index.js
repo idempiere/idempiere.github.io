@@ -33,18 +33,12 @@ function HomepageHeader() {
 }
 
 const PATHS = [
-  {label: 'Business users', title: 'Use iDempiere', to: '/docs/start-here/for-business-users',
-    description: 'Log in, work with windows and records, and learn the basic vocabulary.'},
-  {label: 'Implementers', title: 'Configure and implement', to: '/docs/start-here/for-implementers',
-    description: 'Set up iDempiere for an organization: settings, languages, widgets and plug-ins.'},
-  {label: 'Administrators', title: 'Install and operate', to: '/docs/start-here/for-administrators',
-    description: 'Install with Docker or the installers, secure the server and upgrade it.'},
-  {label: 'Developers', title: 'Develop plug-ins', to: '/docs/start-here/for-developers',
-    description: 'Build OSGi plug-ins, ship them with 2Pack and look up how core works.'},
-  {label: 'Contributors', title: 'Contribute', to: '/docs/start-here/for-contributors',
-    description: 'Report bugs, contribute code, review, translate and write documentation.'},
-  {label: 'Releases', title: 'What changed', to: '/docs/releases',
-    description: 'New features, migration notes and changelogs for every version.'},
+  {label: 'Evaluators', title: 'See if iDempiere fits', to: '/docs/start-here/for-evaluators', description: 'Learn what it does and try the demo in your browser.'},
+  {label: 'Business users', title: 'Work with iDempiere', to: '/docs/start-here/for-business-users', description: 'Log in, find your way around windows and records, and learn the vocabulary.'},
+  {label: 'Implementers', title: 'Set up iDempiere for a company', to: '/docs/start-here/for-implementers', description: 'Configure settings, languages, widgets and plug-ins.'},
+  {label: 'Administrators', title: 'Install and run the server', to: '/docs/start-here/for-administrators', description: 'Install, secure and upgrade an iDempiere server.'},
+  {label: 'Developers', title: 'Extend iDempiere', to: '/docs/start-here/for-developers', description: 'Build plug-ins without changing the core.'},
+  {label: 'Integrators', title: 'Connect other systems', to: '/docs/start-here/for-integrators', description: 'Use the REST API from another system or your own app.'},
 ];
 
 export default function Home() {

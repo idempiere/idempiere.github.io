@@ -3,7 +3,7 @@ sidebar_position: 30
 description: Reference of the CalloutOrder methods that fill order header and line fields while a user edits a Sales or Purchase Order.
 tags: [development]
 applies_to: "14"
-last_reviewed: 2026-11-20
+last_reviewed: 2026-12-23
 ---
 # Order callouts
 
@@ -27,7 +27,7 @@ This page lists the methods of `org.compiere.model.CalloutOrder` and the fields 
 | `priceList` | Calls `priceListFill`: sets currency and tax-included flag, and puts the price list version and pricing flags in the window context. | `C_Currency_ID`, `IsTaxIncluded` |
 | `priceListReadOnly` | Same as `priceList`, but only refreshes the window context. Used when navigating between records. | None |
 | `paymentTerm` | Marks the payment schedule as valid or invalid. Deprecated since iDempiere 13 and marked for removal: the logic moved to `MOrder.beforeSave`. | `IsPayScheduleValid` |
-| `SalesOrderTenderType` | Copies the post-dated flag and tender type from the POS tender type. Deprecated since iDempiere 13 and marked for removal. | `IsPostDated`, `TenderType` |
+| `SalesOrderTenderType` | Copies the post-dated flag and tender type from the POS tender type. | `IsPostDated`, `TenderType` |
 
 ### Line methods
 

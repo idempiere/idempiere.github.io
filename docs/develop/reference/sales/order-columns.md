@@ -3,7 +3,7 @@ sidebar_position: 20
 description: Reference of the C_Order and C_OrderLine columns with their Application Dictionary names, data types and descriptions.
 tags: [development]
 applies_to: "14"
-last_reviewed: 2026-11-20
+last_reviewed: 2026-12-23
 ---
 # Order columns
 

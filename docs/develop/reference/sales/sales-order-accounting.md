@@ -3,7 +3,7 @@ sidebar_position: 40
 description: Which accounting facts a completed Sales Order posts in Doc_Order, when they are released by the shipment, and which settings control them.
 tags: [development, functional]
 applies_to: "14"
-last_reviewed: 2026-11-20
+last_reviewed: 2026-12-23
 ---
 # Sales Order accounting
 
@@ -26,7 +26,7 @@ If the commitment offset sales account is missing in the accounting schema, post
 
 ## When the entries are released
 
-The shipment releases the commitment. When a customer shipment is posted, `Doc_InOut` calls `Doc_Order.getCommitmentSalesRelease` for each shipment line, if the schema uses accrual accounting (`isAccrual`) and sales commitments (`isCreateSOCommitment`). The release posts the opposite entries for the shipped quantity: debit product revenue, credit commitment offset sales, with posting type Commitment.
+The shipment releases the commitment. When a customer shipment is posted, `Doc_InOut` calls `Doc_Order.getCommitmentSalesRelease` for each shipment line, if the schema uses accrual accounting (`isAccrual`) and sales commitments (`isCreateSOCommitment`). The release posts the opposite entries: debit product revenue, credit commitment offset sales, with posting type Commitment. The amount uses the larger of the ordered and the shipped quantity (`getCommitmentsSales`), so a partial shipment also releases the full order line.
 
 All order lines in one release must share a currency. Otherwise posting fails with "Different Currencies of Order Lines".
 
