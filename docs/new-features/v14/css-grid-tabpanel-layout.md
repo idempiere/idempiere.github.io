@@ -36,6 +36,8 @@ last_reviewed: 2026-12-16
 - **Upgraded Tab Editor (`WTabEditor`):** Adds `FormLayoutType`, `RowSpan`, and `LabelPlacement` controls alongside a built-in visual container tree designer, a schema-aware CodeMirror JSON editor (`JsonCodeEditor`) with live validation and tab-specific autocompletion, a starter JSON generator, and Desktop/Tablet/Mobile live preview.
 - **Reusable JSON Editor (`WJsonEditorDialog` & `JsonCodeEditor`):** All `DisplayType.JSON` fields now open a dedicated CodeMirror 6 + `vscode-json-languageservice` popup dialog (with syntax highlighting, folding, formatting, and optional JSON Schema autocompletion/hover docs/validation) instead of the plain Text/HTML dialog.
 
+![Comparison of Original Grid Layout, CSS Grid Layout, and JSON Layout Config with Tab Editor](/img/docs/new-features/v14/CssGridTabpanelLayout_Overview.jpg)
+
 ## Configuration and resolution precedence
 
 ### System and Application Dictionary settings
