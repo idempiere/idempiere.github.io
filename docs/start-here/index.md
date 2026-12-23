@@ -14,14 +14,45 @@ iDempiere is an open source ERP, CRM and SCM system. Choose your role to get a s
 
 ## Choose your path
 
-<CardGrid items={[
-  {label: 'Evaluators', title: 'See if iDempiere fits', to: '/docs/start-here/for-evaluators', description: 'Learn what it does and try the demo in your browser.'},
-  {label: 'Business users', title: 'Work with iDempiere', to: '/docs/start-here/for-business-users', description: 'Log in, find your way around windows and records, and learn the vocabulary.'},
-  {label: 'Implementers', title: 'Set up iDempiere for a company', to: '/docs/start-here/for-implementers', description: 'Configure settings, languages, widgets and plug-ins.'},
-  {label: 'Administrators', title: 'Install and run the server', to: '/docs/start-here/for-administrators', description: 'Install, secure and upgrade an iDempiere server.'},
-  {label: 'Developers', title: 'Extend iDempiere', to: '/docs/start-here/for-developers', description: 'Build plug-ins without changing the core.'},
-  {label: 'Integrators', title: 'Connect other systems', to: '/docs/start-here/for-integrators', description: 'Use the REST API from another system or your own app.'},
-]} />
+<CardGrid>
+
+- **Evaluators**
+
+  [See if iDempiere fits](./for-evaluators.md)
+
+  Learn what it does and try the demo in your browser.
+
+- **Business users**
+
+  [Work with iDempiere](./for-business-users.md)
+
+  Log in, find your way around windows and records, and learn the vocabulary.
+
+- **Implementers**
+
+  [Set up iDempiere for a company](./for-implementers.md)
+
+  Configure settings, languages, widgets and plug-ins.
+
+- **Administrators**
+
+  [Install and run the server](./for-administrators.md)
+
+  Install, secure and upgrade an iDempiere server.
+
+- **Developers**
+
+  [Extend iDempiere](./for-developers.md)
+
+  Build plug-ins without changing the core.
+
+- **Integrators**
+
+  [Connect other systems](./for-integrators.md)
+
+  Use the REST API from another system or your own app.
+
+</CardGrid>
 
 Want to improve iDempiere itself? Follow the [path for contributors](./for-contributors.md).
 

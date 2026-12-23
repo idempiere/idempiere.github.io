@@ -6,6 +6,8 @@ import styles from './styles.module.css';
  * Grid of linked cards for landing and section pages.
  * Usage in MDX:
  *   <CardGrid items={[{title: 'Use iDempiere', to: '/docs/use', description: '...', label: 'Business users'}]} />
+ * In docs pages, wrap a Markdown list instead. The Markdown copy of the page then keeps the links:
+ * Each item has three paragraphs: **label**, [title](./page.md) and description.
  */
 export function Card({title, to, description, label}) {
   return (
@@ -17,7 +19,14 @@ export function Card({title, to, description, label}) {
   );
 }
 
-export default function CardGrid({items, columns = 3}) {
+export default function CardGrid({items, children, columns = 3}) {
+  if (children) {
+    return (
+      <div className={styles.list} style={{'--card-columns': columns}}>
+        {children}
+      </div>
+    );
+  }
   return (
     <div className={styles.grid} style={{'--card-columns': columns}}>
       {items.map((item) => (

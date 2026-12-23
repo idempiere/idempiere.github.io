@@ -16,7 +16,8 @@ iDempiere is built on OSGi. You add behaviour in plug-ins and leave the core unc
 
 1. [Install development prerequisites](../develop/setup/manual-install/install-development-prerequisites.md): Ubuntu, PostgreSQL, git, OpenJDK and Eclipse.
 2. [Download the code](../develop/setup/manual-install/download-the-code.md) and [set up Eclipse](../develop/setup/manual-install/setting-up-eclipse.md).
-3. [Run iDempiere within Eclipse](../develop/setup/manual-install/running-idempiere-within-eclipse.md).
+3. [Import the database](../develop/setup/manual-install/importing-db-seed-manually.md) and [configure iDempiere within Eclipse](../develop/setup/manual-install/configuring-idempiere-within-eclipse.md).
+4. [Run iDempiere within Eclipse](../develop/setup/manual-install/running-idempiere-within-eclipse.md).
 
 Prefer scripts? See [Fast Linux development setup](../develop/setup/fast-linux-dev-setup.md).
 

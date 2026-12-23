@@ -23,8 +23,9 @@ The REST API is a separate plug-in with its own [documentation site](https://bxs
 ## 2. Make a first call
 
 1. [Run iDempiere with Docker](../operate/docker.md) to have a server to test against.
-2. [Install the REST plug-in and make a first call](https://bxservice.github.io/idempiere-rest-docs/docs/quickstart).
-3. [Log in](https://bxservice.github.io/idempiere-rest-docs/docs/api-guides/authentication) and choose the Tenant, Role and Organization.
+2. [Install the REST plug-in](../develop/plugins/distributing-plugins.md#install-via-p2-repository-recommended). The example command on that page installs it.
+3. [Make a first call](https://bxservice.github.io/idempiere-rest-docs/docs/quickstart).
+4. [Log in](https://bxservice.github.io/idempiere-rest-docs/docs/api-guides/authentication) and choose the Tenant, Role and Organization.
 
 ## 3. Work with data
 
