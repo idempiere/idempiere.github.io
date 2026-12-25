@@ -95,12 +95,12 @@ public class CompanyMailTransport implements IMailTransport {
 
 ### Rules for a transport
 
-- **Recipients.** Send to `recipients`, not to the addresses in the message headers. This keeps the `MAIL_DONT_SEND_TO_ADDRESS` [System Configurator](/docs/basic-development/system-configurator) key working on test systems.
+- **Recipients.** Send to `recipients`, not to the addresses in the message headers. This keeps the `MAIL_DONT_SEND_TO_ADDRESS` [System Configurator](/docs/basic-development/system-configurator) key working on test systems. If `recipients` is `null` or empty, throw a `MessagingException`.
 - **Bcc.** Leave out the `Bcc` header, for example with `message.writeTo(out, new String[] {"Bcc"})`.
 - **Errors.** Report every failure with a `MessagingException`, and attach the original exception. `EMail.send()` returns the error text to the caller.
 - **Retries.** Switch off automatic retries of the provider library. After a timeout the provider may already have accepted the email, and a retry would send it twice.
 - **Queueing.** The transport is meant to send the email now, not to put it in a queue. If it only queues the email, `EMail.send()` returns `OK` before the provider has accepted it, an invoice can be marked as printed although its email fails later, and login codes can arrive late. If a process needs to send emails later, queue the work in your plugin before it calls `EMail.send()`.
-- **Message ID.** Return the message ID of the provider, or `null` to keep the ID of the message. `EMail.getMessageID()` returns it.
+- **Message ID.** Return the message ID of the provider, or `null` to keep the ID of the message. `EMail.getMessageID()` returns it. The mail log stores up to 120 characters.
 - **Class loader.** `EMail` sets the class loader of Java Mail as context class loader, so that the transport can write the message. If the provider library needs another one, set it around the calls to that library.
 
 ## Migration impact
