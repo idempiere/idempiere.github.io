@@ -96,6 +96,7 @@ public class CompanyMailTransport implements IMailTransport {
 ### Rules for a transport
 
 - **Recipients.** Send to `recipients`, not to the addresses in the message headers. This keeps the `MAIL_DONT_SEND_TO_ADDRESS` [System Configurator](/docs/basic-development/system-configurator) key working on test systems. If `recipients` is `null` or empty, throw a `MessagingException`.
+- **Tenant.** `settings.AD_Client_ID()` is the tenant of the context in which the email is sent. It can differ from the tenant that owns the mail settings, for example when the System tenant sends the email.
 - **Bcc.** Leave out the `Bcc` header, for example with `message.writeTo(out, new String[] {"Bcc"})`.
 - **Errors.** Report every failure with a `MessagingException`, and attach the original exception. `EMail.send()` returns the error text to the caller.
 - **Retries.** Switch off automatic retries of the provider library. After a timeout the provider may already have accepted the email, and a retry would send it twice.
