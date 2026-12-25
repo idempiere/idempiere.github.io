@@ -67,3 +67,28 @@ Scripts and builds that call the model generator from the command line are affec
 - Some other risky combinations, for example a system entity type for the tables without a column entity type, now print a `WARNING` line in the positional form.
 
 Check the exit code of the scripts that call the generator. See [Model generator for custom columns](/docs/new-features/v14/model-generator-custom-columns) for the new named arguments.
+
+## Workflow editor: NetBeans Visual Library removed
+
+The Workflow Editor and Workflow Panel now render workflow graphs client-side as SVG (`org.idempiere.wfgraph`, loaded on demand via ZK) instead of generating server-side images with the NetBeans Visual Library (`IDEMPIERE-7097`).
+
+### Removed libraries and OSGi exports
+
+The following embedded libraries and OSGi package exports have been removed from `org.adempiere.ui`:
+
+- Embedded JARs: `lib/org-netbeans-api-visual.jar`, `lib/org-openide-util.jar`, `lib/org-openide-util-lookup.jar`
+- Exported packages: `org.netbeans.api.visual.action`, `org.netbeans.api.visual.anchor`, `org.netbeans.api.visual.border`, `org.netbeans.api.visual.graph`, `org.netbeans.api.visual.graph.layout`, `org.netbeans.api.visual.layout`, `org.netbeans.api.visual.model`, `org.netbeans.api.visual.router`, `org.netbeans.api.visual.widget`
+
+### Removed and changed classes
+
+- **Removed (`org.adempiere.ui`)**: `org.compiere.apps.wf.WorkflowGraphScene`, `org.compiere.apps.wf.MultilineLabelWidget`
+- **Changed (`org.adempiere.ui`)**:
+  - `org.compiere.apps.wf.WFGraphLayout` is now a pure geometry helper class (`private` constructor, static helpers `nodeLocation`, `nodeBounds`, `canvasSize`, `columnAt`, `rowAt`) and no longer extends `org.netbeans.api.visual.graph.layout.GraphLayout`.
+  - `org.compiere.apps.wf.WFNodeWidget` is now a pure model POJO with constructor `WFNodeWidget(MWFNode)` and no longer extends `org.netbeans.api.visual.widget.Widget`.
+- **Changed (`org.adempiere.ui.zk`)**:
+  - `org.adempiere.webui.apps.wf.WFNodeContainer` removed `validate(Graphics2D)`, `paint(Graphics2D)`, and `getGraphScene()`; use `load(MWorkflow, boolean)` and `toJson()` with `WWorkflowGraph`.
+  - `org.adempiere.webui.apps.wf.WFEditor` removed `protected void showNodeMenu(Component)` (context menus are now handled client-side via `WWorkflowGraph.ON_MENU_ACTION` and `runNodeAction` / `runEdgeAction`).
+
+:::warning
+Plugins that import `org.netbeans.api.visual.*` packages or extend/call the removed `WorkflowGraphScene`, `MultilineLabelWidget`, `WFGraphLayout`, `WFNodeWidget`, `WFNodeContainer`, or `WFEditor.showNodeMenu` APIs must be updated to use `WWorkflowGraph` / `WFNodeContainer#toJson()`, or bundle the NetBeans Visual Library JARs themselves.
+:::
