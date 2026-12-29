@@ -105,7 +105,6 @@ The System Administrator **Plugin Manager** form (`WPluginManager`, see [Manage 
 
 ![Plugin manager form event handlers](/img/docs/new-features/v14/plugin-manager-event-handlers.png)
 
-
 Disabling a component or event handler prompts for confirmation before applying the change. The new tabs reuse existing `AD_Message` keys with English fallbacks, so no dictionary migration script is required.
 
 ## Technical notes
