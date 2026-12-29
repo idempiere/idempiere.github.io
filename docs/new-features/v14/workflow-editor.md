@@ -57,7 +57,7 @@ Editability is checked against the current role's table update access (`MRole.ca
 ### Drag-to-connect transitions and drag-to-move nodes
 
 - **Move nodes by dragging:** Drag any editable node card directly onto an empty grid cell (or onto an unpinned node's cell) to persist its new `XPosition` and `YPosition`.
-- **Connect nodes by dragging:** Hover over any node (including locked System nodes in a tenant) to reveal the blue connection port on its right edge, then drag the dashed line to a target node—or drag out and back onto the same node to create a self-loop. On touch devices, connection ports remain visible with an enlarged touch halo.
+- **Connect nodes by dragging:** Hover over any node (including locked System nodes in a tenant) to reveal the blue connection port on its right edge, then drag the dashed line to a target node or drag out and back onto the same node to create a self loop. On touch devices, connection ports remain visible with an enlarged touch halo.
 
 ![Dragging a dashed connection line from the right-edge port to a target node](/img/docs/new-features/v14/workflow-editor/link-node-1-drag.png)
 
