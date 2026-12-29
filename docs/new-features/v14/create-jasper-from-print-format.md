@@ -27,13 +27,17 @@ A new **Create Jasper Report from Print Format** process (`AD_PrintFormat_Create
 The generated JRXML uses two built-in iDempiere JasperReports features so designs stay concise, portable across PostgreSQL and Oracle, and automatically localized at runtime without complex SQL join trees:
 
 - **[`AD_Message` / `AD_Element` resource bundle (`MsgResourceBundle`)](/docs/new-features/v9/admessageadelement-resource-bundle-for-jasper-report):** Labels use `str("Key")` with Jaspersoft Studio-safe null fallbacks:
+
   ```java
   (str("C_BPartner_ID") != null ? str("C_BPartner_ID") : "Business Partner")
   ```
+
 - **[iDempiere display/reference type lookup (`ColumnLookup`)](/docs/new-features/v9/use-idempiere-displayreference-type-in-jasper-report):** Declares the `COLUMN_LOOKUP` parameter (`java.util.function.BiFunction`) and resolves lookup, list, multi-select, Location, Account, Locator, PAttribute, YesNo, and Image columns cleanly:
+
   ```java
   ($F{C_BPartner_ID} != null ? ($P{COLUMN_LOOKUP} != null ? String.valueOf($P{COLUMN_LOOKUP}.apply("C_Order.C_BPartner_ID", $F{C_BPartner_ID})) : String.valueOf($F{C_BPartner_ID})) : null)
   ```
+
 - **Native numeric and date formatting:** Numeric and date columns emit raw `$F{...}` and `$V{...}` expressions paired with native JasperReports `pattern` attributes (from `FormatPattern` or a `DisplayType` default), keeping Excel/CSV exports natively typed and avoiding per-cell lookup overhead on large tabular reports.
 
 ![Create Jasper Report from Print Format workflow](/img/docs/new-features/v14/create-jasper-from-print-format.png)
@@ -75,7 +79,7 @@ The generated JRXML uses two built-in iDempiere JasperReports features so design
 2. Select the target **Print Format** and click **OK**.
 3. Download the generated `.zip` bundle.
 
-### Using the generated files in iDempiere or Jaspersoft Studio
+### Using the generated files in iDempiere or Jaspersoft studio
 
 - **In iDempiere:** Attach the compiled `.jasper` files (or `.jrxml` source files) and any bundled images directly to a Jasper `AD_Process` (for example, `attachment:Invoice_Header.jasper` or `attachment:Invoice_Header.jrxml`). Including the pre-compiled `.jasper` files avoids first-run compilation overhead while keeping the `.jrxml` files available for editing.
 - **In Jaspersoft Studio:** Open the `.jrxml` files to refine styling, spacing, or expressions. If you pre-compile `.jasper` files externally, use Jaspersoft Studio 6.21.x (matching iDempiere's JasperReports 6.21.0 runtime) rather than Studio 7.x, or compile them directly on the server with the `jasper:compile` OSGi console command below.
